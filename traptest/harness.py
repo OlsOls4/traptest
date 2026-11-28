@@ -139,6 +139,26 @@ def eth_balance(addr, rpc_url=SEPOLIA_RPC):
                        rpc_url=rpc_url), 16) / 1e18
 
 
+NODE_BASE = "https://devnode.telegraphprotocol.com"
+
+
+def ledger_account(addr, node_base=NODE_BASE):
+    """Telegraph escrow ledger account for an address (free read).
+
+    Returns the node's ``/v1/ledger/account`` dict: ``available`` /
+    ``balance`` / ``deposited`` / ``unbilled`` / ``charged`` are
+    micro-USDC strings. For the escrow rail this is the settlement
+    record — charges are taken from ``available`` in the next ledger
+    epoch, not by a per-call on-chain tx, so the balance drop is the
+    proof a billed call settled.
+    """
+    r = subprocess.run(["curl", "-sS", "-m", "30",
+                        f"{node_base}/v1/ledger/account/{addr}",
+                        "-H", "Accept: application/json"],
+                       capture_output=True, text=True, timeout=60)
+    return parse_json_text(r.stdout, "ledger account response")
+
+
 def atomic_write_text(path, text):
     """Write ``text`` to ``path`` atomically: temp file in the same
     directory + fsync + rename + directory fsync. A crash mid-write
@@ -284,6 +304,7 @@ def build_scored_row(trap, trap_dict, miner_id, intent, result):
                                 else "v1")),
         "provider_id": miner_id,
         "cost_usd": result.cost_usd,
+        "payment_mode": getattr(result, "payment_mode", None),
         "signal_hash": result.signal_hash,
         "receipt_present": bool(result.receipt),
         "receipt": result.receipt,

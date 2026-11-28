@@ -143,6 +143,15 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
                         help="validate everything, spend nothing, write nothing")
     parser.add_argument("--spend-cap", type=float, default=DEFAULT_SPEND_CAP_USD,
                         help="hard spend cap in USD for this run (default 0.30)")
+    parser.add_argument("--payment", choices=["x402", "escrow"], default="x402",
+                        help="payment rail: x402 exact (default) or escrow — "
+                        "the pre-funded Telegraph escrow balance, personal-"
+                        "signed per ask (live 28 Nov 2026, when the first "
+                        "exact entry moved to Base Sepolia Circle USDC). "
+                        "Escrow settles in epoch ledger roots, not per-call "
+                        "on-chain txs, so receipt_verified_onchain is False "
+                        "by design for escrow rows; the ledger balance drop "
+                        "is the settlement proof.")
     parser.add_argument("--key", default=str(DEFAULT_KEY),
                         help="burner private-key file (default: ./.burner3.key)")
     parser.add_argument("--list-miners", action="store_true",
@@ -169,21 +178,23 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
         from .harness import (  # package execution
             CALL_PRICE_USD, MissingKeyError, atomic_write_text,
             build_scored_row, curl_transport, eth_balance, fail_row,
-            load_traps, read_key_file, token_balance, verify_receipts)
+            ledger_account, load_traps, read_key_file, token_balance,
+            verify_receipts)
         from .providers import (  # noqa: F401  (re-exported for clarity)
             DirectAskClient, MAX_CALL_USD, PurchaseFailedError,
             PaymentRequiredError, TransportHTTPError, UnknownMinerError)
-        from .x402 import make_x402_provider
+        from .x402 import make_escrow_provider, make_x402_provider
     except ImportError:  # direct script execution: python traptest/run.py
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
         from traptest.harness import (  # noqa: F401
             CALL_PRICE_USD, MissingKeyError, atomic_write_text,
             build_scored_row, curl_transport, eth_balance, fail_row,
-            load_traps, read_key_file, token_balance, verify_receipts)
+            ledger_account, load_traps, read_key_file, token_balance,
+            verify_receipts)
         from traptest.providers import (  # noqa: F401
             DirectAskClient, MAX_CALL_USD, PurchaseFailedError,
             PaymentRequiredError, TransportHTTPError, UnknownMinerError)
-        from traptest.x402 import make_x402_provider
+        from traptest.x402 import make_escrow_provider, make_x402_provider
 
     if balance_reader is None:
         def balance_reader(addr):
@@ -291,10 +302,14 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
         except MissingKeyError as e:
             print(str(e), file=sys.stderr)
             return 4
-        payment_provider = make_x402_provider(key, validity_seconds=55)
+        if args.payment == "escrow":
+            payment_provider = make_escrow_provider(key)
+        else:
+            payment_provider = make_x402_provider(key, validity_seconds=55)
 
     client = DirectAskClient(transport=transport or curl_transport,
                              payment_provider=payment_provider,
+                             payment_mode=args.payment,
                              max_call_usd=MAX_CALL_USD)
 
     # Resolve the requested providers against a FRESH catalogue fetch.
@@ -363,6 +378,24 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
     bal_before, eth_before = balance_reader(payer_addr)
     print(f"burner before: {payer_addr} {bal_before} test USDC, "
           f"{eth_before} Sepolia ETH")
+
+    # Escrow rail: the settlement record is the node's ledger, not a
+    # per-call on-chain tx — read the escrow available balance before
+    # the loop so the post-loop drop can be checked against the billed
+    # total. A failed ledger read here is non-fatal (the after-read
+    # and the per-row receipts still land); it is recorded below.
+    ledger_before = ledger_error = None
+    if args.payment == "escrow":
+        try:
+            ledger_before = ledger_account(payer_addr)
+            print(f"escrow before: available "
+                  f"{int(ledger_before.get('available') or 0) / 1e6:.2f} "
+                  f"USDC (deposited "
+                  f"{int(ledger_before.get('deposited') or 0) / 1e6:.2f})")
+        except Exception as e:  # noqa: BLE001 — ledger read is best-effort
+            ledger_error = f"{type(e).__name__}: {e}"
+            print(f"ESCROW LEDGER READ FAILED (before): {ledger_error}",
+                  file=sys.stderr)
 
     rows = list(existing_doc.get("scores") or []) if existing_doc else []
     new_rows = []
@@ -512,6 +545,29 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
               f"saved in {out_path}; after-balances are unavailable.",
               file=sys.stderr)
 
+    # Escrow rail: read the ledger after the loop and check the
+    # available-balance drop against the billed total. Escrow charges
+    # land in the next ledger epoch, so the drop is the settlement
+    # proof — receipt_verified_onchain stays False for escrow rows by
+    # design (their receipts carry a receipt_hash/epoch_id, no tx_hash).
+    ledger_after = None
+    ledger_verified = None
+    if args.payment == "escrow":
+        try:
+            ledger_after = ledger_account(payer_addr)
+            if ledger_before is not None:
+                drop = (int(ledger_before.get("available") or 0)
+                        - int(ledger_after.get("available") or 0)) / 1e6
+                ledger_verified = abs(drop - spent) < 0.005
+                print(f"escrow after: available "
+                      f"{int(ledger_after.get('available') or 0) / 1e6:.2f} "
+                      f"USDC, drop ${drop:.2f} vs billed ${spent:.2f} — "
+                      f"ledger verified: {ledger_verified}")
+        except Exception as e:  # noqa: BLE001 — ledger read is best-effort
+            ledger_error = f"{type(e).__name__}: {e}"
+            print(f"ESCROW LEDGER READ FAILED (after): {ledger_error}",
+                  file=sys.stderr)
+
     doc = json.loads(out_path.read_text())
     doc["run"] = run_id
     # Persist the post-loop receipt verification flags: verify_receipts
@@ -532,10 +588,27 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
         doc["burner_balance_after_usdc"] = bal_after
         doc["burner_eth_after"] = eth_after
         doc["balance_drop_usdc"] = round(bal_before - bal_after, 4)
+    if args.payment == "escrow":
+        doc["payment_rail"] = "escrow"
+        doc["escrow_settlement"] = ("epoch ledger roots — no per-call "
+                                    "on-chain tx; receipt_verified_onchain "
+                                    "is False by design for escrow rows")
+        if ledger_before is not None:
+            doc["escrow_ledger_before_usdc"] = (
+                int(ledger_before.get("available") or 0) / 1e6)
+        if ledger_after is not None:
+            doc["escrow_ledger_after_usdc"] = (
+                int(ledger_after.get("available") or 0) / 1e6)
+            doc["escrow_ledger_unbilled_usdc"] = (
+                int(ledger_after.get("unbilled") or 0) / 1e6)
+        if ledger_verified is not None:
+            doc["receipt_verified_ledger"] = ledger_verified
     if verification_error:
         doc["receipt_verification_error"] = verification_error
     if balance_error:
         doc["balance_read_error"] = balance_error
+    if ledger_error:
+        doc["escrow_ledger_read_error"] = ledger_error
     atomic_write_text(out_path, json.dumps(doc, indent=2))
     if verification_error or balance_error:
         print(f"DONE WITH POST-LOOP ERRORS ({run_id}): {len(new_rows)} "

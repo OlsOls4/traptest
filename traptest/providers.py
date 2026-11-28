@@ -383,7 +383,17 @@ def _served_result(intent, miner_id, resp, charged, challenge_amount, mode):
         cost = None
     cost_missing = bool(charged and cost is None)
     signal = data.get("signal_hash") or _header_get(resp.headers, "X-TELEGRAPH-SIGNAL-HASH")
-    receipt = _header_get(resp.headers, RECEIPT_HEADER) or data.get("receipt")
+    # Receipt: X-TELEGRAPH-RECEIPT (x402 exact settlement, base64 with
+    # a tx_hash) or the body, then the payment-response headers — the
+    # escrow rail's receipt arrives as X-PAYMENT-RESPONSE (PAYMENT-
+    # RESPONSE for x402), a base64 receipt with receipt_hash/epoch_id
+    # and NO tx_hash (escrow settles in epoch ledger roots, not
+    # per-call on-chain txs). Capturing it keeps the settlement
+    # evidence on the row; the on-chain check in receipts.py then
+    # honestly reports it undecodable rather than dropping it.
+    receipt = (_header_get(resp.headers, RECEIPT_HEADER) or data.get("receipt")
+               or _header_get(resp.headers, "X-PAYMENT-RESPONSE")
+               or _header_get(resp.headers, "PAYMENT-RESPONSE"))
     answer = data.get("answer", data.get("result", data))
     if not isinstance(answer, dict):
         answer = {"value": answer}
