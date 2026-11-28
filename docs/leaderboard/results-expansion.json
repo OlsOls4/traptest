@@ -4,6 +4,21 @@
   "run_ids": [
     "run-20261109T162426Z-56816b"
   ],
+  "refresh_runs": [
+    {
+      "provider_id": "8453",
+      "date": "28 Nov 2026",
+      "run": "run-20261128T210333Z-e9ba6b",
+      "source_file": "results-live/truvian-refresh-2026-11-28.json",
+      "payment_mode": "escrow",
+      "passed": 12,
+      "rows": 12,
+      "field_correct": 47,
+      "field_scored": 47,
+      "cost_usd": 0.12,
+      "note": "Truvian's 9 Nov 2/12 was dominated by a missing status field (8 of its 10 fails) plus the t23/t24 source-label artefact under the strict-unknown rule. Both are fixed provider-side: this refresh passes 12/12 with 47/47 fields, including t17's value and both unknown traps. The 9 Nov score stands as the dated record; this is a new dated measurement, not a correction."
+    }
+  ],
   "source_file": "results-live/expansion-clean-run-2026-11-09.json",
   "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
   "traps_file": "traps-frozen-2026-11-09.json",

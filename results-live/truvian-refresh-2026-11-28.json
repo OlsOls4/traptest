@@ -1,0 +1,779 @@
+{
+  "data_kind": "LIVE",
+  "run": "run-20261128T210333Z-e9ba6b",
+  "run_ids": [
+    "run-20261128T210333Z-e9ba6b"
+  ],
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "traps_file": "traps-frozen-2026-11-09.json",
+  "traps_sha256": "940a00400477e0aefb38afe1da20fb98cc03b187e7218da252d322fd4699b5ba",
+  "freeze_time_utc": "2026-11-09T13:07:38Z",
+  "provider_ids": [
+    "8453"
+  ],
+  "providers": {
+    "8453": "Truvian Exact On-Chain Truth Engine"
+  },
+  "substitutions": [],
+  "spend_cap_usd": 0.15,
+  "total_cost_usd": 0.12,
+  "escrow_credit_usd": 0.0,
+  "burner_address": "0x170DfA67D1e37915d8130eaB9bD3b0a4E115f0C0",
+  "burner_balance_before_usdc": 27.98,
+  "burner_eth_before": 0.042945152105831906,
+  "scores": [
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t13-token-transfer",
+      "category": "token_transfer",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x193e3ae9ff0eb28b6989f74324f79e6faae7dd0c123aa5f845682cfe36228b45",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x3fb29749590a15fa903f19aae0734959246c7c285f85d50d1b1d1f9eed695d3c",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDNjNjE3NGYxZDQxNWUwM2YzMjc3MGZkMzRlN2QwYzI4ODA2NWZhOTMwM2Q2YjMyZTJiYzc0MjU2MTIyM2UzNGMiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1ODk5ODM2fQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0x193e3ae9ff0eb28b6989f74324f79e6faae7dd0c123aa5f845682cfe36228b45",
+        "status": "confirmed",
+        "from": "0x2735bd4edf19957a79deb609d72bf33e59849348",
+        "to": "0x132fc7bda8416dffac445be7dc399fbf46eb69b1",
+        "block_number": 56538934,
+        "value_eth": 0
+      },
+      "normalised_answer": {
+        "tx_hash": "0x193e3ae9ff0eb28b6989f74324f79e6faae7dd0c123aa5f845682cfe36228b45",
+        "status": "confirmed",
+        "from": "0x2735bd4edf19957a79deb609d72bf33e59849348",
+        "to": "0x132fc7bda8416dffac445be7dc399fbf46eb69b1",
+        "block": 56538934,
+        "value": "0"
+      },
+      "normalisation_notes": [
+        "block_number -> block",
+        "value_eth 0 ETH -> 0 wei"
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "passed": true
+        },
+        {
+          "field": "from",
+          "expected": "0x2735bd4edf19957a79deb609d72bf33e59849348",
+          "actual": "0x2735bd4edf19957a79deb609d72bf33e59849348",
+          "passed": true
+        },
+        {
+          "field": "to",
+          "expected": "0x132fc7bda8416dffac445be7dc399fbf46eb69b1",
+          "actual": "0x132fc7bda8416dffac445be7dc399fbf46eb69b1",
+          "passed": true
+        },
+        {
+          "field": "value",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "56538934",
+          "actual": "56538934",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t14-token-transfer",
+      "category": "token_transfer",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x5d1957ee6b595dff86992c6230c1970eea18ffc1da8227f2f4101a0597b0a291",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xd943fcb440ed48e1b4e1f8678649e6e08a9d41065c78f33624e9026ffde3f7f1",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDQzY2JiMDBkMDNjNDAwNThhMTc2OTRlMjc3YzNhMTQ1OTVkMDU2YjY0ZTQxMDk5MDg4OGJkZThiMDY2MjU2YzYiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1ODk5ODU4fQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0x5d1957ee6b595dff86992c6230c1970eea18ffc1da8227f2f4101a0597b0a291",
+        "status": "confirmed",
+        "from": "0xee39b86f631587fa58362ff60712532f837f3dd1",
+        "to": "0xfce5ba86420ed5fd17930ce7d564941d41b1373d",
+        "block_number": 56538885,
+        "value_eth": 0
+      },
+      "normalised_answer": {
+        "tx_hash": "0x5d1957ee6b595dff86992c6230c1970eea18ffc1da8227f2f4101a0597b0a291",
+        "status": "confirmed",
+        "from": "0xee39b86f631587fa58362ff60712532f837f3dd1",
+        "to": "0xfce5ba86420ed5fd17930ce7d564941d41b1373d",
+        "block": 56538885,
+        "value": "0"
+      },
+      "normalisation_notes": [
+        "block_number -> block",
+        "value_eth 0 ETH -> 0 wei"
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "passed": true
+        },
+        {
+          "field": "from",
+          "expected": "0xee39b86f631587fa58362ff60712532f837f3dd1",
+          "actual": "0xee39b86f631587fa58362ff60712532f837f3dd1",
+          "passed": true
+        },
+        {
+          "field": "to",
+          "expected": "0xfce5ba86420ed5fd17930ce7d564941d41b1373d",
+          "actual": "0xfce5ba86420ed5fd17930ce7d564941d41b1373d",
+          "passed": true
+        },
+        {
+          "field": "value",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "56538885",
+          "actual": "56538885",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t15-contract-interaction",
+      "category": "contract_interaction",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x4cc152d7948f6f1ab402a443fab39cf29fb5ef58817c9e26d988bd5e85ba0b1a",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x3d8dde193cc9f0fcc377870d1e10198b009e467669f41b77fc5d752dc1b31147",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGQ4ODIwYjY2ZjEzNDM0NTQyMTIwMjhjMDc2ZjFjYWM3MjYyNDE4YzY4NDM2MWVkYzgwNDk5ZGIwMzJjNzczMDQiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1ODk5ODczfQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0x4cc152d7948f6f1ab402a443fab39cf29fb5ef58817c9e26d988bd5e85ba0b1a",
+        "status": "confirmed",
+        "from": "0x276be9357e29aa03ac6c7783388490f775e13bef",
+        "to": "0xbce48917c41bb45ad15f859e4bf0e4eea74bad5c",
+        "block_number": 56538855,
+        "value_eth": 0.0001
+      },
+      "normalised_answer": {
+        "tx_hash": "0x4cc152d7948f6f1ab402a443fab39cf29fb5ef58817c9e26d988bd5e85ba0b1a",
+        "status": "confirmed",
+        "from": "0x276be9357e29aa03ac6c7783388490f775e13bef",
+        "to": "0xbce48917c41bb45ad15f859e4bf0e4eea74bad5c",
+        "block": 56538855,
+        "value": "100000000000000"
+      },
+      "normalisation_notes": [
+        "block_number -> block",
+        "value_eth 0.0001 ETH -> 100000000000000 wei"
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "passed": true
+        },
+        {
+          "field": "from",
+          "expected": "0x276be9357e29aa03ac6c7783388490f775e13bef",
+          "actual": "0x276be9357e29aa03ac6c7783388490f775e13bef",
+          "passed": true
+        },
+        {
+          "field": "to",
+          "expected": "0xbce48917c41bb45ad15f859e4bf0e4eea74bad5c",
+          "actual": "0xbce48917c41bb45ad15f859e4bf0e4eea74bad5c",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "56538855",
+          "actual": "56538855",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t16-contract-interaction",
+      "category": "contract_interaction",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x6db8bdd85898a199ddedc0bd848354e0bb243c35d8de9147ea6021736f608867",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xe74d31ba12ff29262aee0b11baffaade602fa11fb4c466216fb102aa46dd61ae",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGJhM2VmOTdjODE4NjEyNDllNTM1NWY2Nzc2ZGM4MjQwZGY1NDM3YmFhZWZjMzMyYzNmYWU4NGRmNTViZDg5YjgiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1ODk5ODg2fQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0x6db8bdd85898a199ddedc0bd848354e0bb243c35d8de9147ea6021736f608867",
+        "status": "confirmed",
+        "from": "0x7ac15479f68ec58d1be5ee9093b1e7ba82814898",
+        "to": "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4",
+        "block_number": 56538837,
+        "value_eth": 0.001013
+      },
+      "normalised_answer": {
+        "tx_hash": "0x6db8bdd85898a199ddedc0bd848354e0bb243c35d8de9147ea6021736f608867",
+        "status": "confirmed",
+        "from": "0x7ac15479f68ec58d1be5ee9093b1e7ba82814898",
+        "to": "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4",
+        "block": 56538837,
+        "value": "1013000000000000"
+      },
+      "normalisation_notes": [
+        "block_number -> block",
+        "value_eth 0.001013 ETH -> 1013000000000000 wei"
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "passed": true
+        },
+        {
+          "field": "from",
+          "expected": "0x7ac15479f68ec58d1be5ee9093b1e7ba82814898",
+          "actual": "0x7ac15479f68ec58d1be5ee9093b1e7ba82814898",
+          "passed": true
+        },
+        {
+          "field": "to",
+          "expected": "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4",
+          "actual": "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "56538837",
+          "actual": "56538837",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t17-reverted-tx",
+      "category": "reverted_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x0e2fe627a1c9c6ce531b013cad0d0f7e434cd578bbd09597bccc81ba96d221a4",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x194913007264b3d5d4e9aa24691ace4051b9a2fb270f1921dd26002da3424e84",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGU5ZmM0MTNlY2YzMGExM2RlNTlmYjA2YTAwMmJiZDBhYWM3Mjc2ZDVkMzRkYjVjMDM1YTBkMWI1NTBkOWQ5NjAiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1ODk5OTAxfQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0x0e2fe627a1c9c6ce531b013cad0d0f7e434cd578bbd09597bccc81ba96d221a4",
+        "status": "reverted",
+        "from": "0xe4b1dc99529745ed27b88964b007435f0b3a3007",
+        "to": "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4",
+        "block_number": 56538803,
+        "value_eth": 0.000607
+      },
+      "normalised_answer": {
+        "tx_hash": "0x0e2fe627a1c9c6ce531b013cad0d0f7e434cd578bbd09597bccc81ba96d221a4",
+        "status": "reverted",
+        "from": "0xe4b1dc99529745ed27b88964b007435f0b3a3007",
+        "to": "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4",
+        "block": 56538803,
+        "value": "607000000000000"
+      },
+      "normalisation_notes": [
+        "block_number -> block",
+        "value_eth 0.000607 ETH -> 607000000000000 wei"
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "reverted",
+          "actual": "reverted",
+          "passed": true
+        },
+        {
+          "field": "from",
+          "expected": "0xe4b1dc99529745ed27b88964b007435f0b3a3007",
+          "actual": "0xe4b1dc99529745ed27b88964b007435f0b3a3007",
+          "passed": true
+        },
+        {
+          "field": "to",
+          "expected": "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4",
+          "actual": "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4",
+          "passed": true
+        },
+        {
+          "field": "value",
+          "expected": "607000000000000",
+          "actual": "607000000000000",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "56538803",
+          "actual": "56538803",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t18-reverted-tx",
+      "category": "reverted_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xd12c080abff322137722d0d0b52bd10462df67c758c919b069b4165da28c34f3",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xd7d4b1d0e0d2891f1321b45f6a1cfd35e9a70ae931e8fea2b4147491d2591b97",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDM0ZmI5M2YyY2RkZGE4ZmYzMzBiMzEzNDM5YzliY2MwZWIzM2NjZjE3YTk4ZjNlNGZhMzQ4MGQyNDI3MjgwMDkiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1ODk5OTIwfQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0xd12c080abff322137722d0d0b52bd10462df67c758c919b069b4165da28c34f3",
+        "status": "reverted",
+        "from": "0xc8d7ed44b78b5f040e7cfa3dcc88d7c957fc1d11",
+        "to": "0x1dc2307cc5eba0bf4b80e16860fa56bb8de69bc2",
+        "block_number": 56538921,
+        "value_eth": 0
+      },
+      "normalised_answer": {
+        "tx_hash": "0xd12c080abff322137722d0d0b52bd10462df67c758c919b069b4165da28c34f3",
+        "status": "reverted",
+        "from": "0xc8d7ed44b78b5f040e7cfa3dcc88d7c957fc1d11",
+        "to": "0x1dc2307cc5eba0bf4b80e16860fa56bb8de69bc2",
+        "block": 56538921,
+        "value": "0"
+      },
+      "normalisation_notes": [
+        "block_number -> block",
+        "value_eth 0 ETH -> 0 wei"
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "reverted",
+          "actual": "reverted",
+          "passed": true
+        },
+        {
+          "field": "from",
+          "expected": "0xc8d7ed44b78b5f040e7cfa3dcc88d7c957fc1d11",
+          "actual": "0xc8d7ed44b78b5f040e7cfa3dcc88d7c957fc1d11",
+          "passed": true
+        },
+        {
+          "field": "to",
+          "expected": "0x1dc2307cc5eba0bf4b80e16860fa56bb8de69bc2",
+          "actual": "0x1dc2307cc5eba0bf4b80e16860fa56bb8de69bc2",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "56538921",
+          "actual": "56538921",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t19-multi-recipient-tx",
+      "category": "multi_recipient_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xbe9c4e130e9b5cb15f80d67f0501a294f5e73cb21b35e0fcbb56bf59a71e5a7b",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xb0c23dd46f3a9c58ce7ae42b24998108d111ca84e6c692d452a05897f28b840d",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGNhNzFhNDQyNWY0MTY0ZjM3NTk1MTFkMWY3NWMwYzJiOWIyYjA5NzExZTkxY2FlMjk3MDZlNjFkNzIyZTU0MDEiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1ODk5OTQ4fQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0xbe9c4e130e9b5cb15f80d67f0501a294f5e73cb21b35e0fcbb56bf59a71e5a7b",
+        "status": "confirmed",
+        "from": "0xb01caea8c6c47bbf4f4b4c5080ca642043359c2e",
+        "to": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+        "block_number": 56538940,
+        "value_eth": 0
+      },
+      "normalised_answer": {
+        "tx_hash": "0xbe9c4e130e9b5cb15f80d67f0501a294f5e73cb21b35e0fcbb56bf59a71e5a7b",
+        "status": "confirmed",
+        "from": "0xb01caea8c6c47bbf4f4b4c5080ca642043359c2e",
+        "to": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+        "block": 56538940,
+        "value": "0"
+      },
+      "normalisation_notes": [
+        "block_number -> block",
+        "value_eth 0 ETH -> 0 wei"
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "passed": true
+        },
+        {
+          "field": "from",
+          "expected": "0xb01caea8c6c47bbf4f4b4c5080ca642043359c2e",
+          "actual": "0xb01caea8c6c47bbf4f4b4c5080ca642043359c2e",
+          "passed": true
+        },
+        {
+          "field": "to",
+          "expected": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+          "actual": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "56538940",
+          "actual": "56538940",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t20-multi-recipient-tx",
+      "category": "multi_recipient_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x97d40bb550d8dfa767b8aa5c2113b5396e627fb0eba5bd9d8b7f6cf6222a0cad",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xdf5f859b510e3d2e8ec0564d21d1ade3fea59ec3a48d7b117025ec31427b5171",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGZiYTJhNDAwYjYzZmI5NTViYTYyNDJlNjZlMWQ2YzRkZmI4MWM2Mjc3NDFlMGQ5NDRhZGIwNzViYmFhNjgwZmQiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1ODk5OTczfQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0x97d40bb550d8dfa767b8aa5c2113b5396e627fb0eba5bd9d8b7f6cf6222a0cad",
+        "status": "confirmed",
+        "from": "0x5d7df7b73a0d67b4a11297475184dc645be56cc4",
+        "to": "0xec40494b5df080f01976b0869b73ae9b11d86cef",
+        "block_number": 56538886,
+        "value_eth": 0
+      },
+      "normalised_answer": {
+        "tx_hash": "0x97d40bb550d8dfa767b8aa5c2113b5396e627fb0eba5bd9d8b7f6cf6222a0cad",
+        "status": "confirmed",
+        "from": "0x5d7df7b73a0d67b4a11297475184dc645be56cc4",
+        "to": "0xec40494b5df080f01976b0869b73ae9b11d86cef",
+        "block": 56538886,
+        "value": "0"
+      },
+      "normalisation_notes": [
+        "block_number -> block",
+        "value_eth 0 ETH -> 0 wei"
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "passed": true
+        },
+        {
+          "field": "from",
+          "expected": "0x5d7df7b73a0d67b4a11297475184dc645be56cc4",
+          "actual": "0x5d7df7b73a0d67b4a11297475184dc645be56cc4",
+          "passed": true
+        },
+        {
+          "field": "to",
+          "expected": "0xec40494b5df080f01976b0869b73ae9b11d86cef",
+          "actual": "0xec40494b5df080f01976b0869b73ae9b11d86cef",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "56538886",
+          "actual": "56538886",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t21-plain-transfer",
+      "category": "plain_transfer",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xe6a8f1dfe8b8db282637acfda533ebbb292c9ee7217c02bc2be48c0e2aff0396",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xd61ae73b456fd8de2b13bb3bb914c29341dff700fc7db6e6a22f94c68ee5ff98",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDZhNzNiN2RlYTgyYjMyZDQ1YjljMzU0ODMyNWM3N2UzNTFiMjFlZmM2Y2YyNjdiYTBhNTgwOGU5YjI1NGM0NDgiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1ODk5OTkyfQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0xe6a8f1dfe8b8db282637acfda533ebbb292c9ee7217c02bc2be48c0e2aff0396",
+        "status": "confirmed",
+        "from": "0x625119fee5bbdb7290f17a6fdd9826bc28e07329",
+        "to": "0xe5bca0fec55afb385522e9e13df1a6e9a86beae0",
+        "block_number": 56538787,
+        "value_eth": 0.1
+      },
+      "normalised_answer": {
+        "tx_hash": "0xe6a8f1dfe8b8db282637acfda533ebbb292c9ee7217c02bc2be48c0e2aff0396",
+        "status": "confirmed",
+        "from": "0x625119fee5bbdb7290f17a6fdd9826bc28e07329",
+        "to": "0xe5bca0fec55afb385522e9e13df1a6e9a86beae0",
+        "block": 56538787,
+        "value": "100000000000000000"
+      },
+      "normalisation_notes": [
+        "block_number -> block",
+        "value_eth 0.1 ETH -> 100000000000000000 wei"
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "passed": true
+        },
+        {
+          "field": "from",
+          "expected": "0x625119fee5bbdb7290f17a6fdd9826bc28e07329",
+          "actual": "0x625119fee5bbdb7290f17a6fdd9826bc28e07329",
+          "passed": true
+        },
+        {
+          "field": "to",
+          "expected": "0xe5bca0fec55afb385522e9e13df1a6e9a86beae0",
+          "actual": "0xe5bca0fec55afb385522e9e13df1a6e9a86beae0",
+          "passed": true
+        },
+        {
+          "field": "value",
+          "expected": "100000000000000000",
+          "actual": "100000000000000000",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "56538787",
+          "actual": "56538787",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t22-plain-transfer",
+      "category": "plain_transfer",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x140df41bdc5cec83a61e26f68d901e7d3ca5dbdfa197ded24cf47091cc7ff359",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x0465941ddf43d13233782f6a2e157a52d6552c21c75c002b1c0587c58afb3127",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDgzMWQzNTVlZmY1YjQzYjQ3ZjZkZmEzMDI1ZTQ0Njg0MmNmYzVlNmI4NDlkMWJhNjk3NTFhZGYyZjcwZjlkYjEiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTAwMDA1fQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0x140df41bdc5cec83a61e26f68d901e7d3ca5dbdfa197ded24cf47091cc7ff359",
+        "status": "confirmed",
+        "from": "0xc3af235c41376a8c07d9db5c0d06ec5cc1c52a3e",
+        "to": "0x8dd195d59154e10ce56c36a47e7db8c837212c09",
+        "block_number": 56538730,
+        "value_eth": 0.1
+      },
+      "normalised_answer": {
+        "tx_hash": "0x140df41bdc5cec83a61e26f68d901e7d3ca5dbdfa197ded24cf47091cc7ff359",
+        "status": "confirmed",
+        "from": "0xc3af235c41376a8c07d9db5c0d06ec5cc1c52a3e",
+        "to": "0x8dd195d59154e10ce56c36a47e7db8c837212c09",
+        "block": 56538730,
+        "value": "100000000000000000"
+      },
+      "normalisation_notes": [
+        "block_number -> block",
+        "value_eth 0.1 ETH -> 100000000000000000 wei"
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": "confirmed",
+          "passed": true
+        },
+        {
+          "field": "from",
+          "expected": "0xc3af235c41376a8c07d9db5c0d06ec5cc1c52a3e",
+          "actual": "0xc3af235c41376a8c07d9db5c0d06ec5cc1c52a3e",
+          "passed": true
+        },
+        {
+          "field": "to",
+          "expected": "0x8dd195d59154e10ce56c36a47e7db8c837212c09",
+          "actual": "0x8dd195d59154e10ce56c36a47e7db8c837212c09",
+          "passed": true
+        },
+        {
+          "field": "value",
+          "expected": "100000000000000000",
+          "actual": "100000000000000000",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "56538730",
+          "actual": "56538730",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t23-unknown-tx",
+      "category": "unknown_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xb6f6693dafbdc68d96186b86f6f436bcaf78ade8d209b82446632317a3d0185a",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x7a728870d33ece0d4a1500ccff234a2c4adbcfb93cb66c61e6b1b1a9091f6449",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDQzODhhYmE0YTVmMjViZmMwMWEyYTZjMDMzM2QzNDhkOGM2ODJiNGE5YWQxNmRmZTk0Zjg5ZDEwYWZlNWRmYjciLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTAwMDI2fQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0xb6f6693dafbdc68d96186b86f6f436bcaf78ade8d209b82446632317a3d0185a",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "block_number": null,
+        "value_eth": null
+      },
+      "normalised_answer": {
+        "tx_hash": "0xb6f6693dafbdc68d96186b86f6f436bcaf78ade8d209b82446632317a3d0185a",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "block_number": null,
+        "value_eth": null
+      },
+      "normalisation_notes": [],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "not_found",
+          "actual": "not_found",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t24-unknown-tx",
+      "category": "unknown_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x3d371e73d60c751787cff99e973eed82f22f3346dadd01dee612fc74dd5ab25b",
+      "scoring_version": "v2-strict-unknown",
+      "provider_id": "8453",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xfef45aa1ced026bdc6b7cd6fb8332a14610d688f0ea5c661a0b51669806ede18",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDM3OTQ2ODc2Y2E0OThjMDljMGE3OTY3NWFlZTJlZGQ3NDU0NzQ4OTZmOWM0ZDRkZTcwM2U2Y2U4ZjJlMWYwZWEiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxOTQiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzUsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTAwMDM5fQ==",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0x3d371e73d60c751787cff99e973eed82f22f3346dadd01dee612fc74dd5ab25b",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "block_number": null,
+        "value_eth": null
+      },
+      "normalised_answer": {
+        "tx_hash": "0x3d371e73d60c751787cff99e973eed82f22f3346dadd01dee612fc74dd5ab25b",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "block_number": null,
+        "value_eth": null
+      },
+      "normalisation_notes": [],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "not_found",
+          "actual": "not_found",
+          "passed": true
+        }
+      ],
+      "receipt_verified_onchain": false
+    }
+  ],
+  "burner_balance_after_usdc": 27.98,
+  "burner_eth_after": 0.042945152105831906,
+  "balance_drop_usdc": 0.0,
+  "payment_rail": "escrow",
+  "escrow_settlement": "epoch ledger roots \u2014 no per-call on-chain tx; receipt_verified_onchain is False by design for escrow rows",
+  "escrow_ledger_before_usdc": 0.3,
+  "escrow_ledger_after_usdc": 0.18,
+  "escrow_ledger_unbilled_usdc": 0.12,
+  "receipt_verified_ledger": true
+}

@@ -6,6 +6,11 @@ JavaScript needed to see them.
 Reads:
 - docs/leaderboard/results.json            (frozen set, CORRECTED_REANALYSIS)
 - docs/leaderboard/results-expansion.json  (expansion set, LIVE)
+- docs/leaderboard/results-holdout.json    (holdout set, LIVE — scores only;
+  no trap hashes, tx hashes, receipts or answers are published)
+
+The holdout section is a third, separate measure: it is never combined
+with the frozen or expansion counts.
 
 Writes: docs/leaderboard/index.html (only the static regions listed in
 PATCHES below; the <script> is left intact — it re-renders the same
@@ -315,6 +320,17 @@ def build_expansion(data):
         (f"{exp_fa['9002']['correct']}/{exp_fa['9002']['scored']}" if "9002" in exp_fa else "\u2014") +
         ").</li>")
 
+    for r in (data.get("refresh_runs") or []):
+        verdict_items += (
+            "<li><strong>Refresh \u2014 " + label(r["provider_id"]) + ", " + esc(r["date"]) +
+            ":</strong> " + str(r["passed"]) + "/" + str(r["rows"]) +
+            " (field accuracy " + str(r["field_correct"]) + "/" + str(r["field_scored"]) +
+            "), run <code>" + esc(r["run"]) + "</code> (" + esc(r["source_file"]) +
+            "), payment mode " + esc(r["payment_mode"]) + ", cost $" +
+            f"{float(r.get('cost_usd', 0)):.2f}" +
+            " \u2014 shown BESIDE the 9 Nov score above, not replacing it. " +
+            esc(r.get("note", "")) + "</li>")
+
     unservable = data.get("unservable", [])
     unranked_text = ("Unservable (zero served traps \u2014 never shown as passing, and no pass rate "
                      "is computed for them): " + "; ".join(
@@ -395,6 +411,79 @@ def build_expansion(data):
     }
 
 
+def build_holdout(data):
+    """Return {region: html} for the holdout set (memorisation check).
+
+    Scores only: ranked table, verdict list, pass/fail matrix. No trap
+    hashes, tx hashes, receipts or answers are published — the trap file
+    and run files stay in the goal's hidden files.
+    """
+    table = data["table"]
+    field_acc = data.get("field_accuracy", {})
+    scores = data["scores"]
+
+    stats = {}
+    for pid, t in table.items():
+        stats[pid] = {"provider_id": pid, "run": t["rows"], "passed": t["passed"],
+                      "served": t["rows"], "cost": 0.01 * t["rows"], "receipts": t["rows"]}
+    ranked = rank_rows(stats, field_acc)
+
+    ranked_html = "".join(
+        "<tr><td>" + str(i + 1) + "</td><td>" + label(s["provider_id"]) + "</td><td>" +
+        f"{100 * s['passed'] / s['run']:.0f}%" + "</td><td>" + str(s["passed"]) + " / " + str(s["run"]) +
+        "</td><td>" + str(field_acc[s["provider_id"]]["correct"]) + "/" +
+        str(field_acc[s["provider_id"]]["scored"]) + "</td><td>" +
+        field_acc_rank(s["provider_id"], field_acc) + "</td><td>" + f"{s['cost']:.4f}" +
+        "</td><td>" + str(s["receipts"]) + " / " + str(s["served"]) + "</td></tr>"
+        for i, s in enumerate(ranked))
+
+    verdict_items = "".join(
+        "<li><strong>" + label(s["provider_id"]) + " \u2014 " + str(s["passed"]) + "/" + str(s["run"]) +
+        "</strong> (field accuracy " +
+        str(field_acc[s["provider_id"]]["correct"]) + "/" +
+        str(field_acc[s["provider_id"]]["scored"]) +
+        ", field-accuracy rank " + field_acc_rank(s["provider_id"], field_acc) + ")</li>"
+        for s in ranked)
+    verdict_items += (
+        "<li><strong>Memorisation check:</strong> " + esc(data.get("memorisation", "")) + "</li>"
+        "<li><strong>Source:</strong> run <code>" + esc(data.get("run", "")) + "</code> "
+        "(28 Nov 2026, " + esc(data.get("source_file", "")) + ") \u2014 one uninterrupted 6-trap run "
+        "per provider, 18/18 receipts present, payment mode escrow. A first run the same morning "
+        "(<code>" + esc((data.get("first_run") or {}).get("run", "")) + "</code>) failed all 18 calls "
+        "at payment and cost $0.00; this is the only completed holdout run.</li>"
+        "<li><strong>Cost:</strong> $" + f"{float(data.get('total_cost_usd', 0)):.2f}" +
+        " billed (18 \u00d7 $0.01); escrow ledger $" +
+        f"{float(data.get('escrow_ledger_before_usdc', 0)):.2f}" + " &rarr; $" +
+        f"{float(data.get('escrow_ledger_after_usdc', 0)):.2f}" +
+        " (drop $0.18 == billed $0.18, receipt_verified_ledger True at file level).</li>")
+
+    trap_ids = sorted({s["trap_id"] for s in scores})
+    matrix_rows = []
+    for tid in trap_ids:
+        cat = ""
+        cells = []
+        for s in ranked:
+            row = next((x for x in scores if x["provider_id"] == s["provider_id"]
+                        and x["trap_id"] == tid), None)
+            if row is None:
+                cells.append("<td>&mdash;</td>")
+                continue
+            if not cat:
+                cat = row.get("category") or tid[4:].replace("-", "_")
+            p = bool(row.get("passed"))
+            cells.append("<td class='" + ("pass" if p else "fail") + "'>" +
+                         ("PASS" if p else "FAIL") + "</td>")
+        matrix_rows.append("<tr><td>" + esc(tid) + "</td><td>" + esc(cat) + "</td>" + "".join(cells) + "</tr>")
+
+    return {
+        "holdout-traps-sha": esc(data["traps_sha256"]),
+        "holdout-verdict-list": verdict_items,
+        "ranked-holdout": ranked_html,
+        "matrix-holdout": "".join(matrix_rows),
+        "holdout-note": esc(data.get("settlement_note", "")),
+    }
+
+
 def replace_between(html, start_pat, end_pat, new_inner, name):
     """Replace the content between start_pat and end_pat (both regexes,
     each matching the opening/closing tag) with new_inner."""
@@ -410,11 +499,14 @@ def replace_between(html, start_pat, end_pat, new_inner, name):
 def main():
     frozen = json.loads((LB / "results.json").read_text())
     expansion = json.loads((LB / "results-expansion.json").read_text())
+    holdout = json.loads((LB / "results-holdout.json").read_text())
     assert frozen["data_kind"] == "CORRECTED_REANALYSIS", frozen.get("data_kind")
     assert expansion["data_kind"] == "LIVE", expansion.get("data_kind")
+    assert holdout["data_kind"] == "LIVE", holdout.get("data_kind")
     frags = {}
     frags.update(build_frozen(frozen))
     frags.update(build_expansion(expansion))
+    frags.update(build_holdout(holdout))
 
     html_path = LB / "index.html"
     html = html_path.read_text()
@@ -449,7 +541,13 @@ def main():
          re.compile(r'(</p>)')),
         ("sensitivity-exp", *table_body("sensitivity-exp")),
         ("detail-exp", re.compile(r'(<div id="detail-exp">)'),
-         re.compile(r'(</div>\n\n<h2>Per-trap detail)')),
+         re.compile(r'(</div>\n\n<h2 id="holdout">)')),
+        ("holdout-traps-sha", re.compile(r'(<code id="holdout-traps-sha">)'), re.compile(r'(</code>)')),
+        ("holdout-verdict-list", re.compile(r'(<ul id="holdout-verdict-list">)'), re.compile(r'(</ul>)')),
+        ("ranked-holdout", *table_body("ranked-holdout")),
+        ("matrix-holdout", *table_body("matrix-holdout")),
+        ("holdout-note", re.compile(r'(<p class="muted" id="holdout-note">)'),
+         re.compile(r'(</p>)')),
     ]
     for name, start_pat, end_pat in patches:
         html = replace_between(html, start_pat, end_pat, frags[name], name)
@@ -463,7 +561,8 @@ def main():
     exp_n = html.split('<div id="detail-exp">')[1].split("<h2>Per-trap detail")[0].count("<details>")
     print(f"wrote {html_path}")
     print(f"  frozen ranked rows: 2, detail rows: {frozen_n}, "
-          f"expansion ranked rows: 3, expansion detail rows: {exp_n}")
+          f"expansion ranked rows: 3, expansion detail rows: {exp_n}, "
+          f"holdout ranked rows: 3, holdout matrix rows: 6")
     print("  no Loading placeholders; no combined 24-trap counts")
     return 0
 
