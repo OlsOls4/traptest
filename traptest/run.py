@@ -117,13 +117,14 @@ def _new_run_id():
 
 
 def main(argv=None, today=None, transport=None, payment_provider=None,
-         balance_reader=None, receipt_verifier=None):
+         balance_reader=None, receipt_verifier=None, ledger_reader=None):
     """Run the loop. ``transport`` / ``payment_provider`` /
-    ``balance_reader`` / ``receipt_verifier`` are injection points
-    for tests (fake transport, no network, no spend); the live path
-    passes none of them and uses curl + the x402 provider + Sepolia
-    RPC. ``balance_reader(addr)`` returns (usdc, eth);
-    ``receipt_verifier(rows)`` returns (verified, total)."""
+    ``balance_reader`` / ``receipt_verifier`` / ``ledger_reader`` are
+    injection points for tests (fake transport, no network, no spend);
+    the live path passes none of them and uses curl + the x402 provider
+    + Sepolia RPC. ``balance_reader(addr)`` returns (usdc, eth);
+    ``receipt_verifier(rows)`` returns (verified, total);
+    ``ledger_reader(addr)`` returns the ledger_account dict."""
     parser = argparse.ArgumentParser(
         description="TrapTest live runner (gated, parametrised)")
     parser.add_argument("--intent", default=DEFAULT_INTENT)
@@ -182,7 +183,8 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
             verify_receipts)
         from .providers import (  # noqa: F401  (re-exported for clarity)
             DirectAskClient, MAX_CALL_USD, PurchaseFailedError,
-            PaymentRequiredError, TransportHTTPError, UnknownMinerError)
+            PaymentRequiredError, SpendCapRefusedError, TransportHTTPError,
+            UnknownMinerError)
         from .x402 import make_escrow_provider, make_x402_provider
     except ImportError:  # direct script execution: python traptest/run.py
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -193,7 +195,8 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
             verify_receipts)
         from traptest.providers import (  # noqa: F401
             DirectAskClient, MAX_CALL_USD, PurchaseFailedError,
-            PaymentRequiredError, TransportHTTPError, UnknownMinerError)
+            PaymentRequiredError, SpendCapRefusedError, TransportHTTPError,
+            UnknownMinerError)
         from traptest.x402 import make_escrow_provider, make_x402_provider
 
     if balance_reader is None:
@@ -201,6 +204,8 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
             return token_balance(addr), eth_balance(addr)
     if receipt_verifier is None:
         receipt_verifier = verify_receipts
+    if ledger_reader is None:
+        ledger_reader = ledger_account
 
     from .harness import BURNER  # noqa: E402  (single source of the burner address)
 
@@ -387,7 +392,7 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
     ledger_before = ledger_error = None
     if args.payment == "escrow":
         try:
-            ledger_before = ledger_account(payer_addr)
+            ledger_before = ledger_reader(payer_addr)
             print(f"escrow before: available "
                   f"{int(ledger_before.get('available') or 0) / 1e6:.2f} "
                   f"USDC (deposited "
@@ -397,10 +402,41 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
             print(f"ESCROW LEDGER READ FAILED (before): {ledger_error}",
                   file=sys.stderr)
 
+    # Pre-flight escrow-balance check (F3): refuse cleanly before
+    # spending if the ledger cannot cover this run's planned cost.
+    # Without it a short ledger buys until the node rejects each call
+    # and the rejections land as provider FAIL rows. The check is
+    # skipped when the ledger could not be read (best-effort read
+    # above) — a failed read must not block a run, the node still
+    # refuses any call it cannot settle.
+    if args.payment == "escrow" and ledger_before is not None:
+        n_new = sum(1 for t in traps for mid in provider_ids
+                    if (t.trap_id, mid) not in existing_pairs
+                    or (t.trap_id, mid) in retryable_pairs)
+        planned = min(n_new * CALL_PRICE_USD, args.spend_cap)
+        available_usd = int(ledger_before.get("available") or 0) / 1e6
+        if available_usd < planned:
+            print(f"ESCROW BALANCE SHORT: ledger available "
+                  f"${available_usd:.2f} cannot cover this run's planned "
+                  f"${planned:.2f} ({n_new} new pairs at "
+                  f"${CALL_PRICE_USD:.2f}/call, cap ${args.spend_cap:.2f}). "
+                  f"No purchase was made. Fund the escrow ledger first "
+                  f"(depositUSDC on the ledger diamond — see "
+                  f"docs/how-to-run.md §4 step 3) or narrow the run.",
+                  file=sys.stderr)
+            return 5
+
     rows = list(existing_doc.get("scores") or []) if existing_doc else []
     new_rows = []
     spent = 0.0
     escrow_credit = 0.0
+    # This run's own billed/credited totals. ``spent`` above is
+    # cumulative across --append runs (seeded from the existing file),
+    # so the post-loop ledger check MUST compare the ledger drop
+    # against run_spent only — comparing it against cumulative spent
+    # reads False on every correct --append escrow run.
+    run_spent = 0.0
+    run_escrow_credit = 0.0
     if existing_doc:
         spent = float(existing_doc.get("total_cost_usd") or 0)
         escrow_credit = float(existing_doc.get("escrow_credit_usd") or 0)
@@ -472,6 +508,25 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
                 continue
             try:
                 result = buy_once(trap, miner_id)
+            except SpendCapRefusedError as e:
+                # The runner's own budget refused the live challenge
+                # amount mid-run: a skipped_cap row, NOT a provider
+                # FAIL — the provider did nothing wrong. Same row
+                # shape as the pre-loop planning check, so it is
+                # excluded from pass-rate denominators and re-buyable
+                # with a raised cap. The per-call-ceiling refusal
+                # (>$0.05) is a plain PaymentRequiredError and stays
+                # a FAIL row below.
+                print(f"{label}: SKIPPED (spend cap): {str(e)[:200]}")
+                row = {**fail_row(trap, miner_id,
+                                  f"{type(e).__name__}: {str(e)}"),
+                       "skipped_cap": True}
+                rows.append(row)
+                new_rows.append(row)
+                escrow_credit += float(row.get("escrow_credit_usd") or 0)
+                run_escrow_credit += float(row.get("escrow_credit_usd") or 0)
+                save()
+                continue
             except (TransportHTTPError, PurchaseFailedError, PaymentRequiredError,
                     UnknownMinerError) as e:
                 # Single retry ONLY if nothing was paid: transport-level
@@ -485,12 +540,19 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
                         print(f"{label}: FAILED after retry: {type(e2).__name__}: {str(e2)[:200]}")
                         # Full error string to fail_row: it parses the
                         # payment.status structurally and truncates the
-                        # stored field itself (F7).
-                        row = fail_row(trap, miner_id,
-                                       f"{type(e2).__name__}: {str(e2)}")
+                        # stored field itself (F7). A cap refusal on
+                        # the retry is still a skip, not a FAIL.
+                        if isinstance(e2, SpendCapRefusedError):
+                            row = {**fail_row(trap, miner_id,
+                                              f"{type(e2).__name__}: {str(e2)}"),
+                                   "skipped_cap": True}
+                        else:
+                            row = fail_row(trap, miner_id,
+                                           f"{type(e2).__name__}: {str(e2)}")
                         rows.append(row)
                         new_rows.append(row)
                         escrow_credit += float(row.get("escrow_credit_usd") or 0)
+                        run_escrow_credit += float(row.get("escrow_credit_usd") or 0)
                         save()
                         continue
                 else:
@@ -502,15 +564,35 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
                     rows.append(row)
                     new_rows.append(row)
                     escrow_credit += float(row.get("escrow_credit_usd") or 0)
+                    run_escrow_credit += float(row.get("escrow_credit_usd") or 0)
                     save()
                     continue
+            except Exception as e:  # noqa: BLE001 — per-pair containment (F4)
+                # One bad pair (e.g. a 200 with a garbage non-JSON
+                # body) must never crash the whole run: record an
+                # honest fail row with the exception type and keep
+                # going. No payment was attempted on this path, so
+                # no retry: the failure may be post-payment state
+                # we cannot safely re-enter.
+                print(f"{label}: FAILED (unexpected {type(e).__name__}): "
+                      f"{str(e)[:200]} — recorded as a fail row, run continues")
+                row = fail_row(trap, miner_id,
+                               f"{type(e).__name__}: {str(e)}")
+                rows.append(row)
+                new_rows.append(row)
+                escrow_credit += float(row.get("escrow_credit_usd") or 0)
+                run_escrow_credit += float(row.get("escrow_credit_usd") or 0)
+                save()
+                continue
             if result.charged:
                 # Charge the cap against what the call actually cost:
                 # the served cost when reported, else the 402 challenge
                 # amount that was signed (F4) — never an assumed $0.
-                spent += float(result.cost_usd
-                               if result.cost_usd is not None
-                               else (result.challenge_amount_usd or 0))
+                charged_cost = float(result.cost_usd
+                                     if result.cost_usd is not None
+                                     else (result.challenge_amount_usd or 0))
+                spent += charged_cost
+                run_spent += charged_cost
             row = build_scored_row(trap, by_id[trap.trap_id], miner_id,
                                    args.intent, result)
             print(f"{label}: charged={result.charged} cost={result.cost_usd} "
@@ -528,7 +610,19 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
     try:
         verified, total = receipt_verifier(new_rows)
         if total:
-            print(f"receipts verified on-chain: {verified}/{total} settled")
+            if args.payment == "escrow":
+                # Escrow receipts carry a receipt_hash/epoch_id and
+                # NO tx_hash by design, so verify_receipts honestly
+                # counts them 0/N "settled" on-chain — printing that
+                # as "0/N settled" reads as a settlement failure.
+                # Settlement proof for this rail is the ledger drop
+                # below, not an on-chain tx.
+                print(f"escrow receipts: {total} receipt(s) carry "
+                      f"receipt_hash/epoch_id, no per-call on-chain tx "
+                      f"by design; settlement proof is the ledger drop "
+                      f"(see below)")
+            else:
+                print(f"receipts verified on-chain: {verified}/{total} settled")
     except Exception as e:  # noqa: BLE001 — any verifier/RPC failure
         verification_error = f"{type(e).__name__}: {e}"
         print(f"RECEIPT VERIFICATION FAILED: {verification_error}. "
@@ -552,16 +646,35 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
     # design (their receipts carry a receipt_hash/epoch_id, no tx_hash).
     ledger_after = None
     ledger_verified = None
+    ledger_drop = None
+    ledger_alt_verified = None
     if args.payment == "escrow":
         try:
-            ledger_after = ledger_account(payer_addr)
+            ledger_after = ledger_reader(payer_addr)
             if ledger_before is not None:
-                drop = (int(ledger_before.get("available") or 0)
-                        - int(ledger_after.get("available") or 0)) / 1e6
-                ledger_verified = abs(drop - spent) < 0.005
+                ledger_drop = (int(ledger_before.get("available") or 0)
+                               - int(ledger_after.get("available") or 0)) / 1e6
+                # Compare the drop against THIS run's billed total
+                # only (run_spent), never the cumulative total: on an
+                # --append run the drop is this run's charges while
+                # cumulative spent includes every earlier run.
+                # Whether a failed call's escrow_credit_pending $0.01
+                # also debits `available` immediately is NOT
+                # established from the node's ledger semantics, so
+                # the credit term is NOT in the verified comparison
+                # — it is recorded as a second figure below instead
+                # of silently picking the formula that reads True.
+                # A False here stays evidence, not a gate: charges
+                # land in the next ledger epoch, so epoch lag can
+                # legitimately read False on a correct run, and it
+                # never changes the exit code.
+                ledger_verified = abs(ledger_drop - run_spent) < 0.005
+                ledger_alt_verified = (
+                    abs(ledger_drop - (run_spent + run_escrow_credit)) < 0.005)
                 print(f"escrow after: available "
                       f"{int(ledger_after.get('available') or 0) / 1e6:.2f} "
-                      f"USDC, drop ${drop:.2f} vs billed ${spent:.2f} — "
+                      f"USDC, drop ${ledger_drop:.2f} vs this run billed "
+                      f"${run_spent:.2f} — "
                       f"ledger verified: {ledger_verified}")
         except Exception as e:  # noqa: BLE001 — ledger read is best-effort
             ledger_error = f"{type(e).__name__}: {e}"
@@ -603,6 +716,14 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
                 int(ledger_after.get("unbilled") or 0) / 1e6)
         if ledger_verified is not None:
             doc["receipt_verified_ledger"] = ledger_verified
+            # Decomposition of the check, so a False is diagnosable:
+            # the drop, this run's billed total, this run's failed-call
+            # escrow credit, and the alternative comparison (drop vs
+            # billed + credit) whose semantics are unestablished.
+            doc["escrow_ledger_drop_usdc"] = round(ledger_drop, 4)
+            doc["escrow_ledger_run_billed_usdc"] = round(run_spent, 4)
+            doc["escrow_ledger_run_credit_usdc"] = round(run_escrow_credit, 4)
+            doc["escrow_ledger_alt_verified"] = ledger_alt_verified
     if verification_error:
         doc["receipt_verification_error"] = verification_error
     if balance_error:
@@ -617,7 +738,10 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
         return 8
     print(f"DONE ({run_id}): {len(new_rows)} new rows, spent ${spent:.2f}, "
           f"balance {bal_before} -> {bal_after} USDC (drop {bal_before - bal_after:.2f}), "
-          f"ETH {eth_before} -> {eth_after}")
+          f"ETH {eth_before} -> {eth_after}"
+          + (f", escrow ledger verified: {ledger_verified}"
+             if args.payment == "escrow" and ledger_verified is not None
+             else ""))
     for mid in provider_ids:
         rs = [r for r in new_rows if r.get("provider_id") == mid and not r.get("skipped_cap")]
         p = sum(1 for r in rs if r.get("passed"))

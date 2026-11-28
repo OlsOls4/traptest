@@ -1,11 +1,16 @@
-# TrapTest — submission pack (live, 6 Nov 2026)
+# TrapTest — submission pack (live, 28 Nov 2026)
 
 **Status: LIVE RUN COMPLETE 6 Nov 2026, corrected re-score 8 Nov 2026, expansion
 set t13–t24 DONE 9 Nov 2026 (scoring v2, separate leaderboard section; the 12
 expansion pairs were uploaded to Anjoman 9 Nov 17:09 — 12 stored, 0 already
-there, 0 refused; Admitted ·12 new), not yet submitted. Hidden holdout
+there, 0 refused; Admitted ·12 new), not yet submitted under a track rubric.
+The final submission form IS live on Anjoman (`/dashboard/submit`, found 28 Nov
+evening; no Evaluators section) and generic entry details were saved 28 Nov
+21:11 — see §1 route row and §4. Hidden holdout
 re-run DONE 28 Nov 2026 (run-20261128T102045Z-2ea097, 18/18 served via
-escrow, no memorisation signal — see §1 holdout row and §3). Every number below is event-period (1 Nov–1 Dec 2026)
+escrow, no memorisation signal — see §1 holdout row and §3). Truvian expansion
+refresh DONE 28 Nov 2026 (run-20261128T210333Z-e9ba6b, 12/12, 47/47).
+Repo head d14907d2 (28 Nov 2026). Every number below is event-period (1 Nov–1 Dec 2026)
 evidence from `results-live/full-run-2026-11-06.json` (60 rows,
 `data_kind: LIVE`, strict original) and
 `results-live/results-corrected-2026-11-08.json` (corrected re-score).
@@ -30,17 +35,17 @@ not on this list is unverified and must not appear on a submission surface.
 | Purchase flow | Direct Ask `POST /engine/v1/ask/{minerId}`; price from live 402 challenge, never catalogue `cost_per_call: "0.00"` | docs.telegraphprotocol.com |
 | Evidence per served call | `cost_usd`, `signal_hash`, `X-TELEGRAPH-RECEIPT` | Same |
 | Testnet | Trap queries are Base Sepolia txs (chain 84532). Payment settles on Ethereum Sepolia (eip155:11155111); accepted token `0xcc194e1a843B658526D0D5C431f670028582Ae17` ("USD Coin", open mint, self-minted — NOT Circle faucet USDC `0x1c7d…`). Engine `https://devnode.telegraphprotocol.com/engine` | Docs + live 402 challenges + on-chain verification, 1–6 Nov 2026 |
-| Judging | /100 (TRACK 03 Evaluator rubric, verified live 8 Nov 2026): Measurement validity 40 (minimum 28/40 to qualify), Integrity and robustness 15, Reproducibility and protocol compatibility 10, Useful evaluation coverage and demonstrated improvement 10, Documentation and integration clarity 5, Organic growth / education / developer activation 20 (5+5+5+5); need 70/100 AND pass 28/40 on Measurement validity | Official rules (live check, 8 Nov) |
+| Judging | /100 (Evaluator track rubric, verified live 8 Nov 2026): Measurement validity 40 (minimum 28/40 to qualify), Integrity and robustness 15, Reproducibility and protocol compatibility 10, Useful evaluation coverage and demonstrated improvement 10, Documentation and integration clarity 5, Organic growth / education / developer activation 20 (5+5+5+5); need 70/100 AND pass 28/40 on Measurement validity | Official rules (live check, 8 Nov) |
 | Prize context | $10,000 programme total; main $7,000 (Apps & Agents $3,000, Miners $2,000, Evaluators $2,000) + $3,000 December challenges. TrapTest is Evaluator-led — do not claim the $10,000 or the $3,000 Apps slice as its prize | Official rules |
 | Entry fee | Site says "free to register" (27 Oct) | Live browser |
-| Test count | 165 tests, all passing (`python3 -m unittest discover -s tests`, 13 Nov 2026) | Repo tests |
-| Live results (corrected) | 12 frozen traps × 5 providers = 60 rows, 6 Nov 2026 run, corrected re-score 8 Nov 2026. Corrected: Truvian 8453: 4/12 (t07, t08, t11, t12; field accuracy 37/47). TxLens 9002: 2/12 (t11 + t12 only; field accuracy 2/47). LiveCert 4433: 0/12 served (503). Sigil 9010: 0/12 served (HTTP 500 upstream 404). OnChain Intel 900: 0/12 served (HTTP 500 upstream 400). Strict original (preserved verbatim in the corrected file): Truvian 3/12, field accuracy 36/47 — only t08 changed. Billed $0.26 on 6 Nov including $0.02 smoke tests ($0.24 in the run file + $0.02 smoke); $0.24 settled into Telegraph escrow credit, NOT billed. 8 Nov re-run (`results-live/replay-2026-11-08.json`): 24 calls, $0.24, scores stable (Truvian 4/12, TxLens 2/12). Burner 30.00 → 28.48 test USDC by 9 Nov (cumulative drop $1.52: $1.25 billed + $0.27 escrow credit; 30.00 → 29.26, drop $0.74, was the 8 Nov state). 24 served receipts verified on-chain (6 Nov) + 24 re-run receipts (8 Nov), verified on-chain by backfill 13 Nov 2026 (see `receipt_backfill` in the replay file). | `results-live/results-corrected-2026-11-08.json` (CORRECTED_REANALYSIS), `results-live/full-run-2026-11-06.json` (LIVE, strict original), `results-live/replay-2026-11-08.json` (LIVE re-run, 8 Nov), `docs/leaderboard/results.json` (copy of the corrected file) |
-| Live results — expansion set (9 Nov 2026) | ADDITIVE set t13–t24 (`traps-frozen-2026-11-09.json`, SHA-256 `940a00400477e0aefb38afe1da20fb98cc03b187e7218da252d322fd4699b5ba`; frozen 12 untouched), scoring v2 disclosed: token traps score the NATIVE tx value (0 wei for t13/t14); unknown traps carry the strict-unknown rule; field accuracy co-primary. 36 served rows, all receipts verified on-chain: ChainWire 1707307 (Cross-Checked) 11/12 (field 46/47; only t17 fails — reverted value returned 0, expected 607000000000000 wei); Truvian 8453 2/12 (t17, t18; field 39/49); TxLens 9002 2/12 (t23, t24 only; field 2/47). Truvian t23/t24 fail only under v2, on its `from` source label — a provenance string, not a hallucinated address. Refresh 28 Nov 2026 (run-20261128T210333Z-e9ba6b, escrow, $0.12): Truvian 8453 12/12 (field 47/47) on the same expansion set — shown beside the 9 Nov 2/12, not replacing it; both the missing-status defect and the t23/t24 source-label artefact are fixed provider-side. Settlement for the refresh is ledger-verified (escrow $0.30 → $0.18), not per-call on-chain, by design for escrow rows. Verity 9001 (HTTP 500 upstream 404) and INTERLOCK 9007 (HTTP 503 no_compatible_miner) served 0 — unservable. ChainWire 7317307 / 7307 t13-pass probes only (full sets not run — cap). Combined 24-trap (NOT one uniform measure): Truvian 6/24 (field 76/96), TxLens 4/24 (field 4/94); ChainWire expansion-only. Expansion task spend $0.42 (cap $0.50): $0.24 expansion run + $0.12 ChainWire 1707307 full set + $0.03 probes billed + $0.03 Verity escrow; wallet 29.26 → 28.84 test USDC, then the $0.36 clean re-run took it to 28.48 (cumulative 30.00 → 28.48, drop $1.52). The 12 expansion pairs were uploaded to Anjoman 9 Nov 17:09 (browser), 12 stored / 0 already there / 0 refused; Admitted ·12 new. A signed-in dashboard re-check 13 Nov confirmed all 12 expansion pairs eligible (Eligible ·25 total: 13 original + 12 expansion). | `docs/leaderboard/results-expansion.json` (LIVE, 36 rows), `results-live/expansion-run-2026-11-09.json`, `results-live/expansion-run-1707307-rest-2026-11-09.json`, `results-live/probe-*.json`, `traps-frozen-2026-11-09.json` |
-| Live results — hidden holdout (28 Nov 2026) | 6 traps h01–h06 (one per category, frozen 9 Nov 17:55:26Z, SHA-256 `639ae5cdc07ebb44cd6bdecfe464e03f829f4d4a1725b88f7c9235014e2b576d`; ground truth verified against two public RPCs; no provider had seen any holdout hash before the final run). First run 28 Nov 09:20 failed all 18 calls at payment (the engine's 402 now lists Base Sepolia Circle USDC first, which the burner holds none of; the Ethereum route is now escrow-only). Second run 28 Nov 10:20 (run-20261128T102045Z-2ea097, escrow, $0.18, cap $0.25): ChainWire 1707307 4/6 (field 22/24), Truvian 8453 5/6 (field 23/24), TxLens 9002 1/6 (field 1/24). No memorisation signal: TxLens identical to public (1/6 vs 2/12), ChainWire lower on holdout (4/6 vs 11/12 expansion), Truvian much higher (5/6 vs 2/12 — its public score looks stale; it now returns `status` correctly). Settlement: escrow ledger $0.48 → $0.30, `receipt_verified_ledger` True at file level; escrow settles in epoch ledger roots, NOT per-call on-chain txs, so `receipt_verified_onchain` is False on all 18 rows by design — cite the ledger drop, not on-chain verification, for these rows. | `hidden_files/holdout-run-2-2026-11-28.json` (18 rows, in the goal's hidden files only — holdout trap hashes stay private until deliberately published) |
+| Test count | 192 tests, all passing (`python3 -m unittest discover -s tests`, 28 Nov 2026) | Repo tests |
+| Live results (corrected) | 12 frozen traps × 5 providers = 60 rows, 6 Nov 2026 run, corrected re-score 8 Nov 2026. Corrected: Truvian 8453: 4/12 (t07, t08, t11, t12; field accuracy 37/47). TxLens 9002: 2/12 (t11 + t12 only; field accuracy 2/47). LiveCert 4433: 0/12 served (503). Sigil 9010: 0/12 served (HTTP 500 upstream 404). OnChain Intel 900: 0/12 served (HTTP 500 upstream 400). Strict original (preserved verbatim in the corrected file): Truvian 3/12, field accuracy 36/47 — only t08 changed. Billed $0.26 on 6 Nov including $0.02 smoke tests ($0.24 in the run file + $0.02 smoke); $0.24 settled into Telegraph escrow credit, NOT billed. 8 Nov re-run (`results-live/replay-2026-11-08.json`): 24 calls, $0.24, scores stable (Truvian 4/12, TxLens 2/12). Burner 30.00 → 28.48 test USDC by 9 Nov (cumulative drop $1.52: $1.25 billed + $0.27 escrow credit; 30.00 → 29.26, drop $0.74, was the 8 Nov state). Latest (28 Nov): burner wallet 27.48 test USDC (after the second $0.50 escrow deposit — the $0.50 drop from 28.48 was the first 28 Nov escrow deposit, not spend); Telegraph escrow available $0.50 (ledger $0.17 → $0.67 top-up → $0.50 after the partial control run, $0.17 billed, 7 calls refused at payment — control incomplete, see the control-rerun log in the goal hidden files). 24 served receipts verified on-chain (6 Nov) + 24 re-run receipts (8 Nov), verified on-chain by backfill 13 Nov 2026 (see `receipt_backfill` in the replay file). | `results-live/results-corrected-2026-11-08.json` (CORRECTED_REANALYSIS), `results-live/full-run-2026-11-06.json` (LIVE, strict original), `results-live/replay-2026-11-08.json` (LIVE re-run, 8 Nov), `docs/leaderboard/results.json` (copy of the corrected file) |
+| Live results — expansion set (9 Nov 2026) | ADDITIVE set t13–t24 (`traps-frozen-2026-11-09.json`, SHA-256 `940a00400477e0aefb38afe1da20fb98cc03b187e7218da252d322fd4699b5ba`; frozen 12 untouched), scoring v2 disclosed: token traps score the NATIVE tx value (0 wei for t13/t14); unknown traps carry the strict-unknown rule; field accuracy co-primary. 36 served rows, all receipts verified on-chain: ChainWire 1707307 (Cross-Checked) 11/12 (field 46/47; only t17 fails — reverted value returned 0, expected 607000000000000 wei); Truvian 8453 2/12 (t17, t18; field 39/49); TxLens 9002 2/12 (t23, t24 only; field 2/47). Truvian t23/t24 fail only under v2, on its `from` source label — a provenance string, not a hallucinated address. Refresh 28 Nov 2026 (run-20261128T210333Z-e9ba6b, escrow, $0.12): Truvian 8453 12/12 (field 47/47) on the same expansion set — shown beside the 9 Nov 2/12, not replacing it; both the missing-status defect and the t23/t24 source-label artefact are fixed provider-side. Settlement for the refresh is ledger-verified (escrow $0.30 → $0.18), not per-call on-chain, by design for escrow rows. Verity 9001 (HTTP 500 upstream 404) and INTERLOCK 9007 (HTTP 503 no_compatible_miner) served 0 — unservable. ChainWire 7317307 / 7307 t13-pass probes only (full sets not run — cap). Combined 24-trap (NOT one uniform measure; as of 9 Nov, before the 28 Nov refresh): Truvian 6/24 (field 76/96), TxLens 4/24 (field 4/94); ChainWire expansion-only. Expansion task spend $0.42 (cap $0.50): $0.24 expansion run + $0.12 ChainWire 1707307 full set + $0.03 probes billed + $0.03 Verity escrow; wallet 29.26 → 28.84 test USDC, then the $0.36 clean re-run took it to 28.48 (cumulative 30.00 → 28.48, drop $1.52). The 12 expansion pairs were uploaded to Anjoman 9 Nov 17:09 (browser), 12 stored / 0 already there / 0 refused; Admitted ·12 new. A signed-in dashboard re-check 13 Nov confirmed all 12 expansion pairs eligible (Eligible ·25 total: 13 original + 12 expansion). | `docs/leaderboard/results-expansion.json` (LIVE, 36 rows), `results-live/expansion-run-2026-11-09.json`, `results-live/expansion-run-1707307-rest-2026-11-09.json`, `results-live/probe-*.json`, `traps-frozen-2026-11-09.json` |
+| Live results — hidden holdout (28 Nov 2026) | 6 traps h01–h06 (one per category, frozen 9 Nov 17:55:26Z, SHA-256 `639ae5cdc07ebb44cd6bdecfe464e03f829f4d4a1725b88f7c9235014e2b576d`; ground truth verified against two public RPCs; no provider had seen any holdout hash before the final run). First run 28 Nov 09:20 failed all 18 calls at payment (the engine's 402 now lists Base Sepolia Circle USDC first, which the burner holds none of; the Ethereum route is now escrow-only). Second run 28 Nov 10:20 (run-20261128T102045Z-2ea097, escrow, $0.18, cap $0.25): ChainWire 1707307 4/6 (field 22/24), Truvian 8453 5/6 (field 23/24), TxLens 9002 1/6 (field 1/24). No memorisation signal: TxLens identical to public (1/6 vs 2/12), ChainWire lower on holdout (4/6 vs 11/12 expansion), Truvian much higher (5/6 vs 2/12 — its public score looks stale; it now returns `status` correctly). Settlement: escrow ledger $0.48 → $0.30, `receipt_verified_ledger` True at file level; escrow settles in epoch ledger roots, NOT per-call on-chain txs, so `receipt_verified_onchain` is False on all 18 rows by design — cite the ledger drop, not on-chain verification, for these rows. **h01 note:** ChainWire and Truvian returned byte-identical answers on h01 and both failed `value` by 5 wei — consistent with float64 rounding in the providers' value_eth → wei conversion, NOT a ground-truth error (the expected value is Decimal-exact). The strict scorer correctly fails both; the shared 5-wei miss strengthens the finding of a common upstream value-rounding weakness rather than weakening the holdout. No score changed, nothing re-frozen. | `hidden_files/holdout-run-2-2026-11-28.json` (18 rows, in the goal's hidden files only — holdout trap hashes stay private until deliberately published) |
 | Demo video | v3.2, 2026-11-13, `docs/demo-video/traptest-v3-2-full.mp4` — DONE, 3:08 (188.1 s), 1280×720; v3.1 re-rendered at natural speed, never slowed (v3.1, 3:11, 190.6 s, local file `docs/demo-video/traptest-v3-1-full.mp4`, PUBLIC at https://youtu.be/z7mHzCqG1JQ); v3 (3:05, 184.8 s, local file `docs/demo-video/traptest-v3-full.mp4`, PUBLIC at https://youtu.be/XB9LljuT9Ck); v2 (2:42, 161.6 s, local file `docs/demo-video/traptest-demo-2026-11-08.mp4`) superseded as the submission video; v1 (2:36, 155.8 s, 1280×720, local file `docs/demo-video/traptest-demo-2026-11-06.mp4`) superseded earlier. v3.2 PUBLIC at https://youtu.be/5o46sCyNeqo (v2 PUBLIC at https://youtu.be/993JOD3JRXs, audio approved by the user, 9 Nov 2026). Narration script + storyboard in `docs/demo-video/narration.md`. | Submission |
 | Repo | https://github.com/OlsOls4/traptest — PUBLIC (main branch) | GitHub |
-| **UNVERIFIED — do not claim** | UK prize eligibility; payout currency/method/timing (re-checked 1 Nov and 6 Nov, still unpublished) | Re-check before submitting |
-| Evaluator submission route (VERIFIED 8 Nov, Discord #hackathon) | There is NO sign-in on the hackathon website and none is needed — the hackathon is completely open. Sign in on anjoman.ai (Telegraph's dashboard). Evaluation material is submitted at anjoman.ai/dashboard/eval. No GitHub bounty issue exists for `ONCHAIN_TX_LOOKUP_GENERAL`, so there is nothing to /claim for this intent. The final submission form does NOT exist yet — Ahmed Ali 25 Nov: "will be opened at the end" / "shared towards the end of the hackathon" (Samad 23 Nov: "within two to three days"); watch Discord, deadline 1 Dec 23:59 UTC. Apps directory: TrapTest SUBMITTED 25 Nov 12:26 (category On-chain; live app = leaderboard, source = repo), status "In review" — appears in the public directory once approved. | Discord server findings, 8 Nov 2026 (`~/workspace/goals/traptest-telegraph-season-ii-submission/hidden_files/discord-server-findings-2026-11-08.md`); Ahmed Ali #hackathon 25 Nov 04:01/10:25/11:38; Anjoman Apps record 25 Nov 12:26 |
+| **UNVERIFIED — do not claim** | UK prize eligibility; payout currency/method/timing (re-checked 1 Nov, 6 Nov and 28 Nov, still unpublished — rules page still only points at the terms, no linked text) | Re-check before submitting |
+| Evaluator submission route (VERIFIED 8 Nov, Discord #hackathon; form found live 28 Nov) | There is NO sign-in on the hackathon website and none is needed — the hackathon is completely open. Sign in on anjoman.ai (Telegraph's dashboard). Evaluation material is submitted at anjoman.ai/dashboard/eval. No GitHub bounty issue exists for `ONCHAIN_TX_LOOKUP_GENERAL`, so there is nothing to /claim for this intent. The final submission form IS live at anjoman.ai/dashboard/submit (found 28 Nov evening; no Evaluators section) — generic entry details saved 28 Nov 21:11 (TrapTest, ollymcbride4@gmail.com, OlsOls4; showcase permissions ticked, buyer introductions unchecked); nothing has been submitted under a track rubric. The earlier "form opens later" quotes (Ahmed Ali 25 Nov: "will be opened at the end"; Samad 23 Nov: "within two to three days") are superseded history. Apps directory: TrapTest SUBMITTED 25 Nov 12:26 (category On-chain; live app = leaderboard, source = repo), status "In review" — appears in the public directory once approved. | Discord server findings, 8 Nov 2026 (`~/workspace/goals/traptest-telegraph-season-ii-submission/hidden_files/discord-server-findings-2026-11-08.md`); Ahmed Ali #hackathon 25 Nov 04:01/10:25/11:38; Anjoman Apps record 25 Nov 12:26; form found live 28 Nov evening, entry details saved 28 Nov 21:11 |
 
 ## 2. Short public summary (draft — final wording frozen with the truth list)
 
@@ -92,7 +97,9 @@ not on this list is unverified and must not appear on a submission surface.
   settled; see `docs/how-to-run.md` §4). 8 Nov re-run: 24 calls, $0.24
   billed, scores stable (Truvian 4/12, TxLens 2/12). Burner wallet 30.00 →
   28.48 test USDC by 9 Nov (cumulative drop $1.52: $1.25 billed + $0.27 escrow
-  credit, verified on-chain; 30.00 → 29.26, drop $0.74, was the 8 Nov state). Spend caps: the per-run hard cap defaults
+  credit, verified on-chain; 30.00 → 29.26, drop $0.74, was the 8 Nov state).
+  Latest (28 Nov): burner wallet 27.98 test USDC; Telegraph escrow available
+  $0.18 (ledger $0.48 → $0.30 holdout, → $0.18 refresh). Spend caps: the per-run hard cap defaults
   to $0.30 (`traptest/run.py` `DEFAULT_SPEND_CAP_USD`; `scripts/full_run.py`
   `SPEND_CAP_USD`); the $0.50 figure was the 6 Nov session cap only
   (`scripts/mini_run.py` `SESSION_CAP_USD = 0.50`: full run + smoke +
@@ -139,10 +146,11 @@ not on this list is unverified and must not appear on a submission surface.
   replacing it.
   Verity 9001 and INTERLOCK 9007 served 0 (unservable). ChainWire
   7317307 / 7307 passed the t13 probe only. Providers diverge on ≥3
-  traps (TxLens vs Truvian: 4; ChainWire vs either incumbent: 9), so
+  traps (TxLens vs Truvian: 4; ChainWire vs Truvian: 11; ChainWire vs
+  TxLens: 9), so
   the expansion set separates providers where the frozen set only
   suggested a gap. Combined 24-trap numbers (Truvian 6/24, TxLens
-  4/24) are NOT one uniform measure — the two sets use different
+  4/24 — as of 9 Nov, before the 28 Nov refresh) are NOT one uniform measure — the two sets use different
   semantics — and are never presented as such. Expansion task spend
   $0.42 (cap $0.50); wallet 29.26 → 28.84 test USDC, then the $0.36 clean
   re-run took it to 28.48. All 36 served
@@ -168,7 +176,14 @@ not on this list is unverified and must not appear on a submission surface.
   the first holdout attempt the same morning failed all 18 calls at
   payment on the changed 402 challenge. Escrow settles in epoch ledger
   roots, not per-call on-chain txs — cite the ledger drop for these rows,
-  not on-chain verification.
+  not on-chain verification. **h01 note:** ChainWire and Truvian returned
+  byte-identical answers on h01 and both failed `value` by 5 wei —
+  consistent with float64 rounding in the providers' value_eth → wei
+  conversion, NOT a ground-truth error (the expected value is
+  Decimal-exact). The strict scorer correctly fails both; the shared
+  5-wei miss strengthens the finding of a common upstream value-rounding
+  weakness rather than weakening the holdout. No score changed, nothing
+  re-frozen.
 - **Honest limits (repeat on the submission surface):** [No independent
   adoption is claimed. All usage to date is testnet evaluation by the
   author during the event window. Testnet use is not adoption. No user,
@@ -183,7 +198,7 @@ not on this list is unverified and must not appear on a submission surface.
   change to the buy–score–rank loop is needed. No mainnet run has been made
   and none is claimed.
 - **How to try:** repo https://github.com/OlsOls4/traptest (PUBLIC,
-  head f4551ce9, 13 Nov 13:34Z). Reviewer replay: dry-run first with
+  head d14907d2, 28 Nov 2026). Reviewer replay: dry-run first with
   `python3 -m traptest.run --traps traps-frozen-2026-11-06.json
   --providers 9002,8453 --out results-live/replay-<date>.json --dry-run`,
   then the same command without `--dry-run`; or the historical scripts
@@ -198,12 +213,15 @@ not on this list is unverified and must not appear on a submission surface.
 
 ## 4. Submission contents checklist (H2 website)
 
-- [ ] Project details (TrapTest, Evaluator-led; submit evaluation material at
+- [x] Project details (TrapTest, Evaluator-led; submit evaluation material at
   anjoman.ai/dashboard/eval — verified route, 8 Nov Discord findings: no
   sign-in on the hackathon website, sign in on anjoman.ai; no GitHub bounty
   issue exists for this intent, so nothing to /claim; final submission form
-  opens later and will be shared in Discord before 1 Dec)
-  — **VERIFIED 8 Nov; watch Discord for the final form opening.**
+  IS live on Anjoman at anjoman.ai/dashboard/submit — generic entry details
+  saved 28 Nov 21:11, no Evaluators section, nothing submitted under a
+  track rubric)
+  — **SAVED 28 Nov 21:11 (TrapTest, ollymcbride4@gmail.com, OlsOls4;
+  showcase permissions ticked, buyer introductions unchecked).**
 - [x] Demo video, 2–5 min: hook → one live judge path (input → competing
   answers → pass/fail with receipts → re-rank) → failure case on screen
   → how to reproduce. No mock footage presented as live. **DONE:
@@ -225,6 +243,33 @@ not on this list is unverified and must not appear on a submission surface.
   major open-source reuse, if any, disclosed with licences — **to
   confirm at submission (no third-party code beyond stdlib + the
   Telegraph Engine API; state that).**
+
+### Disclosures (28 Nov 2026 — state plainly on the submission)
+
+- **Escrow implementation source.** The escrow payment path used for the
+  28 Nov holdout and Truvian refresh runs was built from Telegraph's
+  official MCP server, `telegraphprotocol/telegraph-mcp`
+  (`src/pay.ts`, `src/chain.ts`, `src/config.ts`) — Telegraph's own
+  published escrow/ledger client code, not a third-party payment
+  library. Escrow settles in epoch ledger roots, not per-call on-chain
+  txs; settlement is cited via the ledger drop ($0.48 → $0.30 holdout,
+  → $0.18 refresh), never as on-chain verification.
+- **Superseded Anjoman pairs (t04/t06/t10).** The corrected t04/t06/t10
+  preference pairs re-uploaded to Anjoman 8 Nov 11:38 did NOT take — the
+  corrected rows went to a superseded-duplicates bucket and the original
+  weaker pairs remain in effect in the pool (superseded ·3; no replace
+  control on the eval page). The pool therefore holds the weaker
+  originals, not the corrections; the staged Anjoman pair fixes listed
+  in the README are unapplied, and asking the organisers is the only
+  route if replacement matters. The leaderboard scores are unaffected —
+  scoring reads the frozen trap files, not the pool rows.
+- **Provider improvement (activation evidence).** Truvian fixed both
+  defects TrapTest flagged (missing `status`; the t23/t24 source label
+  in `from`) and the 28 Nov re-run scores 12/12 on the expansion set
+  (47/47 fields) beside the 9 Nov 2/12. An independent developer acted
+  on the work, verifiably, with a dated before/after — see
+  `docs/provider-fix-guides/truvian.md` (offer fulfilled 28 Nov) and the
+  leaderboard "Latest measurement" table.
 
 ## 5. Submission-check steps (hackathon_submission_check skill)
 
@@ -251,16 +296,19 @@ not on this list is unverified and must not appear on a submission surface.
    video version/length, evidence links) so the next check starts from
    a confirmed state.
 
-## 6. Gaps for the live demo (6 Nov 2026 status)
+## 6. Gaps for the live demo (28 Nov 2026 status)
 
 - [ ] Day-1 gates: prize-payment terms (UK) — **STILL UNPUBLISHED, state
-  plainly**; free testnet USDC/gas — **RESOLVED (open mint + PoW
+  plainly** (re-checked 28 Nov: the official rules page still contains
+  only the generic pointer to the prize-payment terms, with no linked
+  terms text); free testnet USDC/gas — **RESOLVED (open mint + PoW
   faucet)**; competing supply re-confirmed live — **DONE (24 miners,
   5 attempted, 2 served)**; Evaluator submission route —
   **VERIFIED 8 Nov (Discord): no sign-in on the hackathon website, sign in
   on anjoman.ai, eval material at anjoman.ai/dashboard/eval, no GitHub
   bounty issue for this intent so nothing to /claim; final submission form
-  opens later — watch Discord before 1 Dec**.
+  IS live on Anjoman (`/dashboard/submit`, found 28 Nov evening; no
+  Evaluators section) — generic entry details saved 28 Nov 21:11**.
 - [x] Live purchase loop implemented and run against testnet in-window
   (6 Nov 2026).
 - [x] Fixed trap set committed before scoring, ground truth checked
@@ -269,6 +317,6 @@ not on this list is unverified and must not appear on a submission surface.
   and the mock file removed from every submitted surface.
 - [x] Demo video recorded from the live run (v1, 2:36), with the failure
   case visible on screen — v2 (2026-11-08) DONE, supersedes v1.
-- [x] Repo public (https://github.com/OlsOls4/traptest, head f4551ce9,
-  13 Nov 13:34Z) with the final how-to-run — and the
+- [x] Repo public (https://github.com/OlsOls4/traptest, head d14907d2,
+  28 Nov 2026) with the final how-to-run — and the
   submission verified live after saving.

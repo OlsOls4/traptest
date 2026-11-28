@@ -121,6 +121,17 @@ class UnknownMinerError(TelegraphError):
     """Miner id absent from the freshly fetched catalogue. Refused pre-flight."""
 
 
+class SpendCapRefusedError(PaymentRequiredError):
+    """A 402 challenge refused by the runner's spend guard (the live
+    amount would exceed the remaining run cap). A subclass of
+    PaymentRequiredError so existing callers still treat it as an
+    unpaid refusal — but run.py maps it to a ``skipped_cap`` row,
+    not a provider FAIL: the provider is not at fault for the
+    runner's own budget decision. The per-call-ceiling refusal
+    (amount > $0.05) is NOT this error: that is a provider pricing
+    anomaly and stays a FAIL row."""
+
+
 @dataclass
 class PurchaseResult:
     intent: str
@@ -132,6 +143,13 @@ class PurchaseResult:
     charged: bool = False
     challenge_amount_usd: float | None = None
     payment_mode: str | None = None
+    # The escrow 402 entry that produced this payment (scheme /
+    # network / payTo / amount only — never a signature), when the
+    # payment went over the escrow rail. Recorded so a run's payee
+    # can be audited post-hoc from the results file (the 28 Nov
+    # escrow runs stored no challenge at all, which is what made
+    # the live payTo unverifiable from the repo).
+    escrow_entry: dict | None = None
     # True when a served (charged) call returned no cost figure: the
     # cost is recorded as None, NOT silently filled in from the 402
     # challenge amount (see _served_result). A missing cost is a
@@ -154,6 +172,7 @@ class PurchaseResult:
             "challenge_amount_usd": self.challenge_amount_usd,
             "payment_mode": self.payment_mode,
             "cost_missing": self.cost_missing,
+            "escrow_entry": self.escrow_entry,
             "intent": self.intent,
             "miner_id": self.miner_id,
         }
@@ -319,23 +338,46 @@ def parse_402_challenge(status, body, headers) -> dict:
     if not isinstance(raw, dict):
         raw = {}
     # x402 challenges sometimes nest under "accepts" / "challenge" / "payment".
+    # The "accepts" list is PRESERVED on raw (it used to be dropped by
+    # the flattening, so a body-only 402 could never feed the escrow
+    # provider — make_escrow_provider reads raw["accepts"]). Entries
+    # using the body spelling ("price": "$0.01", no "amount") are
+    # normalised to an atomic "amount" so both spellings work.
     for nest in ("accepts", "challenge", "payment"):
         nested = raw.get(nest)
         if isinstance(nested, list) and nested and all(isinstance(e, dict) for e in nested):
             chosen = next((e for e in nested if e.get("scheme") == "exact"), nested[0])
-            raw = {**chosen, **{k: v for k, v in raw.items() if k != nest}}
+            normalised = []
+            for entry in nested:
+                entry = dict(entry)
+                if entry.get("amount") is None and entry.get("price") is not None:
+                    try:
+                        usd = float(str(entry["price"]).replace("$", "").replace(",", "").strip())
+                        entry["amount"] = str(int(round(usd * 1_000_000)))
+                    except (TypeError, ValueError):
+                        pass
+                normalised.append(entry)
+            raw = {**chosen, **{k: v for k, v in raw.items() if k != nest},
+                   "accepts": normalised}
             break
         if isinstance(nested, dict):
             raw = {**nested, **{k: v for k, v in raw.items() if k != nest}}
             break
 
     amount = None
+    # "amount" is x402 smallest-unit USDC (6 decimals) — the header
+    # path already treats it that way; the body path used to treat it
+    # as USD, so a body escrow entry ("amount": "10000") parsed as
+    # $10,000 and was refused by the ceiling. "price"/"price_usd"/
+    # "amount_usd" are USD.
     for key in ("amount_usd", "price_usd", "amount", "price"):
         if raw.get(key) is not None:
             try:
                 amount = float(str(raw[key]).replace("$", "").replace(",", "").strip())
             except (TypeError, ValueError):
                 continue
+            if key == "amount":
+                amount = amount / 1_000_000
             break
     if amount is None and raw.get("maxAmountRequired") is not None:
         try:
@@ -368,7 +410,23 @@ def parse_402_challenge(status, body, headers) -> dict:
     }
 
 
-def _served_result(intent, miner_id, resp, charged, challenge_amount, mode):
+def _escrow_entry_from_challenge(challenge):
+    """The escrow entry (scheme/network/payTo/amount only) from a
+    parsed 402 challenge, or None. Never includes a signature."""
+    if not isinstance(challenge, dict):
+        return None
+    raw = challenge.get("raw") or {}
+    for entry in raw.get("accepts") or []:
+        if isinstance(entry, dict) and entry.get("scheme") == "escrow":
+            return {"scheme": "escrow",
+                    "network": entry.get("network"),
+                    "payTo": entry.get("payTo") or entry.get("pay_to"),
+                    "amount": entry.get("amount") or entry.get("price")}
+    return None
+
+
+def _served_result(intent, miner_id, resp, charged, challenge_amount, mode,
+                   challenge=None):
     data = resp.json() if resp.body else {}
     if not isinstance(data, dict):
         data = {}
@@ -397,10 +455,13 @@ def _served_result(intent, miner_id, resp, charged, challenge_amount, mode):
     answer = data.get("answer", data.get("result", data))
     if not isinstance(answer, dict):
         answer = {"value": answer}
+    escrow_entry = (_escrow_entry_from_challenge(challenge)
+                    if mode == "escrow" else None)
     return PurchaseResult(intent=intent, miner_id=miner_id, answer=answer,
                           cost_usd=cost, signal_hash=signal, receipt=receipt,
                           charged=charged, challenge_amount_usd=challenge_amount,
-                          payment_mode=mode, cost_missing=cost_missing)
+                          payment_mode=mode, cost_missing=cost_missing,
+                          escrow_entry=escrow_entry)
 
 
 class ProviderClient:
@@ -456,7 +517,7 @@ class DirectAskClient(ProviderClient):
                 f"refusing to sign")
         if self.spend_guard is not None and amount is not None \
                 and not self.spend_guard(amount):
-            raise PaymentRequiredError(
+            raise SpendCapRefusedError(
                 challenge,
                 f"402 challenge amount ${amount:.2f} would exceed the "
                 f"remaining spend cap; refusing to sign")
@@ -506,7 +567,8 @@ class DirectAskClient(ProviderClient):
             raise PurchaseFailedError(
                 paid.status, paid.body.decode("utf-8", "replace")[:500])
         return _served_result(intent, miner_id, paid, True,
-                              challenge["amount_usd"], self.payment_mode)
+                              challenge["amount_usd"], self.payment_mode,
+                              challenge)
 
     def buy_result(self, intent: str, miner_id: str, params: dict,
                    verify_miner: bool = True, miner_entry: dict | None = None) -> PurchaseResult:
@@ -559,7 +621,8 @@ class DirectAskClient(ProviderClient):
                     raise PurchaseFailedError(
                         paid.status, paid.body.decode("utf-8", "replace")[:500])
                 return _served_result(intent, miner_id, paid, True,
-                                      challenge["amount_usd"], self.payment_mode)
+                                      challenge["amount_usd"], self.payment_mode,
+                                      challenge)
             raise PurchaseFailedError(
                 resp.status, resp.body.decode("utf-8", "replace")[:500]) from e
         if resp.status == 402:

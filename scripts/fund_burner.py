@@ -88,6 +88,41 @@ yourself — the token has an open mint function.
    The dry-run prints the payer address and the max cost ($0 at
    dry-run — nothing is bought or written).
 
+4. Deposit that USDC into the Telegraph escrow ledger — the live 402
+   pays from the pre-funded escrow balance, NOT from the wallet.
+   (28 Nov 2026: the engine's 402 lists Base Sepolia Circle USDC
+   first for the exact rail, which a fresh burner does not hold; the
+   escrow rail is the working payment path.)
+
+   Ledger diamond (escrow contract, also the escrow payTo):
+   0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b on Ethereum Sepolia.
+   Its usdcToken() is the accepted USDC above. depositUSDC takes
+   the amount only — the token is fixed by the diamond.
+
+   First approve the diamond to pull the USDC, then deposit
+   (example: $0.50 = 500000 atomic units):
+     cast send {TOKEN} "approve(address,uint256)" \\
+       0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b 500000 \\
+       --rpc-url https://ethereum-sepolia-rpc.publicnode.com \\
+       --private-key <YOUR_BURNER_KEY>   # never share this key
+     cast send 0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b \\
+       "depositUSDC(uint256)" 500000 \\
+       --rpc-url https://ethereum-sepolia-rpc.publicnode.com \\
+       --private-key <YOUR_BURNER_KEY>   # never share this key
+   Selectors: approve 0x095ea7b3, depositUSDC 0xf688bcfb.
+   Verified live 28 Nov 2026: approve + depositUSDC(500000)
+   settled (status 1) and the ledger read $0.50 available.
+   Or via Etherscan Sepolia: token contract -> approve, then the
+   diamond contract -> depositUSDC.
+
+5. Check the ledger (free read) before running anything:
+     curl https://devnode.telegraphprotocol.com/v1/ledger/account/{addr}
+   Confirm `available` (micro-USDC) covers the run cost — the runner
+   refuses to start an escrow run the ledger cannot cover. `available`
+   drops as soon as a call is charged; `unbilled` is the part of the
+   current epoch not yet folded into `charged` / `balance`, so
+   `available = balance - unbilled`.
+
 Do NOT use Circle faucet USDC (0x1c7d4b196cb0c7b01d743fbc6116a902379c7238):
 signing for that token is rejected by the facilitator.
 """

@@ -3,3 +3,9 @@
 # Everything else the runner uses is Python stdlib (argparse, json,
 # subprocess/curl, tempfile) plus the live engine over HTTPS.
 eth-account==0.14.0
+# Test runner: the suite is 192 tests (165 + the 27-test escrow suite in
+# tests/test_escrow.py). A clean venv has no pytest without this line
+# (the unittest path, `python -m unittest discover -s tests`, needs
+# no pytest — but `pytest tests/` is the documented quick check, so
+# pytest is a listed dependency, not an undocumented extra step).
+pytest==9.2.0

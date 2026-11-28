@@ -8,6 +8,8 @@ No mock footage. Video file: `traptest-demo-2026-11-08.mp4` in this folder.
 Local file only — DO NOT upload anywhere. v1
 (`traptest-demo-2026-11-06.mp4`, 2:36) is kept intact in this folder.**
 
+**Note (28 Nov 2026): this narration is the v2 script. The submitted video is v3.2 (13 Nov 2026, https://youtu.be/5o46sCyNeqo, 3:08) — same narration, re-rendered at natural speed; no v3.2 narration file exists. Numbers below are the 6–8 Nov run, correct for this cut; later measurements (28 Nov Truvian refresh 12/12, hidden holdout) are on the leaderboard, not in the video.**
+
 Core message: Telegraph ranks AI providers. TrapTest buys the same
 known-answer question from competing providers and shows who got it
 right — with receipts.

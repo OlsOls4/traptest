@@ -33,13 +33,14 @@ is the settlement proof (see ``make_escrow_provider``).
 """
 import base64
 import json
+import re
 import secrets
 import time
 
 from eth_account import Account
 from eth_account.messages import encode_defunct
 
-from .providers import MAX_CALL_USD, USDC_BY_NETWORK
+from .providers import MAX_CALL_USD, USDC_BY_NETWORK, USDC_SEPOLIA
 
 X402_VERSION = 1
 
@@ -59,6 +60,48 @@ TOKEN_NAME_BY_ASSET = {
     "0xcc194e1a843b658526d0d5c431f670028582ae17": "USD Coin",
     "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238": "USDC",
 }
+
+# Escrow rail pins — GATED on a live 402 capture, 28 Nov 2026 ~21:20 UTC
+# (unpaid POST /v1/ask/8453; see
+# goals/traptest-telegraph-season-ii-submission/hidden_files/
+# council-loops-2026-11-28/loop-1-live-402-capture.json). The live
+# escrow entry's payTo IS the ledger diamond below — not the 1 Nov
+# exact-entry payTo 0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b (which
+# was the exact rail's payee then; the exact entry has since rotated
+# to a Base Sepolia payee). The escrow entry carries NO asset/token
+# field, so the token is only enforced when the challenge names one.
+ESCROW_PAY_TO = "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b"  # ledger diamond, Sepolia
+ESCROW_NETWORK = "eip155:11155111"
+ESCROW_TOKEN = USDC_SEPOLIA  # Telegraph's accepted USDC, 6 decimals
+
+
+def _escrow_amount_atomic(escrow: dict) -> int:
+    """Smallest-unit USDC amount for an escrow entry, or raise.
+
+    Accepts the header spelling (``amount: "10000"``, atomic uUSDC)
+    and the body spelling (``price: "$0.01"``). A non-integer atomic
+    amount (e.g. ``"10000.0"``) is refused: ``str(amount)`` would put
+    it verbatim into ``authorization.value`` and the node would
+    reject it."""
+    raw_amount = escrow.get("amount")
+    if raw_amount is not None:
+        text = str(raw_amount).strip()
+        if not re.fullmatch(r"\d+", text):
+            raise ValueError(
+                f"escrow amount {raw_amount!r} is not an integer atomic "
+                "amount; refusing to sign")
+        return int(text)
+    price = escrow.get("price") or escrow.get("price_usd")
+    if price is not None:
+        try:
+            usd = float(str(price).replace("$", "").replace(",", "").strip())
+        except (TypeError, ValueError):
+            raise ValueError(
+                f"escrow entry has no usable amount ({price!r}); refusing to sign")
+        if usd <= 0:
+            raise ValueError("escrow entry has no positive amount; refusing to sign")
+        return int(round(usd * 1_000_000))
+    raise ValueError("escrow entry has no usable amount; refusing to sign")
 
 
 def _chain_id(network: str) -> int:
@@ -105,23 +148,36 @@ def make_escrow_provider(private_key):
                 "402 challenge offers no escrow entry; refusing to sign")
         network = escrow.get("network")
         pay_to = escrow.get("payTo") or escrow.get("pay_to")
-        amount = escrow.get("amount")
         if not pay_to:
             raise ValueError("escrow entry has no payTo; refusing to sign")
-        try:
-            amount_usd = float(amount) / 1_000_000
-        except (TypeError, ValueError):
+        # Pin: the live escrow payTo is the ledger diamond (captured
+        # 28 Nov 2026, see ESCROW_PAY_TO). A tampered 402 naming any
+        # other payee is refused before any signature, exactly as the
+        # per-call ceiling is enforced at the signer.
+        if str(pay_to).lower() != ESCROW_PAY_TO.lower():
             raise ValueError(
-                "escrow entry has no usable amount; refusing to sign")
+                f"escrow payTo {pay_to!r} is not the ledger diamond "
+                f"{ESCROW_PAY_TO}; refusing to sign")
+        if str(network) != ESCROW_NETWORK:
+            raise ValueError(
+                f"escrow network {network!r} is not {ESCROW_NETWORK}; "
+                "refusing to sign")
+        # Token binding, where the challenge provides one: the live
+        # escrow entry carries no asset field, so this only fires on
+        # a challenge that names a (wrong) token.
+        asset = escrow.get("asset") or escrow.get("token")
+        if asset and str(asset).lower() != ESCROW_TOKEN.lower():
+            raise ValueError(
+                f"escrow entry names asset {asset!r}, not the accepted "
+                f"USDC {ESCROW_TOKEN}; refusing to sign")
+        amount_atomic = _escrow_amount_atomic(escrow)
+        amount_usd = amount_atomic / 1_000_000
         if amount_usd <= 0:
             raise ValueError("escrow entry has no positive amount; refusing to sign")
         if amount_usd > MAX_CALL_USD:
             raise ValueError(
                 f"escrow amount ${amount_usd:.2f} exceeds the per-call "
                 f"ceiling of ${MAX_CALL_USD:.2f}; refusing to sign")
-        if not network or not str(network).startswith("eip155:"):
-            raise ValueError(
-                f"escrow entry names an unsupported network: {network!r}")
         extra = escrow.get("extra") or {}
         template = extra.get("message") if isinstance(extra, dict) else None
         if not template:
@@ -131,17 +187,44 @@ def make_escrow_provider(private_key):
         authorization = {
             "from": payer,
             "to": pay_to,
-            "value": str(amount),
+            "value": str(amount_atomic),
             "validAfter": str(now - 10),
             "validBefore": str(now + 60),
             "nonce": "0x" + secrets.token_hex(32),
         }
         # The node rebuilds the message with the wallet lowercased.
+        # All four core placeholders must be present, {to}/{value}/
+        # {amount} are substituted when the template uses them, and
+        # the rendered message must contain no leftover placeholder
+        # and must itself name the payee and the amount (the live
+        # template embeds both as literal lines) — otherwise the
+        # signature would authorise text the node cannot verify, or
+        # text that does not bind this payment. Fail closed.
+        missing = [p for p in ("{from}", "{nonce}", "{validAfter}", "{validBefore}")
+                   if p not in template]
+        if missing:
+            raise ValueError(
+                f"escrow message template is missing placeholders {missing}; "
+                "refusing to sign")
         message = (template
                    .replace("{from}", payer.lower())
+                   .replace("{to}", pay_to)
+                   .replace("{value}", str(amount_atomic))
+                   .replace("{amount}", str(amount_atomic))
                    .replace("{nonce}", authorization["nonce"])
                    .replace("{validAfter}", authorization["validAfter"])
                    .replace("{validBefore}", authorization["validBefore"]))
+        leftover = re.findall(r"\{[^}]*\}", message)
+        if leftover:
+            raise ValueError(
+                f"escrow message template has unsubstituted placeholders "
+                f"{leftover}; refusing to sign")
+        if pay_to.lower() not in message.lower():
+            raise ValueError(
+                "rendered escrow message does not name the payTo; refusing to sign")
+        if str(amount_atomic) not in message:
+            raise ValueError(
+                "rendered escrow message does not name the amount; refusing to sign")
         signed = account.sign_message(encode_defunct(text=message))
         envelope = {
             "x402Version": 2,

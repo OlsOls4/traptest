@@ -1,4 +1,4 @@
-# TrapTest — live build (6 Nov 2026, corrected re-score 8 Nov 2026)
+# TrapTest — live build (6 Nov 2026, corrected re-score 8 Nov 2026; holdout + Truvian refresh 28 Nov 2026)
 
 **In 60 seconds:** TrapTest is a lie-detector for Telegraph's intelligence
 market. It buys fixed trap transaction queries — queries whose correct answer
@@ -11,24 +11,32 @@ trusted — not just who is ranked first.
 **Results:**
 - Expansion set (9 Nov 2026, t13–t24, scoring v2): ChainWire 1707307 — 11/12 (field accuracy 46/47).
 - Frozen set (6 Nov 2026, corrected re-score 8 Nov): Truvian 8453 — 4/12, TxLens 9002 — 2/12.
+- **Truvian refresh (28 Nov 2026, same expansion set): 12/12 (field accuracy 47/47)** — both defects fixed provider-side; shown beside the 9 Nov 2/12, not replacing it (run-20261128T210333Z-e9ba6b, escrow, $0.12).
+- **Hidden holdout (28 Nov 2026, h01–h06, six traps no provider had seen): ChainWire 4/6, Truvian 5/6, TxLens 1/6 — no memorisation signal** (run-20261128T102045Z-2ea097, escrow, $0.18). Three measures now (frozen + expansion + holdout), never combined.
 - Leaderboard: `docs/leaderboard/` (live at https://olsols4.github.io/traptest/docs/leaderboard/) · Demo video v3.2: https://youtu.be/5o46sCyNeqo (3:08; v3.1 at https://youtu.be/z7mHzCqG1JQ, v3 at https://youtu.be/XB9LljuT9Ck, v2 at https://youtu.be/993JOD3JRXs).
 
 **Next step:**
-- Open the leaderboard (`docs/leaderboard/`, or the live link above) and check both ranked tables and both verdicts.
-- Verify in 60 seconds with no spend: the checks in `docs/how-to-run.md` §2 (165 tests + the static leaderboard page).
-- One-trap dry-run (validates traps, key, providers and output path; spends and writes nothing): `python3 -m traptest.run --traps traps-replay-2026-11-08.json --providers 9002,8453 --key .burner-replay.key --out results-live/replay-2026-11-08.json --dry-run`
+- Open the leaderboard (`docs/leaderboard/`, or the live link above) and check all three ranked tables and all three verdicts — plus the "Latest measurement (28 Nov 2026)" table at the top, which is the current ranking.
+- Verify in 60 seconds with no spend: the checks in `docs/how-to-run.md` §2 (192 tests + the static leaderboard page).
+- One-command replay (tests + live miners + dry-run; spends and writes nothing): `./scripts/replay.sh` — or the dry-run directly: `.venv/bin/python -m traptest.run --traps traps-frozen-2026-11-09.json --providers 9002,8453 --key .burner3.key --out results-live/replay-<date>.json --dry-run --payment escrow`
+
+**New in the repo (28 Nov 2026):**
+- Hidden holdout — 6 traps (h01–h06, frozen 9 Nov, SHA-256 `639ae5cd…`), run 28 Nov 10:20 (run-20261128T102045Z-2ea097, escrow, $0.18): ChainWire 4/6, Truvian 5/6, TxLens 1/6. No memorisation signal — Truvian is higher on unseen traps than on the public set, ChainWire lower, TxLens identical. A first run the same morning failed all 18 calls at payment (the engine's 402 now lists Base Sepolia Circle USDC first); the escrow route is the working payment path. Holdout trap hashes stay private (goal hidden files only).
+- Truvian refresh — the provider fixed both defects TrapTest flagged (missing `status`; the t23/t24 source label in `from`) and the 28 Nov re-run scores 12/12 on the expansion set (field 47/47, run-20261128T210333Z-e9ba6b, escrow, $0.12), beside the 9 Nov 2/12. That is an independent developer acting on the work, verifiably, with a dated before/after — the activation evidence the entry's growth case rests on.
+- Final submission form is LIVE on Anjoman (`/dashboard/submit`, found 28 Nov evening; no Evaluators section). Generic entry details saved 28 Nov 21:11 (TrapTest, ollymcbride4@gmail.com, OlsOls4; showcase permissions ticked, buyer introductions unchecked). Nothing has been submitted under a track rubric.
+- Repo head `d14907d2` (28 Nov). Burner wallet 27.48 test USDC (28 Nov, after the $0.50 escrow top-up); Telegraph escrow available $0.50 (ledger $0.17 → $0.67 top-up → $0.50 after the partial control run, $0.17 billed; 7 calls refused at payment — see `hidden_files/council-loops-2026-11-28/loop-1-control-rerun-log.md` in the goal files).**
 
 **New in the repo (13 Nov 2026):**
 - Starter kit — reuse the trap format on a new intent: `starter-kit/` (template + worked example; the example files are teaching examples only — never submit them to Anjoman as real material).
 - How to evaluate a tx-intelligence provider: `docs/how-to-evaluate-a-provider.md` — the method, the strict scoring rules, and the escrow and x402 payment findings.
 - Provider fix guides: `docs/provider-fix-guides/` — what Truvian, TxLens and ChainWire would need to change to improve their scores, each with a dated re-run offer.
 
-## Build log (13 Nov 2026)
+## Build log (28 Nov 2026)
 
 **Status: LIVE RUN COMPLETE 6 Nov 2026, corrected re-score 8 Nov 2026,
 re-run 8 Nov 2026 (24 calls, $0.24, scores stable); expansion clean re-run
 9 Nov 2026 (36 calls, $0.36, 36/36 receipts verified). Repo PUBLIC
-(https://github.com/OlsOls4/traptest, head 5ba71220, 9 Nov 17:13Z).
+(https://github.com/OlsOls4/traptest, head d14907d2, 28 Nov 2026).
 Registered 27 Oct 2026 (Olly McBride, Individual, Discord ols0817, project
 TrapTest). 24 frozen traps (12 on 6 Nov + 12 expansion on 9 Nov), all
 event-period (1 Nov–1 Dec 2026): frozen set 12 traps × 5 providers =
@@ -51,23 +59,30 @@ material ADMITTED 8 Nov 11:20–11:21 (12 preference pairs + 1 truth source);
 rollover VERIFIED 8 Nov 17:36 — all 13 rows eligible (pool 702 rows,
 5 eligible submitters at that snapshot). Expansion pairs UPLOADED 9 Nov
 17:09 (browser): 12 stored, 0 already there, 0 refused; Admitted ·12 new;
-pool 1,045 → 1,057 rows from 6 contributors. Live pool API 13 Nov: 898
-eligible, 1,057 total, 6 submitters (eligible_submitters 6). A signed-in
-dashboard re-check is still pending to confirm the 12 expansion rows'
-admitted-vs-eligible state. Bounties repo starred. X posts 1–3 all LIVE
+pool 1,045 → 1,057 rows from 6 contributors. Live pool API snapshot
+25 Nov 17:24 UTC: 934 eligible, 1,075 total, 9 submitters. A signed-in
+dashboard re-check 13 Nov confirmed all 12 expansion pairs eligible
+(Eligible ·25 total: 13 original + 12 expansion). Bounties repo starred. X posts 1–3 all LIVE
 (posted by the user himself: post 1, 8 Nov
 https://x.com/OlsOls4/status/2119431200389447911; post 2, 12 Nov
 https://x.com/OlsOls4/status/2121001361965789577; post 3, 12 Nov);
-milestone post scheduled 14 Nov 09:00 GMT (revised draft approved 13 Nov).
-Final submission form still does not exist — it opens later and will be
-shared in Discord before the 1 Dec deadline.**
+milestone post scheduled 14 Nov 09:00 GMT (revised draft approved 13 Nov)
+— that date is 14 days past and its live status is UNVERIFIED; struck as
+a next step, do not claim it as live. Final submission form IS live on
+Anjoman (`/dashboard/submit`, found 28 Nov evening; no Evaluators
+section); generic entry details saved 28 Nov 21:11. Latest balances:
+burner wallet 27.48 test USDC (28 Nov, after the second $0.50 escrow
+deposit — the $0.50 drop from 28.48 was the first 28 Nov escrow deposit,
+not spend); Telegraph escrow available $0.50 (ledger $0.17 → $0.67 top-up
+→ $0.50 after the partial control run, $0.17 billed, 7 calls refused at
+payment — see the control-rerun log in the goal hidden files).**
 
-**Submission status (13 Nov 2026):**
-- Submitted: evaluation material admitted on Anjoman 8 Nov 11:20–11:21 (12 preference pairs + 1 truth source; pool went 4 → 5 contributors, activation threshold met). Rollover verified 8 Nov 17:36 — all 13 rows eligible (pool 702 rows, 5 eligible submitters at that snapshot). Expansion pairs uploaded 9 Nov 17:09 (browser): 12 stored, 0 already there, 0 refused; Admitted ·12 new; pool 1,045 → 1,057 rows from 6 contributors. Live pool API 13 Nov: 898 eligible, 1,057 total, 6 submitters. A signed-in dashboard re-check 13 Nov confirmed all 12 expansion pairs eligible (Eligible ·25 total: 13 original + 12 expansion). Final project submission form does not exist yet — it opens later and will be shared in Discord before the 1 Dec deadline.
-- Done and ready: live run (60 rows), corrected re-score, 8 Nov re-run (24 calls, scores stable), expansion clean re-run 9 Nov (36 calls, $0.36, 36/36 receipts verified), leaderboard page (both sets pre-rendered), how-to-run, submission pack, evaluation material for Anjoman (`anjoman-material/`; 24 preference pairs + 1 truth source submitted), demo video v3.2 PUBLIC (https://youtu.be/5o46sCyNeqo; v3.1 at https://youtu.be/z7mHzCqG1JQ, v3 at https://youtu.be/XB9LljuT9Ck, v2 at https://youtu.be/993JOD3JRXs), repo public (main branch), bounties repo starred, X posts 1–3 all live (posted by the user himself 8 + 12 Nov).
-- Not yet: final submission form (does not exist yet — it opens later and will be shared in Discord before the 1 Dec deadline); milestone post (scheduled 14 Nov 09:00 GMT, revised draft approved 13 Nov).
-- Next step: the staged Anjoman pair fixes (t04/t06/t10) were re-uploaded 8 Nov 11:38 and did NOT take — the corrected rows went to a superseded-duplicates bucket and the original weaker pairs remain in effect (no replace control on the eval page; asking the organisers is the only route if replacement matters). Watch Discord for the final submission form.
-- Expansion set DONE 9 Nov 2026 (t13–t24, scoring v2, separate leaderboard section): ChainWire 1707307 — 11/12 (field 46/47); Truvian 8453 — 2/12 (field 39/49); TxLens 9002 — 2/12 (field 2/47); Verity 9001 / INTERLOCK 9007 unservable; ChainWire 7317307 / 7307 t13-pass probes only. Combined 24-trap (NOT one uniform measure): Truvian 6/24, TxLens 4/24. Expansion task spend $0.42 (cap $0.50); clean re-run $0.36; wallet 28.84 → 28.48 test USDC after the clean re-run (cumulative 30.00 → 28.48, drop $1.52: $1.25 billed + $0.27 escrow credit). Expansion pairs uploaded to Anjoman 9 Nov 17:09 (browser), 12 stored / 0 already there / 0 refused; Admitted ·12 new.
+**Submission status (28 Nov 2026):**
+- Submitted: evaluation material admitted on Anjoman 8 Nov 11:20–11:21 (12 preference pairs + 1 truth source; pool went 4 → 5 contributors, activation threshold met). Rollover verified 8 Nov 17:36 — all 13 rows eligible (pool 702 rows, 5 eligible submitters at that snapshot). Expansion pairs uploaded 9 Nov 17:09 (browser): 12 stored, 0 already there, 0 refused; Admitted ·12 new; pool 1,045 → 1,057 rows from 6 contributors. Live pool API snapshot 25 Nov 17:24 UTC: 934 eligible, 1,075 total, 9 submitters. A signed-in dashboard re-check 13 Nov confirmed all 12 expansion pairs eligible (Eligible ·25 total: 13 original + 12 expansion). Final project submission form IS live on Anjoman (`/dashboard/submit`, found 28 Nov evening; no Evaluators section) — generic entry details saved 28 Nov 21:11 (TrapTest, ollymcbride4@gmail.com, OlsOls4; showcase permissions ticked, buyer introductions unchecked). Nothing has been submitted under a track rubric.
+- Done and ready: live run (60 rows), corrected re-score, 8 Nov re-run (24 calls, scores stable), expansion clean re-run 9 Nov (36 calls, $0.36, 36/36 receipts verified), hidden holdout run 28 Nov (18 calls, escrow, $0.18, no memorisation signal), Truvian expansion refresh 28 Nov (12 calls, escrow, $0.12, 12/12), leaderboard page (all three sets pre-rendered, plus the "Latest measurement (28 Nov 2026)" table), how-to-run, submission pack, evaluation material for Anjoman (`anjoman-material/`; 24 preference pairs + 1 truth source submitted), demo video v3.2 PUBLIC (https://youtu.be/5o46sCyNeqo; v3.1 at https://youtu.be/z7mHzCqG1JQ, v3 at https://youtu.be/XB9LljuT9Ck, v2 at https://youtu.be/993JOD3JRXs), repo public (main branch, head d14907d2), bounties repo starred, X posts 1–3 all live (posted by the user himself 8 + 12 Nov).
+- Not yet: final submission under a track rubric (the form has no Evaluators section; entry details saved, nothing submitted); milestone post (scheduled 14 Nov 09:00 GMT — date passed, live status UNVERIFIED, struck as a next step).
+- Next step: the staged Anjoman pair fixes (t04/t06/t10) were re-uploaded 8 Nov 11:38 and did NOT take — the corrected rows went to a superseded-duplicates bucket and the original weaker pairs remain in effect (no replace control on the eval page; asking the organisers is the only route if replacement matters). Final submission form is live on Anjoman (`/dashboard/submit`); entry details saved 28 Nov 21:11 — nothing submitted under a track rubric yet (the form has no Evaluators section).
+- Expansion set DONE 9 Nov 2026 (t13–t24, scoring v2, separate leaderboard section): ChainWire 1707307 — 11/12 (field 46/47); Truvian 8453 — 2/12 (field 39/49) — refreshed 28 Nov 2026 to 12/12 (field 47/47), both defects fixed provider-side; TxLens 9002 — 2/12 (field 2/47); Verity 9001 / INTERLOCK 9007 unservable; ChainWire 7317307 / 7307 t13-pass probes only. Combined 24-trap (NOT one uniform measure; as of 9 Nov, before the 28 Nov refresh): Truvian 6/24, TxLens 4/24. Expansion task spend $0.42 (cap $0.50); clean re-run $0.36; wallet 28.84 → 28.48 test USDC after the clean re-run (cumulative 30.00 → 28.48, drop $1.52: $1.25 billed + $0.27 escrow credit). Expansion pairs uploaded to Anjoman 9 Nov 17:09 (browser), 12 stored / 0 already there / 0 refused; Admitted ·12 new.
 
 TrapTest (Telegraph Hackathon Season II, Evaluator-led): trap queries with known
 ground truth are bought from competing transaction-intelligence providers on
@@ -84,7 +99,7 @@ testnet, scored pass/fail against the truth, and published as a live leaderboard
   from the live 402 challenge, never from the catalogue `cost_per_call` field.
 - Evidence per served call: `cost_usd`, `signal_hash`, Telegraph receipt
   (`X-TELEGRAPH-RECEIPT`).
-- Judging (TRACK 03 Evaluator rubric, verified live 8 Nov 2026): /100 —
+- Judging (Evaluator track rubric, verified live 8 Nov 2026): /100 —
   Measurement validity 40 (minimum 28/40 to qualify), Integrity and
   robustness 15, Reproducibility and protocol compatibility 10, Useful
   evaluation coverage and demonstrated improvement 10, Documentation and
@@ -126,7 +141,10 @@ testnet, scored pass/fail against the truth, and published as a live leaderboard
   `docs/leaderboard/results-expansion.json`, all receipts verified
   on-chain): ChainWire 1707307 (Cross-Checked) — 11/12 (field accuracy
   46/47; only t17 fails — reverted tx value returned 0, expected
-  607000000000000 wei); Truvian 8453 — 2/12 (t17, t18; field 39/49);
+  607000000000000 wei); Truvian 8453 — 2/12 (t17, t18; field 39/49) —
+  refreshed 28 Nov 2026 to 12/12 (field 47/47, run-20261128T210333Z-e9ba6b,
+  escrow, $0.12), both defects fixed provider-side — see the 28 Nov
+  section above;
   TxLens 9002 — 2/12 (t23, t24 only; field 2/47). Truvian's t23/t24
   fail ONLY under the v2 rule, on its `from` source label ("Truvian
   onchain lookup over public JSON-RPC") — a provenance string, not a
@@ -138,9 +156,10 @@ testnet, scored pass/fail against the truth, and published as a live leaderboard
   on 1707307); not ranked on 1 trap. Combined 24-trap numbers
   (frozen 12 + expansion 12) are NOT one uniform measure (different
   semantics per set): Truvian 6/24 (field 76/96), TxLens 4/24 (field
-  4/94); ChainWire ran the expansion set only. Providers diverge on
+  4/94) — as of 9 Nov, before the 28 Nov Truvian refresh; ChainWire ran
+  the expansion set only. Providers diverge on
   ≥3 traps on the expansion set (TxLens vs Truvian: 4; ChainWire vs
-  either incumbent: 9). Expansion task spend $0.42 total (hard cap
+  Truvian: 11; ChainWire vs TxLens: 9). Expansion task spend $0.42 total (hard cap
   $0.50): $0.24 expansion run + $0.12 ChainWire 1707307 full set +
   $0.03 probes billed + $0.03 Verity escrow credit (failed calls that
   still settled); wallet 29.26 → 28.84 test USDC. The 7 cap-skipped
@@ -151,8 +170,8 @@ testnet, scored pass/fail against the truth, and published as a live leaderboard
   12 stored / 0 already there / 0 refused; Admitted ·12 new. The clean
   re-run (36 calls, $0.36) took the wallet 28.84 → 28.48 test USDC;
   cumulative 30.00 → 28.48 (drop $1.52: $1.25 billed + $0.27 escrow
-  credit). Tests: 165, all passing (`python3 -m unittest discover
-  -s tests`, 13 Nov 2026).
+  credit). Tests: 192, all passing (`python3 -m unittest discover
+  -s tests`, 28 Nov 2026).
 - Comparator WASM: KILLED with evidence 9 Nov 2026 — see
   `docs/comparator-wasm-kill.md` (one-integer scoring cannot express
   multi-field strict scoring; generic fallback already scores the
@@ -217,8 +236,10 @@ testnet, scored pass/fail against the truth, and published as a live leaderboard
   completely open. Sign in on anjoman.ai (Telegraph's dashboard) and submit
   evaluation material at anjoman.ai/dashboard/eval. No GitHub bounty issue
   exists for `ONCHAIN_TX_LOOKUP_GENERAL`, so there is nothing to /claim for
-  this intent. The final submission form does NOT exist yet — it opens later
-  and will be shared in Discord before the 1 Dec deadline.
+  this intent. The final submission form IS live on Anjoman
+  (`/dashboard/submit`, found 28 Nov evening; no Evaluators section);
+  generic entry details were saved 28 Nov 21:11 — nothing has been
+  submitted under a track rubric.
 
 ## Prep rules
 
@@ -254,8 +275,8 @@ testnet, scored pass/fail against the truth, and published as a live leaderboard
   original preserved alongside).
 - `docs/how-to-run.md` — reviewer guide: judge-in-60-seconds path,
   reproduction checklist, day-1 gates (with 6–8 Nov outcomes).
-- `docs/demo-video/` — demo video v2 (2026-11-08, 2:42; v1
-  2:36 local file superseded), narration script + storyboard, build script.
+- `docs/demo-video/` — demo video v3.2 (2026-11-13, 3:08, https://youtu.be/5o46sCyNeqo; v2
+  2026-11-08, 2:42, superseded; v1 2:36 local file superseded), narration script + storyboard, build script.
 - `scripts/full_run.py` — full scored run (12 traps × TxLens + LiveCert).
 - `scripts/mini_run.py` — second-provider mini-run (Sigil → OnChain
   Intel → Truvian, fresh catalogue, escrow-aware accounting).

@@ -8,6 +8,8 @@ disclosed re-score (`results-live/results-corrected-2026-11-08.json`:
 Truvian 4/12, strict original 3/12). No mock footage in the submitted cut.
 v1 (`traptest-demo-2026-11-06.mp4`, 2:36) is kept intact.**
 
+**Note (28 Nov 2026): this script describes the v2 cut. The submitted video is v3.2 (13 Nov 2026, https://youtu.be/5o46sCyNeqo, 3:08) — same shots and numbers, re-rendered at natural speed with corrected captions; no v3.2 narration file exists. The numbers in this script are the 6–8 Nov run and remain correct for that cut; later measurements (28 Nov Truvian refresh 12/12, hidden holdout) are on the leaderboard, not in the video.**
+
 Target length: **2:42** (must be 2–5 min). One voice, plain narration,
 captions on. No music bed over narration. No claim about adoption,
 users, accuracy, or money saved — none exists yet.

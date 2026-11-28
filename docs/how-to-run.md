@@ -22,9 +22,17 @@ itself can be trusted.
 
 ## 1. Prerequisites (zero cost)
 
-- Python 3.12 (stdlib only for the scaffold, plus one pip package for the
-  live loop: `pip install -r requirements.txt` — pins `eth-account==0.14.0`,
-  which `traptest/x402.py` imports for signing). No API keys, no account, no hosting.
+- Python 3.12. Create a venv first — system Python has no
+  `eth-account` (and no pytest), so the suite fails on a bare
+  interpreter (146 tests, 6 `eth_account` errors):
+  ```bash
+  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+  ```
+  Every command below uses `.venv/bin/python` (or `source
+  .venv/bin/activate` first). `requirements.txt` pins
+  `eth-account==0.14.0` (which `traptest/x402.py` imports for
+  signing) and `pytest==9.2.0` (the test runner). No API keys, no
+  account, no hosting.
 - `curl` — the live engine transport defaults to curl
   (`traptest/harness.py` `curl_transport`): urllib truncates the live
   catalogue, while curl fetches it whole. Tests inject a fake transport,
@@ -33,21 +41,26 @@ itself can be trusted.
 - For the LIVE loop only: a burner wallet holding Telegraph's accepted
   test USDC (`0xcc194e1a843B658526D0D5C431f670028582Ae17` on Ethereum
   Sepolia, self-minted via the token's open mint — no Telegraph faucet
-  exists) plus a little Sepolia ETH for the one-time mint, and network
-  access to `https://devnode.telegraphprotocol.com/engine`. No card,
-  purchase, bridge, or mainnet spend is ever required or used. The
-  6 Nov run used burner 3 (`0x170DfA67D1e37915d8130eaB9bD3b0a4E115f0C0`);
-  its key is local-only (`.burner3.key`, mode 600, never committed) —
-  a reviewer re-running the loop funds their own burner the same way.
+  exists) plus a little Sepolia ETH for the one-time mint, **deposited
+  into the Telegraph escrow ledger** (see §4 step 3 — the live 402
+  pays from the pre-funded escrow balance, not from the wallet), and
+  network access to `https://devnode.telegraphprotocol.com/engine`.
+  No card, purchase, bridge, or mainnet spend is ever required or used.
+  The 6 Nov run used burner 3
+  (`0x170DfA67D1e37915d8130eaB9bD3b0a4E115f0C0`); its key is
+  local-only (`.burner3.key`, mode 600, never committed) — a reviewer
+  re-running the loop funds their own burner the same way.
 
 ## 2. Prep checks that work today (no Telegraph purchase)
 
 ```bash
 # From ~/workspace/telegraph-traptest/
-python3 -m unittest discover -s tests -v
-# Expected: 165 tests pass (scoring strictness + ranking + gates +
+.venv/bin/python -m unittest discover -s tests -v
+# Expected: 192 tests pass (scoring strictness + ranking + gates +
 # parametrised-runner guards: no-overwrite, missing-key, dry-run,
-# append-without-duplicates).
+# append-without-duplicates — plus the escrow suite in
+# tests/test_escrow.py, 27 tests on the only rail that works on the
+# live 402). `pytest tests/ -q` runs the same suite.
 # These tests use MOCK fixtures and are NOT event evidence.
 
 # Leaderboard (LIVE data — the 6 Nov 2026 run, 60 rows):
@@ -71,8 +84,8 @@ not combined with the frozen set).
 ## 3. Judge path — verify in 60 seconds (no spend), replay in ~15 min (testnet)
 
 1. **Verify first — no spend. Stop here if you only want to verify.**
-   Run the §2 prep checks above (`python3 -m unittest discover -s tests -v`
-   — expect 165 tests to pass) and open the static leaderboard page
+   Run the §2 prep checks above (`.venv/bin/python -m unittest
+   discover -s tests -v` — expect 192 tests to pass) and open the static leaderboard page
    (`docs/leaderboard/`, served locally). That is the whole 60-second
    verification: the pre-run evidence — the leaderboard, the corrected
    results file, and every receipt — costs nothing to inspect and is what a
@@ -108,37 +121,48 @@ not combined with the frozen set).
 > Live-run commands — the replay path for a judge is the
 > parametrised runner (`traptest/run.py`). It takes a trap file,
 > provider ids and an output path, resolves providers against a fresh
-> catalogue fetch, and refuses to overwrite any existing results file:
+> catalogue fetch, and refuses to overwrite any existing results file.
+> Every live command below uses `--payment escrow`: the runner's
+> default is `x402`, but the live 402 as of 28 Nov 2026 requires the
+> escrow rail — the first `exact` entry moved to Base Sepolia Circle
+> USDC the burner does not hold, and escrow is the entry that settles
+> (12/12 Truvian refresh, 28 Nov). Escrow settles in epoch ledger
+> roots, not per-call on-chain txs: `receipt_verified_onchain` is
+> False by design for escrow rows, and the settlement proof is the
+> ledger `available` drop equalling the billed total
+> (`receipt_verified_ledger` in the output file).
 >
 > ```bash
-> # 1-trap replay with a NEW trap hash (build the trap file and fund
-> # a burner first — see §4):
-> python3 -m traptest.run --traps traps-replay-2026-11-08.json \
->     --providers 9002,8453 \
->     --out results-live/replay-2026-11-08.json
+> # Replay with the frozen 12-trap set (for a NEW 1-trap file of
+> # your own, build it first — see §4 step 2 — and use its path
+> # in place of traps-frozen-2026-11-09.json):
+> .venv/bin/python -m traptest.run --traps traps-frozen-2026-11-09.json \
+>     --providers 9002,8453 --payment escrow \
+>     --out results-live/replay-<date>.json
 >
 > # Validate everything first without spending or writing anything:
 > # the dry-run needs a key file to exist (it validates it) but spends
 > # nothing and needs no funds in it — funding is only for the live run:
-> python3 -m traptest.run --traps traps-replay-2026-11-08.json \
->     --providers 9002,8453 --out results-live/replay-2026-11-08.json \
->     --dry-run
+> .venv/bin/python -m traptest.run --traps traps-frozen-2026-11-09.json \
+>     --providers 9002,8453 --payment escrow \
+>     --out results-live/replay-<date>.json --dry-run
 >
 > # Append more providers to the same file later (already-scored
 > # pairs are not re-bought or duplicated):
-> python3 -m traptest.run --traps traps-replay-2026-11-08.json \
->     --providers 9010 --out results-live/replay-2026-11-08.json --append
+> .venv/bin/python -m traptest.run --traps traps-frozen-2026-11-09.json \
+>     --providers 9010 --payment escrow \
+>     --out results-live/replay-<date>.json --append
 > ```
 >
 > Historical runs (6 Nov 2026; their results file is frozen and they
 > now refuse to write to it — they need `--out <new file>`):
 >
 > ```bash
-> python3 scripts/full_run.py --out results-live/full-replay.json
-> python3 scripts/mini_run.py --out results-live/mini-replay.json
+> .venv/bin/python scripts/full_run.py --out results-live/full-replay.json --payment escrow
+> .venv/bin/python scripts/mini_run.py --out results-live/mini-replay.json --payment escrow
 > ```
 >
-> All three runners read a trap set, buy via Direct Ask with the x402
+> All three runners read a trap set, buy via Direct Ask with the escrow
 > provider on a burner key, score with `traptest/scoring.py`, and
 > write `data_kind: LIVE` rows. The runner records the trap file's
 > sha256 in every output file, so a re-run can be checked against the
@@ -155,7 +179,7 @@ not combined with the frozen set).
 ## 4. Reproduce from instructions (reviewer checklist)
 
 - [ ] **List the live miners first (free discovery, no purchase):**
-  `python3 -m traptest.run --list-miners` lists the miners the live
+  `.venv/bin/python -m traptest.run --list-miners` lists the miners the live
   catalogue currently returns for the intent, with no key, no trap
   file, and no spend — use it to confirm the requested provider ids
   are live before funding a burner or running anything.
@@ -176,35 +200,52 @@ not combined with the frozen set).
      `eth_getTransactionByHash` + `eth_getTransactionReceipt` for
      status/from/to/value/block). Never copy ground truth from a
      provider's answer.
-  2. Write it as a 1-trap file, e.g. `traps-replay-2026-11-08.json`:
+  2. Write it as a 1-trap file, e.g. `traps-replay-new.json`:
      `{"intent": "ONCHAIN_TX_LOOKUP_GENERAL", "traps": [{"trap_id":
      "r01-new-trap", "intent": "ONCHAIN_TX_LOOKUP_GENERAL", "tx_hash":
      "0x…", "expected_status": "confirmed", "expected_from": "0x…",
      "expected_to": "0x…", "expected_value": "0",
      "expected_block": 12345678}]}`. Freeze it before scoring.
   3. Fund a burner: create a disposable testnet-only key, save it
-     (hex, 0x-prefixed, mode 600) to `.burner-replay.key`; get Sepolia
+     (hex, 0x-prefixed, mode 600) to `.burner3.key`; get Sepolia
      ETH for gas from the PoW faucet
      (`https://sepolia-faucet.pk910.de`); mint the accepted test USDC
      (`0xcc194e1a843B658526D0D5C431f670028582Ae17` on Ethereum Sepolia,
      open `mint()` — there is no Telegraph faucet; NOT Circle faucet
-     USDC `0x1c7d…`). If the key file is missing the runner exits
-     non-zero printing these exact steps and spends nothing.
+     USDC `0x1c7d…`). Then deposit that USDC into the Telegraph
+     escrow ledger — the live 402 pays from the pre-funded escrow
+     balance, not from the wallet: call
+     `LedgerFacet.depositUSDC(amount)` on the ledger diamond
+     `0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b` (the live 402's own
+     funding note, 28 Nov 2026; a standard ERC-20 `approve` to the
+     diamond first if the token requires it). Then check the ledger:
+     `curl https://devnode.telegraphprotocol.com/v1/ledger/account/<burner-address>`
+     and confirm `available` (micro-USDC) covers the run cost — the
+     runner refuses to start an escrow run the ledger cannot cover.
+     `available` drops as soon as a call is charged; `unbilled` is
+     the part of the current epoch not yet folded into `charged` /
+     `balance`, so `available = balance − unbilled`. If the key file
+     is missing the runner exits non-zero printing these exact steps
+     and spends nothing.
   4. Create the activation marker (only in the event window, 1 Nov–
      1 Dec 2026): `touch LIVE-ACTIVATED`.
   5. Dry-run first (validates traps, key, providers, output path;
      spends and writes nothing — the key file must exist, but it needs
      no funds in it; funding is only for the live run in step 6):
-     `python3 -m traptest.run --traps traps-replay-2026-11-08.json
-     --providers 9002,8453 --key .burner-replay.key
-     --out results-live/replay-2026-11-08.json --dry-run`
+     `.venv/bin/python -m traptest.run --traps traps-replay-new.json
+     --providers 9002,8453 --payment escrow --key .burner3.key
+     --out results-live/replay-new.json --dry-run`
   6. Run it (max $0.02 for 1 trap × 2 providers; default cap $0.30):
      same command without `--dry-run`. The output file records the
      trap file's sha256 (`traps_sha256`) — confirm it matches
-     `sha256sum traps-replay-2026-11-08.json`. A second run with
+     `sha256sum traps-replay-new.json`. A second run with
      `--append` to the same file adds no duplicate rows and buys
      nothing already scored; pointing `--out` at an existing file
-     without `--append` is refused.
+     without `--append` is refused. For escrow runs the output file
+     also records `receipt_verified_ledger`: the ledger `available`
+     drop must equal this run's billed total (`escrow_ledger_drop_usdc`
+     vs `escrow_ledger_run_billed_usdc`); `receipt_verified_onchain`
+     is False by design on escrow rows (no per-call on-chain tx).
 - [ ] **Inspect a receipt:** pick any scored row, confirm `cost_usd`,
   `signal_hash`, and a Telegraph receipt are recorded for that call,
   and that the cost matches the live 402 challenge for that miner.
@@ -233,7 +274,12 @@ not combined with the frozen set).
   to 28.48; cumulative drop 30.00 → 28.48 ($1.52: $1.25 billed + $0.27
   escrow credit). Any
   further spend needs a fresh explicit approval — never a silent
-  purchase or bridge.
+  purchase or bridge. 28 Nov 2026 escrow runs (holdout re-run $0.18,
+  Truvian refresh $0.12) settle from the ledger, not the wallet:
+  ledger `available` $0.48 → $0.30 → $0.18 across the two runs, each
+  drop equalling that run's billed total (`receipt_verified_ledger:
+  true` in both files); the wallet USDC balance does not move on an
+  escrow run.
 
 ### Worked receipt example (TxLens t01, 6 Nov 2026)
 
@@ -312,7 +358,7 @@ that is simply what the receipts say. (For example, the Truvian t08 receipt
   coverage of other Intents.
 - If the live leaderboard UI slips, the fallback is a scored table +
   receipts for the same fixed trap set — same evidence, plainer layout.
-- Scores: judging is /100 under the TRACK 03 Evaluator rubric (verified
+- Scores: judging is /100 under the Evaluator track rubric (verified
   live 8 Nov 2026): Measurement validity 40 (minimum 28/40 to qualify),
   Integrity and robustness 15, Reproducibility and protocol compatibility
   10, Useful evaluation coverage and demonstrated improvement 10,

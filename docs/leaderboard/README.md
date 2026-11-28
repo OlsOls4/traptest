@@ -72,20 +72,23 @@ and `results-live/results-corrected-2026-11-08.json` (corrected re-score);
 traps in `traps-frozen-2026-11-06.json` (frozen 13:59:42Z, before the first
 scored purchase of the run; SHA-256
 `0f84494bc8a6b1773aa74f2f9e3c15b6e7eb42b397c8849bbea3068bd4a1d534`, also
-rendered on the page from `results.json`). The page is a frozen snapshot:
-run 6 Nov 2026, re-scored 8 Nov, not live-updating (stamped above the
-ranked table). Demo video v2 is the public YouTube link
-https://youtu.be/993JOD3JRXs. Anjoman eval pool evidence (live pool API,
-13 Nov 2026): 898 eligible rows, 1,057 total, 6 submitters
-(eligible_submitters 6) — https://anjoman.ai/dashboard/eval. (8 Nov
-snapshot, history: 702 eligible rows, 5 submitters.) A signed-in dashboard
-re-check is still pending to confirm the 12 expansion rows'
-admitted-vs-eligible state. One-command
-dry-run replay (spends nothing, writes nothing; build the 1-trap replay
-file and fund a burner first, see `docs/how-to-run.md` §4):
+rendered on the page from `results.json`). The page is NOT a frozen snapshot
+of 6 Nov only: it carries measurements to 28 Nov 2026 (expansion 9 Nov,
+hidden holdout + Truvian refresh 28 Nov — see the "Latest measurement
+(28 Nov 2026)" table at the top of `index.html` and the expansion/holdout
+sections below the frozen tables). Demo video v3.2 is the public YouTube
+link https://youtu.be/5o46sCyNeqo (3:08, 13 Nov 2026). Anjoman eval pool
+evidence (live pool API, snapshot 25 Nov 2026 17:24 UTC): 934 eligible
+rows, 1,075 total, 9 submitters (eligible_submitters 9) —
+https://anjoman.ai/dashboard/eval. (8 Nov snapshot, history: 702 eligible
+rows, 5 submitters.) A signed-in dashboard re-check 13 Nov confirmed all
+12 expansion pairs eligible (Eligible ·25 total: 13 original + 12
+expansion). One-command
+dry-run replay (spends nothing, writes nothing; fund a burner first, see
+`docs/how-to-run.md` §4):
 
 ```bash
-python3 -m traptest.run --traps traps-replay-2026-11-08.json --providers 9002,8453 --key .burner-replay.key --out results-live/replay-2026-11-08.json --dry-run
+.venv/bin/python -m traptest.run --traps traps-frozen-2026-11-09.json --providers 9002,8453 --key .burner3.key --out results-live/replay-<date>.json --dry-run --payment escrow
 ```
 
 An empty `.nojekyll` file at the repo root keeps GitHub Pages from
@@ -120,17 +123,23 @@ expansion run + $0.12 ChainWire 1707307 full set + $0.03 probes billed
 $0.36 clean re-run took it to 28.48 (cumulative 30.00 → 28.48, drop $1.52).
 The 12 expansion pairs were uploaded to Anjoman 9 Nov 17:09 (browser),
 12 stored / 0 already there / 0 refused; Admitted ·12 new (signed-in
-dashboard re-check of their admitted-vs-eligible state still pending). The 7
+dashboard re-check 13 Nov confirmed all 12 eligible, Eligible ·25
+total). The 7
 cap-skipped rows in `results-live/expansion-run-2026-11-09.json`
 (1707307 t18–t24, stopped by the file-cumulative $0.30 cap) are
 excluded from this file; the 7 bought rows live in
-`results-live/expansion-run-1707307-rest-2026-11-09.json`. Render check:
-`node render-check.cjs` in this folder (20 assertions, no dependencies)
+`results-live/expansion-run-1707307-rest-2026-11-09.json`. Truvian's
+9 Nov 2/12 was refreshed 28 Nov 2026 to **12/12 (field 47/47)** —
+both defects fixed provider-side; the refresh (run
+`run-20261128T210333Z-e9ba6b`, escrow, $0.12) sits beside the 9 Nov
+2/12 in the "Latest measurement (28 Nov 2026)" table, not replacing
+it. Render check:
+`node render-check.cjs` in this folder (37 assertions, no dependencies)
 — it verifies the frozen tables still render exactly 2 ranked rows,
 the unservable tier, and 24/24 settlement links, plus the expansion
 tables (3 ranked rows, 12-trap matrix, 36/36 settlement links).
 
-## Static render (13 Nov 2026) — no JavaScript needed to see the results
+## Static render (13 Nov 2026; page now carries measurements to 28 Nov 2026) — no JavaScript needed to see the results
 
 Both ranked tables, both verdicts and both trap-file SHA-256 values are
 pre-rendered into `index.html` as static HTML by

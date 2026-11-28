@@ -58,7 +58,19 @@ need a burner wallet holding Telegraph's accepted test USDC:
    for your burner address (e.g. 30 USDC). This is NOT Circle faucet
    USDC (0x1c7d4b196cb0c7b01d743fbc6116a902379c7238) — signing for
    that token is rejected by the facilitator.
-4. Re-run with --key {key} (or pass --key <your key file>).
+4. Deposit that USDC into the Telegraph escrow ledger — the live 402
+   (28 Nov 2026) pays from the pre-funded escrow balance, not from
+   the wallet: call LedgerFacet.depositUSDC(amount) on the ledger
+   diamond 0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b (the live
+   challenge's own funding note; a standard ERC-20 approve to the
+   diamond first if the token requires it). Then check the ledger:
+       curl https://devnode.telegraphprotocol.com/v1/ledger/account/<burner-address>
+   and confirm "available" (micro-USDC) covers the run cost — the
+   runner refuses to start an escrow run the ledger cannot cover.
+   "available" drops as soon as a call is charged; "unbilled" is the
+   part of the current epoch not yet folded into "charged"/"balance".
+5. Re-run with --key {key} (or pass --key <your key file>) and
+   --payment escrow (the live 402 requires the escrow rail).
 
 Each trap costs $0.01 of test USDC at most; the run stops at the
 spend cap (default $0.30). A failed call can still settle $0.01
@@ -282,7 +294,7 @@ def build_scored_row(trap, trap_dict, miner_id, intent, result):
     score = score_answer(trap, miner_id, norm, cost_usd=result.cost_usd,
                          signal_hash=result.signal_hash,
                          receipt_present=bool(result.receipt))
-    return {
+    row = {
         "data_kind": "LIVE",
         "trap_id": trap.trap_id,
         "category": trap_dict.get("category"),
@@ -317,6 +329,12 @@ def build_scored_row(trap, trap_dict, miner_id, intent, result):
                     "actual": f.actual, "passed": f.passed}
                    for f in score.fields],
     }
+    # Escrow rail only: the 402 entry that was paid (scheme/network/
+    # payTo/amount — never a signature), so the payee is auditable
+    # from the row. Absent on x402 rows.
+    if getattr(result, "escrow_entry", None):
+        row["escrow_challenge"] = result.escrow_entry
+    return row
 
 
 def load_traps(path):

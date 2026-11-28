@@ -57,7 +57,7 @@ from traptest.providers import (  # noqa: E402
     DirectAskClient, TransportHTTPError, PurchaseFailedError,
     PaymentRequiredError, UnknownMinerError)
 from traptest.traps import Trap  # noqa: E402
-from traptest.x402 import make_x402_provider  # noqa: E402
+from traptest.x402 import make_escrow_provider, make_x402_provider  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 INTENT = "ONCHAIN_TX_LOOKUP_GENERAL"
@@ -73,13 +73,26 @@ FROZEN_FILES = (
 )
 
 
-def main():
+def build_parser():
     parser = argparse.ArgumentParser(
         description="Historical mini-run (6 Nov 2026 shape) — writes only to a NEW --out file")
     parser.add_argument("--out", required=True,
                         help="output results path (must NOT exist; the frozen "
                         "results files are never overwritten)")
-    args = parser.parse_args()
+    parser.add_argument("--payment", choices=["x402", "escrow"], default="x402",
+                        help="payment rail: x402 exact (default — historical "
+                        "fidelity) or escrow (the pre-funded Telegraph "
+                        "escrow balance, live 28 Nov 2026). NOTE: for new "
+                        "runs prefer python3 -m traptest.run --payment "
+                        "escrow — this script has no ledger verification.")
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    print("NOTE: for new runs prefer python3 -m traptest.run --payment escrow "
+          "... (this script has no ledger verification; see "
+          "docs/how-to-run.md §3)", file=sys.stderr)
     print("DEPRECATED: scripts/mini_run.py is retired (Council F5). For new "
           "runs use: python3 -m traptest.run --traps <trap-set.json> "
           "--providers <id[,id...]> --out <new file>. This script keeps "
@@ -127,8 +140,10 @@ def main():
     except MissingKeyError as e:
         print(str(e), file=sys.stderr)
         return 4
-    provider = make_x402_provider(key, validity_seconds=55)
-    client = DirectAskClient(transport=curl_transport, payment_provider=provider)
+    provider = (make_escrow_provider(key) if args.payment == "escrow"
+                else make_x402_provider(key, validity_seconds=55))
+    client = DirectAskClient(transport=curl_transport, payment_provider=provider,
+                             payment_mode=args.payment)
 
     bal_before = token_balance(BURNER)
     eth_before = eth_balance(BURNER)

@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
-# TrapTest one-command stranger entry point: tests -> live miner
-# discovery -> dry-run (spends $0, writes nothing) -> serve the
-# leaderboard locally.
+# TrapTest one-command stranger entry point: venv + install -> tests
+# -> live miner discovery -> dry-run (spends $0, writes nothing) ->
+# serve the leaderboard locally (optional).
 #
 # Usage:  ./scripts/replay.sh
 #   or:   TRAPTEST_BURNER_ADDRESS=0x... ./scripts/replay.sh
 #         (prints mint instructions for that burner address)
+#   or:   ./scripts/replay.sh --serve
+#         (also serves docs/leaderboard at http://localhost:8123/;
+#         without --serve the script exits after the dry-run, because
+#         `python3 -m http.server` blocks until Ctrl-C and a scripted
+#         replay could otherwise never exit cleanly)
 #
 # The dry-run uses your real burner key when .burner3.key exists
 # (TRAPTEST_KEY overrides the path). On a fresh clone with no key
@@ -17,11 +22,27 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+SERVE=0
+if [ "${1:-}" = "--serve" ]; then
+  SERVE=1
+fi
+
+# Step 0: environment bootstrap. A fresh clone's system python has
+# no eth-account (and no pytest), so step 1 used to fail outright.
+# Create the venv here and install requirements into it; every
+# command below runs under .venv/bin/python.
+if [ ! -x .venv/bin/python ] || ! .venv/bin/python -c "import eth_account" 2>/dev/null; then
+  echo "== 0/4 environment (creating .venv, installing requirements) =="
+  python3 -m venv .venv
+  .venv/bin/pip install -q -r requirements.txt
+fi
+PY=.venv/bin/python
+
 echo "== 1/4 tests =="
-python3 -m unittest discover -s tests
+$PY -m unittest discover -s tests
 
 echo "== 2/4 live miners (free discovery, no purchase) =="
-python3 -m traptest.run --list-miners
+$PY -m traptest.run --list-miners
 
 echo "== 3/4 dry-run (24 traps x 2 providers, \$0 spent) =="
 KEY="${TRAPTEST_KEY:-.burner3.key}"
@@ -32,7 +53,7 @@ if [ -f "$KEY" ]; then
 else
   # Throwaway key for validation only: fresh, unfunded, deleted below.
   TMP_KEY="$(mktemp /tmp/traptest-dry-run-key-XXXXXX)"
-  python3 - "$TMP_KEY" <<'PY'
+  $PY - "$TMP_KEY" <<'PY'
 import sys
 from eth_account import Account
 path = sys.argv[1]
@@ -45,19 +66,26 @@ PY
   DRY_KEY="$TMP_KEY"
 fi
 OUT="$(mktemp -u /tmp/traptest-dry-run-XXXXXX.json)"
-python3 -m traptest.run --traps traps-frozen-2026-11-09.json \
+$PY -m traptest.run --traps traps-frozen-2026-11-09.json \
   --providers 9002,8453 --key "$DRY_KEY" \
-  --out "$OUT" --dry-run
+  --out "$OUT" --dry-run --payment escrow
 if [ -n "$TMP_KEY" ]; then
   rm -f "$TMP_KEY"
   echo
   echo "== mint instructions (no funded burner yet) =="
-  python3 scripts/fund_burner.py ${TRAPTEST_BURNER_ADDRESS:+--address "$TRAPTEST_BURNER_ADDRESS"}
+  $PY scripts/fund_burner.py ${TRAPTEST_BURNER_ADDRESS:+--address "$TRAPTEST_BURNER_ADDRESS"}
   echo "Save your burner key (hex, 0x-prefixed, mode 600) to .burner3.key,"
   echo "fund it with the mint above, then re-run ./scripts/replay.sh."
 fi
 
-echo
-echo "== 4/4 leaderboard (local) =="
-echo "Serving docs/leaderboard at http://localhost:8123/ (Ctrl-C to stop)"
-python3 -m http.server 8123 --directory docs/leaderboard
+if [ "$SERVE" = "1" ]; then
+  echo
+  echo "== 4/4 leaderboard (local) =="
+  echo "Serving docs/leaderboard at http://localhost:8123/ (Ctrl-C to stop)"
+  $PY -m http.server 8123 --directory docs/leaderboard
+else
+  echo
+  echo "== 4/4 leaderboard skipped (pass --serve to serve it) =="
+  echo "Replay OK: tests green, miners listed, dry-run spent \$0."
+  echo "Serve the leaderboard with: $PY -m http.server 8123 --directory docs/leaderboard"
+fi
