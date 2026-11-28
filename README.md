@@ -99,7 +99,7 @@ testnet, scored pass/fail against the truth, and published as a live leaderboard
   from the live 402 challenge, never from the catalogue `cost_per_call` field.
 - Evidence per served call: `cost_usd`, `signal_hash`, Telegraph receipt
   (`X-TELEGRAPH-RECEIPT`).
-- Judging (Evaluator track rubric, verified live 8 Nov 2026): /100 —
+- Judging (Track 02 Evaluator rubric, verified live 8 Nov 2026; track numbering verified live 28 Nov 2026): /100 —
   Measurement validity 40 (minimum 28/40 to qualify), Integrity and
   robustness 15, Reproducibility and protocol compatibility 10, Useful
   evaluation coverage and demonstrated improvement 10, Documentation and
