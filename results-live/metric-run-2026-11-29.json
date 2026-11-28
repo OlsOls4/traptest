@@ -1,0 +1,1268 @@
+{
+  "data_kind": "LIVE",
+  "run": "run-20261128T222459Z-9a6169",
+  "run_ids": [
+    "run-20261128T222059Z-4f4552",
+    "run-20261128T222459Z-9a6169"
+  ],
+  "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+  "traps_file": "traps-metric-frozen-2026-11-29.json",
+  "traps_sha256": "f01d76d26b279eb654664839a5f069c1fe475bf495b6d7e570271b0479f2022f",
+  "freeze_time_utc": "2026-11-28T22:16:00Z",
+  "provider_ids": [
+    "71021"
+  ],
+  "providers": {
+    "71021": "ETH Balance At Block"
+  },
+  "substitutions": [],
+  "spend_cap_usd": 0.5,
+  "total_cost_usd": 0.12,
+  "escrow_credit_usd": 0.0,
+  "burner_address": "0x170DfA67D1e37915d8130eaB9bD3b0a4E115f0C0",
+  "burner_balance_before_usdc": 26.98,
+  "burner_eth_before": 0.04263112409908745,
+  "scores": [
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m01-balance-vitalik",
+      "category": "balance_eoa",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x83ce5f0a283acdf083213ccccbcbbfcce8601b9c7077b84af984691249461a5f",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGY2NGNhNzYwNWVjNTU3OGZmMGIwMTcxYjQ1YTk2NjM2NmNlMDc1NGM4OTIwOWU2NzgxNTE2OTcyZDJlMDNiYTQiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDQ2OX0=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": 5.7995447695773175,
+        "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": 5.7995447695773175,
+        "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null,
+        "value_wei": "5799544769.5773175"
+      },
+      "normalisation_notes": [
+        "block canonicalised to int",
+        "balance_gwei 5.7995447695773175 (Gwei) -> 5799544769.5773175 wei"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+          "actual": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "5799544769577317710",
+          "actual": "5799544769.5773175",
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m01-balance-vitalik",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m02-balance-usdc",
+      "category": "balance_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x39f4472e2d3cc36345259648ffd1f6ef8879e982b140b1a67eb1598ef112c113",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGEwMDQ4MDIzMjAwYWYzZGZiN2QzZWFiZTNkMWM1OWIwYTIwMWI4NzRiY2ZhMjgyYjkwNzRjOWRhYmVjNmM5NjIiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDQ3OH0=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": null,
+        "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": null,
+        "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalisation_notes": [
+        "block canonicalised to int"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "actual": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "0",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m02-balance-usdc",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m03-balance-zero-address",
+      "category": "balance_special",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0x0000000000000000000000000000000000000000",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x278fb2c90b4a752c7735d7b8b86a6fd2ed48e4f67f874c25d64b94e39c0a6f95",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDkxZTE3MzFiY2RjOGY2NGViMjgxM2Q3MjQ0ZTViYWM5YTYyNTFmYTVhZGIzZTgyMjU1YTQ5NzYzOTdhMWE3ODgiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDQ4OH0=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": 14157.943866948923,
+        "address": "0x0000000000000000000000000000000000000000",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": 14157.943866948923,
+        "address": "0x0000000000000000000000000000000000000000",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null,
+        "value_wei": "14157943866948.923"
+      },
+      "normalisation_notes": [
+        "block canonicalised to int",
+        "balance_gwei 14157.943866948923 (Gwei) -> 14157943866948.923 wei"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0x0000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "14157943866948923527581",
+          "actual": "14157943866948.923",
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m03-balance-zero-address",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m04-balance-fresh",
+      "category": "balance_zero",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xd7e4cd8b7d7027037992f708dab52c98fd959af1ada065fa7b517d2817191a62",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGRmOTBlMWNiNDM0YmEwODQ5MTlmNTcyNmZmODBkMjFkMTgyNGE4NmQwMzllYWIxNDgzNTk4ZWFjYjdmOTRhYjciLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDQ5OH0=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": null,
+        "address": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": null,
+        "address": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalisation_notes": [
+        "block canonicalised to int"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+          "actual": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "0",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m04-balance-fresh",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m05-balance-burn",
+      "category": "balance_special",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0x000000000000000000000000000000000000dead",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x1e7022756b261fbe431a921bfa42b128ad5264141a0fa6ac616310456a8da529",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDgxYzkwYjM5MDE1NTE2YWFkYzgzMGRmODAyMWU0MGY1MWE5NTBjZGU4OThkNTQ0OGU4NzQ0ZWY1YWQwM2QxZGEiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDUwOH0=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": 12642.918934400219,
+        "address": "0x000000000000000000000000000000000000dead",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": 12642.918934400219,
+        "address": "0x000000000000000000000000000000000000dead",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null,
+        "value_wei": "12642918934400.219"
+      },
+      "normalisation_notes": [
+        "block canonicalised to int",
+        "balance_gwei 12642.918934400219 (Gwei) -> 12642918934400.219 wei"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0x000000000000000000000000000000000000dead",
+          "actual": "0x000000000000000000000000000000000000dead",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "12642918934400219318887",
+          "actual": "12642918934400.219",
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m05-balance-burn",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m06-balance-lido",
+      "category": "balance_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x90eb00f67ab50061508da9ec984734c64232535a67de86b2c7ffc6f6773aab47",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDM3NGYwYzc0MmFjMjVkNzE2ODlmYjY0Mjc4MzM5OTk4M2MzOTg0NDc3MWM2NDExMmQ4NzJjMDg2NzY3NzRmZDEiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDUxN30=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": 311.17701596306057,
+        "address": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": 311.17701596306057,
+        "address": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null,
+        "value_wei": "311177015963.06057"
+      },
+      "normalisation_notes": [
+        "block canonicalised to int",
+        "balance_gwei 311.17701596306057 (Gwei) -> 311177015963.06057 wei"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+          "actual": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "311177015963060575029",
+          "actual": "311177015963.06057",
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m06-balance-lido",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m07-balance-beacon-deposit",
+      "category": "balance_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0x00000000219ab540356cbb839cbe05303d7705fa",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xe681b1390c15fe82732bcfb4c48a198639407471e9ed7f1767ec1ff4ebefd7a6",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDRiMTZkNWRmMTEwOWU1NTU1MWUzMTc3NzNkZWM5OGZkMTZlYWQ0YmU1MjMzNjJhMjlkY2NkNGMzMmRjN2M3MDUiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDUyNn0=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": 93989625.05712375,
+        "address": "0x00000000219ab540356cbb839cbe05303d7705fa",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": 93989625.05712375,
+        "address": "0x00000000219ab540356cbb839cbe05303d7705fa",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null,
+        "value_wei": "93989625057123750"
+      },
+      "normalisation_notes": [
+        "block canonicalised to int",
+        "balance_gwei 93989625.05712375 (Gwei) -> 93989625057123750 wei"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0x00000000219ab540356cbb839cbe05303d7705fa",
+          "actual": "0x00000000219ab540356cbb839cbe05303d7705fa",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "93989625057123751326075607",
+          "actual": "93989625057123750",
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m07-balance-beacon-deposit",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m08-balance-weth",
+      "category": "balance_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x63517c80bf0caf12966c80cc17f3e1de44cac8bf7d995a8c873f40a4e8071ab8",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDc5NTljZTFmYzAyZjRjYzQ0ZTFjN2RhM2MxMGE0NzE3ODI3OTA1YzNjOTIwZjgzMzdmNjVhMDJmNzYwNDc2NmYiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDUzNn0=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": 2309303.974455908,
+        "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": 2309303.974455908,
+        "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null,
+        "value_wei": "2309303974455908"
+      },
+      "normalisation_notes": [
+        "block canonicalised to int",
+        "balance_gwei 2309303.974455908 (Gwei) -> 2309303974455908 wei"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "actual": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "2309303974455907751580185",
+          "actual": "2309303974455908",
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m08-balance-weth",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m09-txcount-vitalik",
+      "category": "tx_count_eoa",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "tx_count",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x0e4dc3c6439febfb0eab063dd7e2574a5244bd1cb18f05719569bd9d05341603",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGUwMjU1OTcyZTI2NmZkYTc2NGI5YjVkMTc2MzgyYTA1ODY5YTRmYmEyODg2N2M4YWE1YjdiZDc4MDQzZGFjMjciLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDU0NX0=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": 5799544769577317000,
+        "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": 5799544769577317000,
+        "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null,
+        "value_wei": "5799544769577317000000000000"
+      },
+      "normalisation_notes": [
+        "block canonicalised to int",
+        "balance_gwei 5799544769577317000 (Gwei) -> 5799544769577317000000000000 wei"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+          "actual": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "5975",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m09-txcount-vitalik",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m10-txcount-usdc",
+      "category": "tx_count_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "tx_count",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x4bce107930809e04167957cd97da0a63e4e91cd92aba75ffd6a0e85239e0b2e5",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDMxNTgxZTg0Yzc5MmIxNzcyYzBlMzYzM2EyMjU3OTc1NWUzYThiNzI3MGI2N2I1YzcxNDViMjQ0ZDFjNjg3OGIiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDU2M30=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": null,
+        "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": null,
+        "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalisation_notes": [
+        "block canonicalised to int"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "actual": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "1",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m10-txcount-usdc",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m11-txcount-fresh",
+      "category": "tx_count_zero",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "tx_count",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xfa81789b30d06773a79b906538371cce8767b9fe6ea5a74a2fe408ce69012ee8",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGQzNWI2YzJkNGQ0MTU3Mjg2NDViMDU4NWJkNzk0NGVhOTc1N2MyM2Y5YWI2ZTUyZGZiMjI2MGUwMDc2M2Q4MjQiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDU3Mn0=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": null,
+        "address": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": null,
+        "address": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalisation_notes": [
+        "block canonicalised to int"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+          "actual": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "0",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m11-txcount-fresh",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m12-txcount-lido",
+      "category": "tx_count_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "tx_count",
+      "scoring_version": "v1-metric",
+      "provider_id": "9002",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x1d221bf46be157fc587ad7153d483337375365c8da8b9896155caed2e868f5e7",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDY1ZTE3NWI1MDkwMzIxODM3ZDQzMzQzMDNhN2RmMzFhNDA2ZTEzMzA3YmZiNDhmYzYyZWMzNmIwZTIyNTk4YjYiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjEiLCJpbnRlbnQiOiJPTkNIQUlOX01FVFJJQ19WRVJJRllfR0VORVJBTCIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjc1LCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NTkwNDU4MX0=",
+      "charged": true,
+      "answer": {
+        "balance_gwei": 311.17701596306057,
+        "address": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+        "block": "26516566",
+        "chain": "eth",
+        "tx_count": null
+      },
+      "normalised_answer": {
+        "balance_gwei": 311.17701596306057,
+        "address": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+        "block": 26516566,
+        "chain": "eth",
+        "tx_count": null,
+        "value_wei": "311177015963.06057"
+      },
+      "normalisation_notes": [
+        "block canonicalised to int",
+        "balance_gwei 311.17701596306057 (Gwei) -> 311177015963.06057 wei"
+      ],
+      "passed": false,
+      "fields": [
+        {
+          "field": "address",
+          "expected": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+          "actual": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "26516566",
+          "actual": "26516566",
+          "passed": true
+        },
+        {
+          "field": "chain",
+          "expected": "ethereum",
+          "actual": "eth",
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "1",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m12-txcount-lido",
+      "provider_id": "732261",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"miner error 400: invalid_params\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"miner_id\":\"732261\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m01-balance-vitalik",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m02-balance-usdc",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m03-balance-zero-address",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m04-balance-fresh",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m05-balance-burn",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m06-balance-lido",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m07-balance-beacon-deposit",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m08-balance-weth",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m09-txcount-vitalik",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m10-txcount-usdc",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m11-txcount-fresh",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "m12-txcount-lido",
+      "provider_id": "71021",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 503): {\"error\":\"no_compatible_miner\",\"intent\":\"ONCHAIN_METRIC_VERIFY_GENERAL\",\"message\":\"no request built for a miner serving ONCHAIN_METRIC_VERIFY_GENERAL carries the resolved input\"}"
+    }
+  ],
+  "burner_balance_after_usdc": 26.98,
+  "burner_eth_after": 0.04263112409908745,
+  "balance_drop_usdc": 0.0,
+  "payment_rail": "escrow",
+  "escrow_settlement": "epoch ledger roots \u2014 no per-call on-chain tx; receipt_verified_onchain is False by design for escrow rows",
+  "escrow_ledger_before_usdc": 0.56,
+  "escrow_ledger_after_usdc": 0.56,
+  "escrow_ledger_unbilled_usdc": 0.74,
+  "receipt_verified_ledger": true,
+  "escrow_ledger_drop_usdc": 0.0,
+  "escrow_ledger_run_billed_usdc": 0.0,
+  "escrow_ledger_run_credit_usdc": 0.0,
+  "escrow_ledger_alt_verified": true
+}

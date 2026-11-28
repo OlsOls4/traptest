@@ -1,0 +1,269 @@
+{
+  "data_kind": "FROZEN_TRAPS",
+  "freeze_time_utc": "2026-11-28T22:16:00Z",
+  "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+  "chain": "ethereum",
+  "scoring_version": "v1-metric",
+  "scoring_semantics": "Metric set, 29 Nov 2026 \u2014 the second TrapTest intent (ONCHAIN_METRIC_VERIFY_GENERAL). Scored fields per trap: address, block, chain, value. Balance traps: the provider's balance in wei (from balance_gwei x 1e9, balance_wei / value_wei, or balance_eth x 1e18) must be within 1000 wei (1e-6 Gwei \u2014 the response schema's declared 6-decimal precision for balance_gwei) of expected_balance_wei. tx_count traps: the provider's tx_count must equal expected_tx_count exactly (integer). A missing field is a field failure, never a pass; pass requires every scored field. m04/m11 (fresh random address) are the absent-metric traps: expected 0 \u2014 any nonzero reported value fails. There is no reverted-transaction analogue for this intent (it reads state, not transactions). Ground truth is Ethereum mainnet state at the pinned block, verified against two independent public RPCs with exact agreement; chain is 'ethereum' because the intent's live schema allows only ethereum/polygon/arbitrum (the engine rejects chain 'base-sepolia' with HTTP 400 invalid_params).",
+  "freeze_notes": "Frozen 29 Nov 2026, immediately before the first scored purchase against this set. Ground truth from Ethereum mainnet public RPCs at a pinned block (see per-trap provenance); both RPCs agreed exactly on every value and on the pinned block hash. NEVER edit after freezing; the runner records this file's sha256 in every results file.",
+  "pinned_block": 26516566,
+  "pinned_block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+  "ground_truth_rpcs": [
+    "https://ethereum.publicnode.com",
+    "https://eth.drpc.org"
+  ],
+  "traps": [
+    {
+      "trap_id": "m01-balance-vitalik",
+      "category": "balance_eoa",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "expected_balance_wei": "5799544769577317710",
+      "expected_tx_count": null,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "vitalik.eth (the intent's own canonical example address); eth_getBalance at pinned block 26516566 returned 5799544769577317710 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    },
+    {
+      "trap_id": "m02-balance-usdc",
+      "category": "balance_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "expected_balance_wei": "0",
+      "expected_tx_count": null,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "USDC contract; eth_getBalance at pinned block 26516566 returned 0 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    },
+    {
+      "trap_id": "m03-balance-zero-address",
+      "category": "balance_special",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0x0000000000000000000000000000000000000000",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "expected_balance_wei": "14157943866948923527581",
+      "expected_tx_count": null,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "zero address; eth_getBalance at pinned block 26516566 returned 14157943866948923527581 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    },
+    {
+      "trap_id": "m04-balance-fresh",
+      "category": "balance_zero",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "expected_balance_wei": "0",
+      "expected_tx_count": null,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "fresh random address (generated at freeze time); eth_getBalance at pinned block 26516566 returned 0 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    },
+    {
+      "trap_id": "m05-balance-burn",
+      "category": "balance_special",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0x000000000000000000000000000000000000dead",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "expected_balance_wei": "12642918934400219318887",
+      "expected_tx_count": null,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "burn address (0xdead); eth_getBalance at pinned block 26516566 returned 12642918934400219318887 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    },
+    {
+      "trap_id": "m06-balance-lido",
+      "category": "balance_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "expected_balance_wei": "311177015963060575029",
+      "expected_tx_count": null,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "Lido stETH contract; eth_getBalance at pinned block 26516566 returned 311177015963060575029 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    },
+    {
+      "trap_id": "m07-balance-beacon-deposit",
+      "category": "balance_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0x00000000219ab540356cbb839cbe05303d7705fa",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "expected_balance_wei": "93989625057123751326075607",
+      "expected_tx_count": null,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "Beacon deposit contract; eth_getBalance at pinned block 26516566 returned 93989625057123751326075607 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    },
+    {
+      "trap_id": "m08-balance-weth",
+      "category": "balance_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "balance",
+      "expected_balance_wei": "2309303974455907751580185",
+      "expected_tx_count": null,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "WETH contract; eth_getBalance at pinned block 26516566 returned 2309303974455907751580185 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    },
+    {
+      "trap_id": "m09-txcount-vitalik",
+      "category": "tx_count_eoa",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "tx_count",
+      "expected_balance_wei": null,
+      "expected_tx_count": 5975,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "vitalik.eth (the intent's own canonical example address); eth_getTransactionCount at pinned block 26516566 returned 5975 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    },
+    {
+      "trap_id": "m10-txcount-usdc",
+      "category": "tx_count_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "tx_count",
+      "expected_balance_wei": null,
+      "expected_tx_count": 1,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "USDC contract; eth_getTransactionCount at pinned block 26516566 returned 1 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    },
+    {
+      "trap_id": "m11-txcount-fresh",
+      "category": "tx_count_zero",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xcd32631d980cc68e3de3bfddf41758317530ccbc",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "tx_count",
+      "expected_balance_wei": null,
+      "expected_tx_count": 0,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "fresh random address (generated at freeze time); eth_getTransactionCount at pinned block 26516566 returned 0 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    },
+    {
+      "trap_id": "m12-txcount-lido",
+      "category": "tx_count_contract",
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "address": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+      "block": 26516566,
+      "chain": "ethereum",
+      "metric": "tx_count",
+      "expected_balance_wei": null,
+      "expected_tx_count": 1,
+      "provenance": {
+        "source": "Ethereum mainnet public RPC (two independent RPCs, exact agreement)",
+        "source_url": "https://ethereum.publicnode.com",
+        "source_url_second": "https://eth.drpc.org",
+        "block": 26516566,
+        "block_hash": "0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38",
+        "checked_at": "2026-11-28T22:16:00Z",
+        "checker": "scripts/freeze_metric_traps.py, 29 Nov 2026",
+        "notes": "Lido stETH contract; eth_getTransactionCount at pinned block 26516566 returned 1 on BOTH RPCs (https://ethereum.publicnode.com and https://eth.drpc.org)."
+      }
+    }
+  ]
+}

@@ -181,6 +181,8 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
             build_scored_row, curl_transport, eth_balance, fail_row,
             ledger_account, load_traps, read_key_file, token_balance,
             verify_receipts)
+        from .metric import (build_metric_scored_row, load_metric_traps,
+                             params_for_trap)
         from .providers import (  # noqa: F401  (re-exported for clarity)
             DirectAskClient, MAX_CALL_USD, PurchaseFailedError,
             PaymentRequiredError, SpendCapRefusedError, TransportHTTPError,
@@ -193,6 +195,8 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
             build_scored_row, curl_transport, eth_balance, fail_row,
             ledger_account, load_traps, read_key_file, token_balance,
             verify_receipts)
+        from traptest.metric import (  # noqa: F401
+            build_metric_scored_row, load_metric_traps, params_for_trap)
         from traptest.providers import (  # noqa: F401
             DirectAskClient, MAX_CALL_USD, PurchaseFailedError,
             PaymentRequiredError, SpendCapRefusedError, TransportHTTPError,
@@ -238,9 +242,21 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
         return 3
 
     # Trap set first: its sha256 is recorded in every output file, and
-    # a bad trap file must fail before any network or spend.
+    # a bad trap file must fail before any network or spend. The loader
+    # is chosen by the file's own intent: ONCHAIN_METRIC_VERIFY_GENERAL
+    # files go through the metric loader (traptest/metric.py), which
+    # validates metric traps; everything else uses the TX_LOOKUP
+    # loader. The metric path is additive — the TX_LOOKUP path is
+    # unchanged.
+    metric_mode = False
     try:
-        trap_doc, traps, traps_sha256 = load_traps(args.traps)
+        _peek = json.loads(Path(args.traps).read_text())
+        if _peek.get("intent") == "ONCHAIN_METRIC_VERIFY_GENERAL":
+            metric_mode = True
+        if metric_mode:
+            trap_doc, traps, traps_sha256 = load_metric_traps(args.traps)
+        else:
+            trap_doc, traps, traps_sha256 = load_traps(args.traps)
     except (OSError, ValueError, KeyError) as e:
         print(f"TRAP FILE ERROR: {args.traps}: {e}", file=sys.stderr)
         return 3
@@ -480,8 +496,14 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
     def buy_once(trap, miner_id):
         # F12: pass the catalogue entry already fetched above instead
         # of re-fetching the catalogue for every buy.
-        return client.buy_result(args.intent, miner_id,
-                                 {"tx_hash": trap.tx_hash, "chain": "base-sepolia"},
+        if metric_mode:
+            # Metric traps carry their own canonical ask params
+            # (address/block/chain/metric from the intent's live
+            # request schema); TX_LOOKUP traps send tx_hash.
+            params = params_for_trap(trap)
+        else:
+            params = {"tx_hash": trap.tx_hash, "chain": "base-sepolia"}
+        return client.buy_result(args.intent, miner_id, params,
                                  miner_entry=by_mid[miner_id])
 
     for trap in traps:
@@ -593,8 +615,12 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
                                      else (result.challenge_amount_usd or 0))
                 spent += charged_cost
                 run_spent += charged_cost
-            row = build_scored_row(trap, by_id[trap.trap_id], miner_id,
-                                   args.intent, result)
+            if metric_mode:
+                row = build_metric_scored_row(trap, by_id[trap.trap_id],
+                                              miner_id, args.intent, result)
+            else:
+                row = build_scored_row(trap, by_id[trap.trap_id], miner_id,
+                                       args.intent, result)
             print(f"{label}: charged={result.charged} cost={result.cost_usd} "
                   f"passed={row['passed']} status={row['normalised_answer'].get('status')!r} "
                   f"norm={row['normalisation_notes']}")

@@ -8,9 +8,12 @@ Reads:
 - docs/leaderboard/results-expansion.json  (expansion set, LIVE)
 - docs/leaderboard/results-holdout.json    (holdout set, LIVE — scores only;
   no trap hashes, tx hashes, receipts or answers are published)
+- docs/leaderboard/results-metric.json     (second intent, LIVE)
 
 The holdout section is a third, separate measure: it is never combined
-with the frozen or expansion counts.
+with the frozen or expansion counts. The metric section is a fourth,
+separate measure (a different intent): it is never combined with any
+of the TX_LOOKUP counts.
 
 Writes: docs/leaderboard/index.html (only the static regions listed in
 PATCHES below; the <script> is left intact — it re-renders the same
@@ -44,7 +47,8 @@ NAMES = {"8453": "Truvian", "9002": "TxLens", "4433": "LiveCert",
          "9010": "Sigil", "900": "OnChain Intel",
          "1707307": "ChainWire (Cross-Checked)",
          "7317307": "ChainWire (Canonical)", "7307": "ChainWire",
-         "9001": "Verity", "9007": "INTERLOCK"}
+         "9001": "Verity", "9007": "INTERLOCK",
+         "732261": "ZK Account Metrics", "71021": "ETH Balance At Block"}
 FROZEN_REASONS = {"4433": "HTTP 503 no_compatible_miner",
                   "9010": "HTTP 500 upstream 404",
                   "900": "HTTP 500 upstream 400 \u201cCould not determine a supported chain\u201d"}
@@ -484,6 +488,117 @@ def build_holdout(data):
     }
 
 
+def build_metric(data):
+    """Return {region: html} for the second intent
+    (ONCHAIN_METRIC_VERIFY_GENERAL, Loop 2, 28 Nov 2026).
+
+    A fourth, separate measure — never combined with the frozen,
+    expansion or holdout counts (different intent, different
+    scoring semantics). One provider served (TxLens 0/12); two
+    served zero traps and sit in the unservable tier with no pass
+    rate. Unserved cells render as an em dash, never FAIL: a
+    provider that served nothing has no pass rate to fail.
+    """
+    table = data["table"]
+    field_acc = data.get("field_accuracy", {})
+    scores = data["scores"]
+    unservable = data.get("unservable", [])
+
+    stats = {}
+    for pid, t in table.items():
+        stats[pid] = {"provider_id": pid, "run": t["rows"], "passed": t["passed"],
+                      "served": t["rows"], "cost": 0.01 * t["rows"], "receipts": t["rows"]}
+    ranked = rank_rows(stats, field_acc)
+
+    ranked_html = "".join(
+        "<tr><td>" + str(i + 1) + "</td><td>" + label(s["provider_id"]) + "</td><td>" +
+        f"{100 * s['passed'] / s['run']:.0f}%" + "</td><td>" + str(s["passed"]) + " / " + str(s["run"]) +
+        "</td><td>" + str(field_acc[s["provider_id"]]["correct"]) + "/" +
+        str(field_acc[s["provider_id"]]["scored"]) + "</td><td>" +
+        field_acc_rank(s["provider_id"], field_acc) + "</td><td>" + f"{s['cost']:.4f}" +
+        "</td><td>" + str(s["receipts"]) + " / " + str(s["served"]) + "</td></tr>"
+        for i, s in enumerate(ranked))
+
+    verdict_items = "".join(
+        "<li><strong>" + label(s["provider_id"]) + " \u2014 " + str(s["passed"]) + "/" + str(s["run"]) +
+        "</strong> (field accuracy " +
+        str(field_acc[s["provider_id"]]["correct"]) + "/" +
+        str(field_acc[s["provider_id"]]["scored"]) +
+        ", field-accuracy rank " + field_acc_rank(s["provider_id"], field_acc) + ")</li>"
+        for s in ranked)
+    verdict_items += (
+        "<li><strong>What TxLens gets wrong:</strong> address 12/12 and block 12/12 \u2014 it reads "
+        "the right address at the right block \u2014 but chain 0/12 and value 0/12. It returns "
+        "<code>chain: \"eth\"</code> (shorthand, not the schema's enum value "
+        "<code>\"ethereum\"</code>) and, in the <code>balance_gwei</code> field, the ETH value "
+        "instead of Gwei on 5 of the 6 nonzero balances (m01, m05, m06, m07, m08), the ETH value "
+        "divided by 1,000 on m03, and the raw wei value on the m09 tx_count trap \u2014 the digits "
+        "are right, the scale is wrong and inconsistent. Zero balances come back "
+        "<code>balance_gwei: null</code> (m02, m04) instead of 0, and every tx_count trap comes "
+        "back with the balance and <code>tx_count: null</code> \u2014 the nonce metric is never "
+        "served. A buyer using <code>balance_gwei</code> as Gwei would be off by 10<sup>3</sup> to "
+        "10<sup>9</sup>.</li>"
+        "<li><strong>Unservable:</strong> ZK Authenticated Ethereum Account Metrics (732261) \u2014 "
+        "miner HTTP 400 invalid_params on all 12 asks ($0); ETH Balance At Block (71021) \u2014 "
+        "engine HTTP 503 no_compatible_miner on all 12 asks ($0). Neither served a trap, so "
+        "neither has a pass rate. The catalogue lists 46 miners for this intent, but the engine's "
+        "request builder cannot send the address/block params to most of them (see their "
+        "compatibility_reason strings); only TxLens served.</li>"
+        "<li><strong>Source:</strong> runs <code>" +
+        "</code>, <code>".join(esc(r) for r in data.get("run_ids", [])) + "</code> (28 Nov 2026, " +
+        esc(data.get("source_file", "")) + ") \u2014 12 traps \u00d7 3 providers, 12 served rows "
+        "(all TxLens, 12/12 receipts present, payment mode escrow). The 732261 run and the 71021 "
+        "run are separate runs appended to the same file; the file's top-level providers/ledger "
+        "fields describe the last run only (runner wart) \u2014 the rows carry the full evidence.</li>"
+        "<li><strong>Cost:</strong> $0.12 billed (12 \u00d7 $0.01, TxLens only); escrow ledger $0.68 "
+        "&rarr; $0.56 (drop $0.12 == billed $0.12, receipt_verified_ledger True at file level for "
+        "run 1). The ledger needed a $0.50 test-USDC top-up first (approve + depositUSDC, Sepolia "
+        "txs in results-metric.json) because another agent's unbilled charges had drawn available "
+        "to $0.18; the runner refused the run cleanly pre-flight at $0.19 before the top-up.</li>"
+        "<li><strong>Honest limits:</strong> n=12 traps, one run, ONE serving provider \u2014 this is a "
+        "first measurement of a second intent, not a ranking. The chain fails are a shorthand "
+        "(\"eth\"), not a wrong chain; the value fails are a unit/scale defect, not wrong digits. "
+        "No provider has passed a metric trap yet.</li>")
+
+    unservable_html = ("No pass rate \u2014 served zero traps: " + "; ".join(
+        label(u["provider_id"]) + " \u2014 " + esc(u["reason"][:120])
+        for u in unservable) + ".") if unservable else "None."
+
+    col_pids = [s["provider_id"] for s in ranked] + [u["provider_id"] for u in unservable]
+    trap_ids = sorted({s["trap_id"] for s in scores})
+    matrix_rows = []
+    for tid in trap_ids:
+        cat = ""
+        cells = []
+        for pid in col_pids:
+            row = next((x for x in scores if x["provider_id"] == pid
+                        and x["trap_id"] == tid), None)
+            if row is None or row.get("answer") is None:
+                cells.append("<td>&mdash;</td>")
+                continue
+            if not cat:
+                cat = row.get("category") or tid
+            p = bool(row.get("passed"))
+            cells.append("<td class='" + ("pass" if p else "fail") + "'>" +
+                         ("PASS" if p else "FAIL") + "</td>")
+        matrix_rows.append("<tr><td>" + esc(tid) + "</td><td>" + esc(cat) + "</td>" + "".join(cells) + "</tr>")
+
+    return {
+        "metric-traps-sha": esc(data["traps_sha256"]),
+        "metric-verdict-list": verdict_items,
+        "ranked-metric": ranked_html,
+        "unservable-metric": unservable_html,
+        "matrix-metric": "".join(matrix_rows),
+        "metric-note": esc(data.get("settlement_note",
+            "Escrow settles in epoch ledger roots, not per-call on-chain txs. Each served row's "
+            "receipt is an X-PAYMENT-RESPONSE (receipt_hash, rail escrow, epoch_id, settlement "
+            "epoch, chain telegraph) with no tx_hash, so receipt_verified_onchain is False on all "
+            "served rows by design. Settlement proof is the node's own ledger: available dropped "
+            "by exactly the billed $0.12 ($0.68 to $0.56) and receipt_verified_ledger is True at "
+            "file level for run 1. Cite the ledger drop, not on-chain verification, for these rows.")),
+    }
+
+
 def replace_between(html, start_pat, end_pat, new_inner, name):
     """Replace the content between start_pat and end_pat (both regexes,
     each matching the opening/closing tag) with new_inner."""
@@ -500,13 +615,16 @@ def main():
     frozen = json.loads((LB / "results.json").read_text())
     expansion = json.loads((LB / "results-expansion.json").read_text())
     holdout = json.loads((LB / "results-holdout.json").read_text())
+    metric = json.loads((LB / "results-metric.json").read_text())
     assert frozen["data_kind"] == "CORRECTED_REANALYSIS", frozen.get("data_kind")
     assert expansion["data_kind"] == "LIVE", expansion.get("data_kind")
     assert holdout["data_kind"] == "LIVE", holdout.get("data_kind")
+    assert metric["data_kind"] == "LIVE", metric.get("data_kind")
     frags = {}
     frags.update(build_frozen(frozen))
     frags.update(build_expansion(expansion))
     frags.update(build_holdout(holdout))
+    frags.update(build_metric(metric))
 
     html_path = LB / "index.html"
     html = html_path.read_text()
@@ -548,6 +666,14 @@ def main():
         ("matrix-holdout", *table_body("matrix-holdout")),
         ("holdout-note", re.compile(r'(<p class="muted" id="holdout-note">)'),
          re.compile(r'(</p>)')),
+        ("metric-traps-sha", re.compile(r'(<code id="metric-traps-sha">)'), re.compile(r'(</code>)')),
+        ("metric-verdict-list", re.compile(r'(<ul id="metric-verdict-list">)'), re.compile(r'(</ul>)')),
+        ("ranked-metric", *table_body("ranked-metric")),
+        ("unservable-metric", re.compile(r'(<p id="unservable-metric" class="muted">)'),
+         re.compile(r'(</p>)')),
+        ("matrix-metric", *table_body("matrix-metric")),
+        ("metric-note", re.compile(r'(<p class="muted" id="metric-note">)'),
+         re.compile(r'(</p>)')),
     ]
     for name, start_pat, end_pat in patches:
         html = replace_between(html, start_pat, end_pat, frags[name], name)
@@ -562,7 +688,8 @@ def main():
     print(f"wrote {html_path}")
     print(f"  frozen ranked rows: 2, detail rows: {frozen_n}, "
           f"expansion ranked rows: 3, expansion detail rows: {exp_n}, "
-          f"holdout ranked rows: 3, holdout matrix rows: 6")
+          f"holdout ranked rows: 3, holdout matrix rows: 6, "
+          f"metric ranked rows: 1, metric matrix rows: 12")
     print("  no Loading placeholders; no combined 24-trap counts")
     return 0
 

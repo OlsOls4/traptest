@@ -344,9 +344,13 @@ that is simply what the receipts say. (For example, the Truvian t08 receipt
    hackathon is completely open. Sign in on anjoman.ai (Telegraph's
    dashboard) and submit evaluation material at anjoman.ai/dashboard/eval.
    No GitHub bounty issue exists for `ONCHAIN_TX_LOOKUP_GENERAL`, so there
-   is nothing to /claim for this intent. The final submission form does NOT
-   exist yet — it opens later and will be shared in Discord before the
-   1 Dec deadline.
+   is nothing to /claim for this intent. The final submission form IS
+   live on Anjoman (anjoman.ai/dashboard/submit, found 28 Nov evening —
+   never announced on Discord or the H2 site) but has NO Evaluators
+   section (Miners / WASM / Apps only). Evaluator material goes through
+   anjoman.ai/dashboard/eval (already submitted); the form's generic
+   "Your entry" details were saved 28 Nov 21:11 with no track section
+   touched.
 
 ## 6. Honest limits (say these on every surface)
 
