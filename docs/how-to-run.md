@@ -56,7 +56,7 @@ itself can be trusted.
 ```bash
 # From ~/workspace/telegraph-traptest/
 .venv/bin/python -m unittest discover -s tests -v
-# Expected: 192 tests pass (scoring strictness + ranking + gates +
+# Expected: 225 tests pass (scoring strictness + ranking + gates +
 # parametrised-runner guards: no-overwrite, missing-key, dry-run,
 # append-without-duplicates — plus the escrow suite in
 # tests/test_escrow.py, 27 tests on the only rail that works on the
@@ -85,7 +85,7 @@ not combined with the frozen set).
 
 1. **Verify first — no spend. Stop here if you only want to verify.**
    Run the §2 prep checks above (`.venv/bin/python -m unittest
-   discover -s tests -v` — expect 192 tests to pass) and open the static leaderboard page
+   discover -s tests -v` — expect 225 tests to pass) and open the static leaderboard page
    (`docs/leaderboard/`, served locally). That is the whole 60-second
    verification: the pre-run evidence — the leaderboard, the corrected
    results file, and every receipt — costs nothing to inspect and is what a
@@ -358,8 +358,11 @@ that is simply what the receipts say. (For example, the Truvian t08 receipt
   self-purchase counted as a buyer) is a disqualifier. No adoption,
   user, accuracy, or time-saved figure exists for TrapTest yet — do not
   invent one.
-- The entry is single-Intent (`ONCHAIN_TX_LOOKUP_GENERAL`); it does not claim
-  coverage of other Intents.
+- The entry covers two Intents: `ONCHAIN_TX_LOOKUP_GENERAL` (frozen +
+  expansion + holdout measures) and `ONCHAIN_METRIC_VERIFY_GENERAL`
+  (second intent, 12 frozen metric traps, 28 Nov 2026 — see submission
+  pack §7 and the leaderboard's Second intent section); it does not claim
+  coverage of any other Intent.
 - If the live leaderboard UI slips, the fallback is a scored table +
   receipts for the same fixed trap set — same evidence, plainer layout.
 - Scores: judging is /100 under the Evaluator track rubric (verified
@@ -394,3 +397,179 @@ mainnet changes only the funding (real USDC instead of self-minted test
 USDC) and the trap set (mainnet transactions with ground truth checked
 against public chain data); no code change to the buy–score–rank loop is
 needed. No mainnet run has been made and none is claimed.
+
+## 8. Second intent — `ONCHAIN_METRIC_VERIFY_GENERAL` (28 Nov 2026)
+
+TrapTest's second intent measures a different question from the tx-lookup
+intent: one address's native-coin balance or transaction count (nonce) at
+a stated block. It is a separate measure, never combined with the frozen
+tx-lookup set. Live run: `results-live/metric-run-2026-11-29.json`
+(36 rows), rendered as `docs/leaderboard/results-metric.json` and
+`docs/submission-pack.md` §7.
+
+### 8.1 The intent (live schema, not guessed)
+
+Fetched 28 Nov 2026 (`GET /engine/v1/intents/ONCHAIN_METRIC_VERIFY_GENERAL`,
+schema_version 4; 46 miners in the catalogue): request params `address`
+(required), `block` (integer, required), `chain` (enum, default
+`ethereum`; allowed only ethereum / polygon / arbitrum), `metric` (enum,
+default `balance`; allowed balance / tx_count). Response fields:
+`balance_gwei` (number, Gwei, scored, 6 decimals), `tx_count` (integer,
+nonce), plus `address` / `block` / `chain` echoes.
+
+**Mainnet deviation — read this before replaying:** the queried chain is
+Ethereum **mainnet**, not Base Sepolia. The engine REJECTS
+`chain: "base-sepolia"` with HTTP 400 `invalid_params` (probed free,
+28 Nov 2026), and token balances / total supply / allowance / holder
+counts are NOT in this intent's scope. Payment is still testnet USDC on
+Sepolia via the escrow rail — only the *queried* chain is mainnet, which
+is how the intent is defined (its canonical example is an Ethereum
+mainnet block). Ground-truth reads are reads only: no mainnet spend, no
+mainnet transaction, no real money anywhere in this intent.
+
+### 8.2 Replay commands
+
+```bash
+# Free discovery for this intent (no key, no purchase):
+.venv/bin/python -m traptest.run --intent ONCHAIN_METRIC_VERIFY_GENERAL --list-miners
+
+# Dry-run first (validates traps, key, providers, output path):
+.venv/bin/python -m traptest.run --intent ONCHAIN_METRIC_VERIFY_GENERAL \
+    --traps traps-metric-frozen-2026-11-29.json \
+    --providers 9002,732261 --payment escrow --spend-cap 0.50 \
+    --out results-live/metric-replay-<date>.json --dry-run
+
+# Live replay, as run 28 Nov 2026 (two invocations; the second appends):
+.venv/bin/python -m traptest.run --intent ONCHAIN_METRIC_VERIFY_GENERAL \
+    --traps traps-metric-frozen-2026-11-29.json \
+    --providers 9002,732261 --payment escrow --spend-cap 0.50 \
+    --out results-live/metric-replay-<date>.json
+.venv/bin/python -m traptest.run --intent ONCHAIN_METRIC_VERIFY_GENERAL \
+    --traps traps-metric-frozen-2026-11-29.json \
+    --providers 71021 --payment escrow --spend-cap 0.50 \
+    --out results-live/metric-replay-<date>.json --append
+```
+
+Miner ids are re-fetched from the live catalogue at run time, never
+hardcoded — a replay's provider set may differ from 28 Nov. The output
+file carries one record per invocation in its `runs` list (provider set,
+billed cost, escrow ledger before/after/drop, verification); the
+top-level totals are the sum / union across `runs`
+(`traptest/run.py`, `_records_top_level`) — see §8.5 for why that
+matters. The same §4 checklist applies (fund a burner, deposit into the
+escrow ledger, `touch LIVE-ACTIVATED`, dry-run first); the escrow
+pre-flight refuses a run the ledger cannot cover, as it did at $0.19
+before the 28 Nov top-up.
+
+### 8.3 Building the trap set
+
+The frozen set is `traps-metric-frozen-2026-11-29.json` (frozen 28 Nov
+2026 22:16 UTC, sha256
+`f01d76d26b279eb654664839a5f069c1fe475bf495b6d7e570271b0479f2022f`,
+recorded in every results file). To build a new set, use
+`scripts/freeze_metric_traps.py` — it refuses to write unless every
+ground-truth value agrees exactly across the two RPCs (below), and it
+refuses to overwrite an existing frozen file:
+
+1. Pick a **pinned block**: the freeze script takes the latest finalised
+   block minus ~96 and records its hash; a staleness guard refuses the
+   freeze if the pinned block ages past 120 blocks (publicnode's free
+   archive window ends ~96–127 blocks back; drpc serves deeper).
+2. Pick addresses covering the categories: `balance_eoa` ×1,
+   `balance_contract` ×4, `balance_zero` ×1 (a fresh random address,
+   expected 0 — the absent-metric analogue of `unknown_tx`: any nonzero
+   reported value is a hallucination and fails), `balance_special` ×2
+   (zero address, burn address), `tx_count_eoa` ×1, `tx_count_contract`
+   ×2, `tx_count_zero` ×1. 12 traps: 8 balance + 4 tx_count. The frozen
+   set uses vitalik.eth (the intent's own example address), the USDC,
+   Lido stETH, Beacon deposit and WETH contracts, the zero and burn
+   addresses, and one fresh random address.
+3. Read ground truth with `eth_getBalance` / `eth_getTransactionCount`
+   at the pinned block from **two independent public RPCs** —
+   `https://ethereum.publicnode.com` and `https://eth.drpc.org` — and
+   require exact agreement on every value **and** on the pinned block
+   hash. The script validates address format up front and retries the
+   alternate block-hex spelling when the two RPCs disagree on it
+   (publicnode rejects odd-length hex, drpc rejects leading zeros).
+4. Freeze **before** the first scored purchase, and never edit the file
+   after freezing. There is no reverted-transaction analogue for this
+   intent (it reads state, not transactions).
+
+### 8.4 Ground-truth provenance
+
+- Pinned block **26516566**, hash
+  `0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38`.
+- Two mainnet RPCs, exact agreement required (see §8.3 step 3); every
+  trap carries its own `provenance` (both RPC URLs, block, block hash,
+  `checked_at`, checker script). Spot-checks after the freeze re-read
+  m01/m07/m09 from a fresh code path and agreed.
+- Reads only. The queried chain is mainnet, the money is testnet: no
+  mainnet spend is made or claimed, and the zero-real-money claim in §6
+  survives unchanged.
+
+### 8.5 Scoring — `traptest/metric.py`
+
+The runner dispatches on the trap file's own intent: metric files use
+the metric loader, metric ask params (`address`/`block`/`chain`/`metric`)
+and `build_metric_scored_row`; the TX_LOOKUP path is byte-identical.
+Scored fields per trap: address, block, chain, value. Balance passes
+when the provider's balance in wei (from `balance_gwei` × 1e9,
+`balance_wei` / `value_wei`, or `balance_eth` × 1e18) is within **1000
+wei** of expected (1e-6 Gwei — the response schema's declared 6-decimal
+precision, so schema-conformant rounding is not failed); `tx_count`
+must match exactly. A missing field is a field failure, never a pass.
+Tests: `tests/test_metric.py` (loader, normaliser, scorer incl. the
+1000-pass / 1001-fail tolerance boundary, zero-trap rules,
+frozen-ground-truth correct/wrong/missing).
+
+### 8.6 What the 28 Nov run found
+
+- **TxLens (9002): 12/12 served, 0/12 passed, field accuracy 24/48**
+  (address 12/12, block 12/12, chain 0/12, value 0/12). It reads the
+  right address at the right block but returns `chain: "eth"`
+  (shorthand, not the enum `"ethereum"`) and, in `balance_gwei`, the
+  ETH value instead of Gwei on all 6 nonzero balances — uniformly
+  10⁹ too small — and the raw wei value on m09 (10⁹ too large); zero
+  balances come back `balance_gwei: null` instead of 0; every tx_count
+  trap returns the balance with `tx_count: null`. Digits right, scale
+  wrong — a buyer using `balance_gwei` as Gwei would understate every
+  balance by a factor of 10⁹ (m09 overstates by 10⁹). The score is kept
+  strict (the scorer was frozen before the run).
+- **ZK Authenticated Ethereum Account Metrics (732261): 0/12 served.**
+  Every ask: engine 500 wrapping miner HTTP 400 `invalid_params` — the
+  engine's request builder cannot send the address param to this
+  miner's `/metric` endpoint. $0 charged. Unservable, no pass rate.
+- **ETH Balance At Block (71021): 0/12 served.** Every ask: engine
+  HTTP 503 `no_compatible_miner`. $0 charged. Unservable, no pass rate.
+- Spend $0.12 of a $0.50 cap (TxLens only). Escrow ledger $0.68 →
+  $0.56, drop $0.12 == billed, `receipt_verified_ledger: True`. The
+  ledger needed a $0.50 test-USDC top-up first (approve + depositUSDC,
+  Sepolia txs in `docs/leaderboard/results-metric.json`) because
+  another agent's unbilled charges had drawn available to $0.18.
+  (`escrow_ledger_unbilled_usdc` is the ledger's own unbilled field —
+  ledger available = balance − unbilled; a live ledger value that
+  changes across epochs/runs, which is why different run files record
+  different values.)
+- **Per-run records note:** the run file was written by the pre-fix
+  runner, whose top level described the second (`--append`) run only.
+  It was re-emitted 28 Nov 2026 (Loop 3, `scripts/reemit_metric_run.py`,
+  no provider call re-run, rows byte-identical) with a `runs` list —
+  run 1 ledger $0.68 → $0.56, run 2 $0.56 → $0.56 — and the top level
+  re-derived from it, so `total_cost_usd` 0.12, ledger drop 0.12 and
+  all three providers now agree in the file itself. Verify from the
+  file alone: total == sum of `runs[].cost_usd` == sum of row
+  `cost_usd`; ledger drop == sum of `runs[].escrow_ledger_drop_usdc`
+  == before − after.
+- Honest limit: n=12 traps, three runs (TxLens \u00d72, LiveCert \u00d71), TWO serving providers — a first
+  measurement of a second intent, not a ranking. No provider has
+  passed a metric trap yet. LiveCert (4433) ran the same 12 frozen
+  traps the same evening (Loop 4, run-20261128T233626Z-616997, escrow,
+  $0.12, ledger $0.43 → $0.31): 12/12 served, 0/12, field accuracy
+  3/48 — only `balance_gwei` ever populated, correct Gwei units but
+  address/block/chain/`tx_count` all null. The 12 staged preference pairs built from
+  this run (`anjoman-material/preference-pairs-metric.jsonl`, chosen =
+  frozen ground truth, rejected = real TxLens live answers) were
+  uploaded to Anjoman 28 Nov 23:10 ("12 stored, 0 already there, 0 refused";
+  pool 756 → 768 rows; Eligible 25 → 37 pending the next epoch rollover).
+  Parent-reported; not verifiable from the repo — recorded here as
+  reported, eligibility pending the rollover, not yet live.

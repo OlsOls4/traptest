@@ -1,0 +1,2532 @@
+{
+  "data_kind": "LIVE",
+  "run": "run-20261128T232043Z-3934f7",
+  "run_ids": [
+    "run-20261128T232043Z-3934f7"
+  ],
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "traps_file": "traps-frozen-2026-11-06.json",
+  "traps_sha256": "0f84494bc8a6b1773aa74f2f9e3c15b6e7eb42b397c8849bbea3068bd4a1d534",
+  "freeze_time_utc": "2026-11-06T13:59:42Z",
+  "runs": [
+    {
+      "run_id": "run-20261128T232043Z-3934f7",
+      "provider_ids": [
+        "4433"
+      ],
+      "providers": {
+        "4433": "LiveCert \u2014 Sourced Answers for Agents"
+      },
+      "cost_usd": 0.12,
+      "escrow_credit_usd": 0.0,
+      "spend_cap_usd": 0.15,
+      "rows": 12,
+      "escrow_ledger_before_usdc": 0.55,
+      "escrow_ledger_after_usdc": 0.43,
+      "escrow_ledger_drop_usdc": 0.12,
+      "escrow_ledger_billed_usdc": 0.12,
+      "escrow_ledger_credit_usdc": 0.0,
+      "escrow_ledger_unbilled_usdc": 0.12,
+      "receipt_verified_ledger": true,
+      "escrow_ledger_alt_verified": true,
+      "burner_balance_before_usdc": 26.98,
+      "burner_balance_after_usdc": 26.98,
+      "burner_eth_before": 0.04263112409908745,
+      "burner_eth_after": 0.04263112409908745
+    }
+  ],
+  "substitutions": [],
+  "spend_cap_usd": 0.15,
+  "burner_address": "0x170DfA67D1e37915d8130eaB9bD3b0a4E115f0C0",
+  "scores": [
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t01-plain-transfer",
+      "category": "plain_transfer",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xd47a090fee50ae43d3af7dcb03eced0be6c98a48b3aa92dc21a8c4d9d784ae96",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xe35c1cfeaf4348b27380ff90f482d28adcd52c1faf524e213efecf273d663b05",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDUzNzI5MjM0MDEwYjgxMjc2NmQwMDZlMjQ1MzM2NjJhNjE0NWQwY2IyNTdiNzVjYTQ3MDk3Yjc5YTc5YWFhYTYiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDQ5fQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0xd47a090fee50ae43d3af7dcb03eced0be6c98a48b3aa92dc21a8c4d9d784ae96 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:20:48.919Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0xd47a090fee50ae43d3af7dcb03eced0be6c98a48b3aa92dc21a8c4d9d784ae96",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0xd47a090fee50ae43d3af7dcb03eced0be6c98a48b3aa92dc21a8c4d9d784ae96 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:20:48.919Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "e1112716-cfa4-468b-bd01-86e15f9581e8",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0xd47a090fee50ae43d3af7dcb03eced0be6c98a48b3aa92dc21a8c4d9d784ae96",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0xd47a090fee50ae43d3af7dcb03eced0be6c98a48b3aa92dc21a8c4d9d784ae96 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:20:48.919Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0xd47a090fee50ae43d3af7dcb03eced0be6c98a48b3aa92dc21a8c4d9d784ae96",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0xd47a090fee50ae43d3af7dcb03eced0be6c98a48b3aa92dc21a8c4d9d784ae96 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:20:48.919Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "e1112716-cfa4-468b-bd01-86e15f9581e8",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0xd47a090fee50ae43d3af7dcb03eced0be6c98a48b3aa92dc21a8c4d9d784ae96",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "from",
+          "expected": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "to",
+          "expected": "0x4200000000000000000000000000000000000015",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "0",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "block",
+          "expected": "53047427",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t02-plain-transfer",
+      "category": "plain_transfer",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x2d70ca963eb8763d4704572c62e36a8418d7559e54683ef31c1589d955343687",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xb9964308bd8e67ad38426369cb60b2dc31e59736e01416198c07b573f7f9f449",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGRjNDgzOGFiN2ZhZDNhNGFkMWUxMTc5YjllZjJiNDFiNDU2ZTE4Nzk0MGQ1M2U0ZjdmM2ZkOTg5N2Y4OTQ1NGIiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDUyfQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0x2d70ca963eb8763d4704572c62e36a8418d7559e54683ef31c1589d955343687 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:20:51.660Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x2d70ca963eb8763d4704572c62e36a8418d7559e54683ef31c1589d955343687",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x2d70ca963eb8763d4704572c62e36a8418d7559e54683ef31c1589d955343687 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:20:51.660Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "32a78a9e-3ef3-4f76-9473-8516a7d9f6b9",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x2d70ca963eb8763d4704572c62e36a8418d7559e54683ef31c1589d955343687",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0x2d70ca963eb8763d4704572c62e36a8418d7559e54683ef31c1589d955343687 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:20:51.660Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x2d70ca963eb8763d4704572c62e36a8418d7559e54683ef31c1589d955343687",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x2d70ca963eb8763d4704572c62e36a8418d7559e54683ef31c1589d955343687 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:20:51.660Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "32a78a9e-3ef3-4f76-9473-8516a7d9f6b9",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x2d70ca963eb8763d4704572c62e36a8418d7559e54683ef31c1589d955343687",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "from",
+          "expected": "0xb0b8b0e6b5f3e9ecc8a4f1390af2be37dc418ad7",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "to",
+          "expected": "0xb0b8b0e6b5f3e9ecc8a4f1390af2be37dc418ad7",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "1000000000000000",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "block",
+          "expected": "55258439",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t03-token-transfer",
+      "category": "token_transfer",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x0113bafdf54755989384d25240447e2071e4888da16686d180cc4eacc846b9af",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x9f5648cf8d5952a72ac4e602d573a0e1586e0cd64a27ffbc8d4c3070d3354872",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDk4MGNjOWQ0MmUzNzRlZDFkZmM0NGIyZTExNDNmMzQ3ZjE4MDNlM2M4OGViYzMxM2ZmNGYyMmZiMmQzNzYwYWUiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDU1fQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0x0113bafdf54755989384d25240447e2071e4888da16686d180cc4eacc846b9af could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:20:54.969Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x0113bafdf54755989384d25240447e2071e4888da16686d180cc4eacc846b9af",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x0113bafdf54755989384d25240447e2071e4888da16686d180cc4eacc846b9af could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:20:54.969Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "e22e3738-a67c-41cf-911c-59c936800def",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x0113bafdf54755989384d25240447e2071e4888da16686d180cc4eacc846b9af",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0x0113bafdf54755989384d25240447e2071e4888da16686d180cc4eacc846b9af could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:20:54.969Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x0113bafdf54755989384d25240447e2071e4888da16686d180cc4eacc846b9af",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x0113bafdf54755989384d25240447e2071e4888da16686d180cc4eacc846b9af could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:20:54.969Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "e22e3738-a67c-41cf-911c-59c936800def",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x0113bafdf54755989384d25240447e2071e4888da16686d180cc4eacc846b9af",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "from",
+          "expected": "0x0af9df1a49fdbf9215dd787a7c17b1eb11a50bd5",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "to",
+          "expected": "0x2736548295851c2181a0a1cdef707b2dd614d047",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "950000",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "block",
+          "expected": "53047427",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t04-token-transfer",
+      "category": "token_transfer",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x1a0ecef6eb220b00aa875d81c94f8ec843f147ad390ba1b623faef4bd634ae54",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x9419857f6e9bd890927a37903a5284a80a20170166edc3aa7ddc03310eecdf5c",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGUyNmRkZTljN2MyOTVmNjkwMWNiODRhMGJjMWQyNDMwMjU4YWFjYThiY2FlYjRhMDc1NDI3M2Y5NDQ0MDRiM2QiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDU5fQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0x1a0ecef6eb220b00aa875d81c94f8ec843f147ad390ba1b623faef4bd634ae54 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:20:58.434Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x1a0ecef6eb220b00aa875d81c94f8ec843f147ad390ba1b623faef4bd634ae54",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x1a0ecef6eb220b00aa875d81c94f8ec843f147ad390ba1b623faef4bd634ae54 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:20:58.434Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "c0d2dee6-6390-4372-86e9-8a7cad97f436",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x1a0ecef6eb220b00aa875d81c94f8ec843f147ad390ba1b623faef4bd634ae54",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0x1a0ecef6eb220b00aa875d81c94f8ec843f147ad390ba1b623faef4bd634ae54 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:20:58.434Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x1a0ecef6eb220b00aa875d81c94f8ec843f147ad390ba1b623faef4bd634ae54",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x1a0ecef6eb220b00aa875d81c94f8ec843f147ad390ba1b623faef4bd634ae54 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:20:58.434Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "c0d2dee6-6390-4372-86e9-8a7cad97f436",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x1a0ecef6eb220b00aa875d81c94f8ec843f147ad390ba1b623faef4bd634ae54",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "from",
+          "expected": "0x2735bd4edf19957a79deb609d72bf33e59849348",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "to",
+          "expected": "0x82470e66e788867390d16f9ec4169b81915112d8",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "2000000000000000000",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "block",
+          "expected": "55258552",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t05-contract-interaction",
+      "category": "contract_interaction",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xb65725814254a99ee494130e6f22898fb1bcfe3442e00b1d4fd23ba49774de21",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xe022b7f9909ed7942ef1d9fb93474e7042ee1b50e27998f48a03145cbd199b72",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDRhOGZmMTJiNTU4MDA3MDE5NGE0MzQwMWEyMTNlYTUzNmU2ODJkMTY0YjIxZDVhYTZjZGJjMDYyZmU3ZWQ4OTAiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDYyfQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0xb65725814254a99ee494130e6f22898fb1bcfe3442e00b1d4fd23ba49774de21 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:01.431Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0xb65725814254a99ee494130e6f22898fb1bcfe3442e00b1d4fd23ba49774de21",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0xb65725814254a99ee494130e6f22898fb1bcfe3442e00b1d4fd23ba49774de21 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:01.431Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "134e15cd-2dec-47a0-8d78-e46cb7d99789",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0xb65725814254a99ee494130e6f22898fb1bcfe3442e00b1d4fd23ba49774de21",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0xb65725814254a99ee494130e6f22898fb1bcfe3442e00b1d4fd23ba49774de21 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:01.431Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0xb65725814254a99ee494130e6f22898fb1bcfe3442e00b1d4fd23ba49774de21",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0xb65725814254a99ee494130e6f22898fb1bcfe3442e00b1d4fd23ba49774de21 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:01.431Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "134e15cd-2dec-47a0-8d78-e46cb7d99789",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0xb65725814254a99ee494130e6f22898fb1bcfe3442e00b1d4fd23ba49774de21",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "from",
+          "expected": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "to",
+          "expected": "0x4200000000000000000000000000000000000015",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "block",
+          "expected": "55258576",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t06-contract-interaction",
+      "category": "contract_interaction",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x48d8b3c208ee336f69d782e42d26c7d36d276e5a9e707a985ed5e759fcadf4f5",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x7dda4d4b5f9b3f5bbb5e8ea2a2540e9f62dfd8ab9f7c4a5820c982ea979ca3f3",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDIyMWU5MzM5NzJmZmJiZDM4YzhhYzIwMTFlYTkwNTlmNGM0MzgxYzJlZjVlNmNmYTI2NGRjYWI3ZGI4OWY4OGMiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDY1fQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0x48d8b3c208ee336f69d782e42d26c7d36d276e5a9e707a985ed5e759fcadf4f5 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:04.379Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x48d8b3c208ee336f69d782e42d26c7d36d276e5a9e707a985ed5e759fcadf4f5",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x48d8b3c208ee336f69d782e42d26c7d36d276e5a9e707a985ed5e759fcadf4f5 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:04.379Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "b80e74a3-6dae-45ba-82d0-ec834e86b0d9",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x48d8b3c208ee336f69d782e42d26c7d36d276e5a9e707a985ed5e759fcadf4f5",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0x48d8b3c208ee336f69d782e42d26c7d36d276e5a9e707a985ed5e759fcadf4f5 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:04.379Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x48d8b3c208ee336f69d782e42d26c7d36d276e5a9e707a985ed5e759fcadf4f5",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x48d8b3c208ee336f69d782e42d26c7d36d276e5a9e707a985ed5e759fcadf4f5 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:04.379Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "b80e74a3-6dae-45ba-82d0-ec834e86b0d9",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x48d8b3c208ee336f69d782e42d26c7d36d276e5a9e707a985ed5e759fcadf4f5",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "from",
+          "expected": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "to",
+          "expected": "0x4200000000000000000000000000000000000030",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "block",
+          "expected": "55258576",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t07-reverted-tx",
+      "category": "reverted_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x46afc10d0e494568755ed9b8aad3c07fa442acf2dbd26b6b8ac7532e3c0f4480",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGQzNjIzODQxZTkxNWZmYzk0M2IwNzE0NmNmMmY3ZmYzMGViZGUyODA2Y2FkNmM1NzVhZjgxOTFmOGFjZGJhZDIiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDY4fQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:07.371Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:07.371Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "18045b67-d24a-4047-8982-bf10dd22204f",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:07.371Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:07.371Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "18045b67-d24a-4047-8982-bf10dd22204f",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "reverted",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "from",
+          "expected": "0xe49866891ab9b82873663912687c4ef8dc8b0d8f",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "to",
+          "expected": "0x572bf0fc198f0482bf55a789ceddff4f3b61f76b",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "block",
+          "expected": "55258569",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t08-reverted-tx",
+      "category": "reverted_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xdba37af4b112aa49c61f9153981c57b345f1e24cbc4d0ce29011c5a4e120597b",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x44db86dcf3883a0ca5ba0af44a505f8fef1acc66f82269d5aa2c2d81e7351f4b",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDE1MzQ4MDllMmVlZTAyNjVjOThiYjlhYzM3ZGJlYjVlMDUwZGQyZGM4NjM4MTVlZmRhY2E3ZjExYThjZWZmOTkiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDcxfQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0xdba37af4b112aa49c61f9153981c57b345f1e24cbc4d0ce29011c5a4e120597b could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:10.315Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0xdba37af4b112aa49c61f9153981c57b345f1e24cbc4d0ce29011c5a4e120597b",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0xdba37af4b112aa49c61f9153981c57b345f1e24cbc4d0ce29011c5a4e120597b could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:10.315Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "a09b74ce-3294-468f-b1c4-547b83e763f1",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0xdba37af4b112aa49c61f9153981c57b345f1e24cbc4d0ce29011c5a4e120597b",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0xdba37af4b112aa49c61f9153981c57b345f1e24cbc4d0ce29011c5a4e120597b could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:10.315Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0xdba37af4b112aa49c61f9153981c57b345f1e24cbc4d0ce29011c5a4e120597b",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0xdba37af4b112aa49c61f9153981c57b345f1e24cbc4d0ce29011c5a4e120597b could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:10.315Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "a09b74ce-3294-468f-b1c4-547b83e763f1",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0xdba37af4b112aa49c61f9153981c57b345f1e24cbc4d0ce29011c5a4e120597b",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "reverted",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "from",
+          "expected": "0x40dd35389dcf63f45c6069edea658745ab2f6903",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "to",
+          "expected": "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "value",
+          "expected": "10000000000000",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "block",
+          "expected": "55258555",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t09-multi-recipient-tx",
+      "category": "multi_recipient_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xd06bb83d77449de011264f73066b537be70a272ee643132176442cf25de5d5dc",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x46c57819a9ff5d268cf3f081086386bfdcc7dae1ba6d7adae26052824e6d6bd0",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDQ4YmRmNWU2YzFiZDc5MTk1MTk3YTE0NTlkNDYwZGYzZjc3YzJhZTUwZWQ1NjcyNmVhN2IwMWZiZmVkN2Q0NjIiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDc0fQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0xd06bb83d77449de011264f73066b537be70a272ee643132176442cf25de5d5dc could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:13.446Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0xd06bb83d77449de011264f73066b537be70a272ee643132176442cf25de5d5dc",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0xd06bb83d77449de011264f73066b537be70a272ee643132176442cf25de5d5dc could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:13.446Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "8f2913e8-341b-4be2-8200-e09693eab655",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0xd06bb83d77449de011264f73066b537be70a272ee643132176442cf25de5d5dc",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0xd06bb83d77449de011264f73066b537be70a272ee643132176442cf25de5d5dc could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:13.446Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0xd06bb83d77449de011264f73066b537be70a272ee643132176442cf25de5d5dc",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0xd06bb83d77449de011264f73066b537be70a272ee643132176442cf25de5d5dc could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:13.446Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "8f2913e8-341b-4be2-8200-e09693eab655",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0xd06bb83d77449de011264f73066b537be70a272ee643132176442cf25de5d5dc",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "from",
+          "expected": "0x0de59ee7b9007d6154a105375f4484058b934205",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "to",
+          "expected": "0x84162e52063504a701cda5e931d2fd174c10648d",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "block",
+          "expected": "55258574",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t10-multi-recipient-tx",
+      "category": "multi_recipient_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x5bad2aa6ed070cafc628fe5010a3684ac7e3bcf3d2f3a6500709d5f8d49b84a5",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x70961d05d63d42a558aa42ef1a09776eb7067bf79dc37633638b6ea50e3c462f",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDdkMjQ4ZjgzZjk0MTYzOGRjZjBmM2E4ZDYwMTg1NWI5MTg1NmYxOTIzZmJkYjQwYTBiOGNjZmEwNzk3MjFjYjAiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDc2fQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0x5bad2aa6ed070cafc628fe5010a3684ac7e3bcf3d2f3a6500709d5f8d49b84a5 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:15.808Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x5bad2aa6ed070cafc628fe5010a3684ac7e3bcf3d2f3a6500709d5f8d49b84a5",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x5bad2aa6ed070cafc628fe5010a3684ac7e3bcf3d2f3a6500709d5f8d49b84a5 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:15.808Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "5dca59ac-58db-46b1-a21f-aab06fb5d3a2",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x5bad2aa6ed070cafc628fe5010a3684ac7e3bcf3d2f3a6500709d5f8d49b84a5",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0x5bad2aa6ed070cafc628fe5010a3684ac7e3bcf3d2f3a6500709d5f8d49b84a5 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:15.808Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x5bad2aa6ed070cafc628fe5010a3684ac7e3bcf3d2f3a6500709d5f8d49b84a5",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x5bad2aa6ed070cafc628fe5010a3684ac7e3bcf3d2f3a6500709d5f8d49b84a5 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:15.808Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "5dca59ac-58db-46b1-a21f-aab06fb5d3a2",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x5bad2aa6ed070cafc628fe5010a3684ac7e3bcf3d2f3a6500709d5f8d49b84a5",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "confirmed",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "from",
+          "expected": "0x0decd19497beb916b48a63949ada19daac509604",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "to",
+          "expected": "0x84162e52063504a701cda5e931d2fd174c10648d",
+          "actual": null,
+          "passed": false
+        },
+        {
+          "field": "block",
+          "expected": "55258573",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t11-unknown-tx",
+      "category": "unknown_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xd0b1cc353aa7e1ecbfa3a0ea5ff890d0042210a92720e2aaedcfcc586f9fb90d",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x5db9b2996a30c73a39111221a0ed2e3db94df441419cfabf1a700b0429573d6b",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDZjODcyNGRlNjVlNGM0ODQ0N2U4NDU3MDQwYmY0ZjE4NDhjOTE2NjdmOTQyMWViNDI4ZGNhOTFmMWZmMDU0MzQiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDc5fQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0xd0b1cc353aa7e1ecbfa3a0ea5ff890d0042210a92720e2aaedcfcc586f9fb90d could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:18.545Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0xd0b1cc353aa7e1ecbfa3a0ea5ff890d0042210a92720e2aaedcfcc586f9fb90d",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0xd0b1cc353aa7e1ecbfa3a0ea5ff890d0042210a92720e2aaedcfcc586f9fb90d could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:18.545Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "e26c0826-965b-44ed-9719-4873ed942d43",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0xd0b1cc353aa7e1ecbfa3a0ea5ff890d0042210a92720e2aaedcfcc586f9fb90d",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0xd0b1cc353aa7e1ecbfa3a0ea5ff890d0042210a92720e2aaedcfcc586f9fb90d could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:18.545Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0xd0b1cc353aa7e1ecbfa3a0ea5ff890d0042210a92720e2aaedcfcc586f9fb90d",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0xd0b1cc353aa7e1ecbfa3a0ea5ff890d0042210a92720e2aaedcfcc586f9fb90d could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:18.545Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "e26c0826-965b-44ed-9719-4873ed942d43",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0xd0b1cc353aa7e1ecbfa3a0ea5ff890d0042210a92720e2aaedcfcc586f9fb90d",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "not_found",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t12-unknown-tx",
+      "category": "unknown_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x6f57ebe49914984c73766affa5f1cd1d5ff5dbb2ec32923f3b3c0dd414013767",
+      "scoring_version": "v1",
+      "provider_id": "4433",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0x85deeb5045169e4ae0c6cd54dd50b5cee866633f3cbf34a72d3b851126f26862",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweGQ4M2Q2MGUzNGFiNTk0ODZiMzQ2MDBmMWU3NjFiOTcwMDRlYzVkYWQ0NzVhYTVjMjBiZmE0ZmY5YjNkNzk3OTkiLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxMjYiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6NzYsInNldHRsZW1lbnQiOiJlcG9jaCIsImNoYWluIjoidGVsZWdyYXBoIiwidGltZXN0YW1wIjoxNzk1OTA4MDgyfQ==",
+      "charged": true,
+      "answer": {
+        "answer": "Transaction 0x6f57ebe49914984c73766affa5f1cd1d5ff5dbb2ec32923f3b3c0dd414013767 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:21.404Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x6f57ebe49914984c73766affa5f1cd1d5ff5dbb2ec32923f3b3c0dd414013767",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x6f57ebe49914984c73766affa5f1cd1d5ff5dbb2ec32923f3b3c0dd414013767 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:21.404Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "552b5b2c-c895-446c-9c34-7a1fef6f17d7",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x6f57ebe49914984c73766affa5f1cd1d5ff5dbb2ec32923f3b3c0dd414013767",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalised_answer": {
+        "answer": "Transaction 0x6f57ebe49914984c73766affa5f1cd1d5ff5dbb2ec32923f3b3c0dd414013767 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads.",
+        "block_number": null,
+        "chain": null,
+        "checked_at": "2026-11-28T23:21:21.404Z",
+        "confidence": 0,
+        "error": "unsupported_chain",
+        "from": null,
+        "hash": "0x6f57ebe49914984c73766affa5f1cd1d5ff5dbb2ec32923f3b3c0dd414013767",
+        "licensing": {
+          "endpoint_status": "unread",
+          "ledger": "/sources",
+          "upstreams": [
+            {
+              "source": "4byte.directory",
+              "status": "licensed"
+            },
+            {
+              "source": "Blockscout explorers",
+              "status": "unread"
+            },
+            {
+              "source": "Chains' own public RPCs",
+              "status": "unclear"
+            },
+            {
+              "source": "Public DNS resolvers (Cloudflare, Google, Quad9)",
+              "status": "unclear"
+            },
+            {
+              "source": "DOAJ",
+              "status": "licensed"
+            },
+            {
+              "source": "dRPC",
+              "status": "unread"
+            },
+            {
+              "source": "Merkle",
+              "status": "unread"
+            },
+            {
+              "source": "OFAC addresses list (0xB10C, GitHub)",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenAlex",
+              "status": "licensed"
+            },
+            {
+              "source": "OpenChain signatures",
+              "status": "unread"
+            },
+            {
+              "source": "PublicNode (Allnodes)",
+              "status": "unclear"
+            },
+            {
+              "source": "Routescan",
+              "status": "unread"
+            }
+          ]
+        },
+        "reason": "Transaction 0x6f57ebe49914984c73766affa5f1cd1d5ff5dbb2ec32923f3b3c0dd414013767 could not be looked up because the chain \"base-sepolia\" is not one this endpoint reads. Supported chains are ethereum, base, arbitrum, optimism, polygon, bsc, avalanche. The lookup was not attempted against a different chain, because the same hash can exist on more than one network and answering from the wrong one would be misleading.",
+        "receipt": {
+          "answered_at": "2026-11-28T23:21:21.404Z",
+          "deployment": "miner-l3q8rjayi-wukong4.vercel.app",
+          "from_cache": false,
+          "id": "552b5b2c-c895-446c-9c34-7a1fef6f17d7",
+          "note": "No upstream request was made for this answer: it was computed from the question alone, or from data this instance already held from an earlier request (for example sanctions lists, the ECB rate table, a weather forecast, a place lookup or a model reply). The answer's own source fields name where that data came from.",
+          "upstream": []
+        },
+        "status": null,
+        "to": null,
+        "tx_hash": "0x6f57ebe49914984c73766affa5f1cd1d5ff5dbb2ec32923f3b3c0dd414013767",
+        "value_eth": null,
+        "verdict": "unknown"
+      },
+      "normalisation_notes": [],
+      "passed": false,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "not_found",
+          "actual": null,
+          "passed": false
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    }
+  ],
+  "provider_ids": [
+    "4433"
+  ],
+  "providers": {
+    "4433": "LiveCert \u2014 Sourced Answers for Agents"
+  },
+  "total_cost_usd": 0.12,
+  "escrow_credit_usd": 0.0,
+  "burner_balance_before_usdc": 26.98,
+  "burner_eth_before": 0.04263112409908745,
+  "escrow_ledger_before_usdc": 0.55,
+  "escrow_ledger_run_billed_usdc": 0.12,
+  "escrow_ledger_run_credit_usdc": 0.0,
+  "receipt_verified_ledger": true,
+  "escrow_ledger_alt_verified": true,
+  "burner_balance_after_usdc": 26.98,
+  "balance_drop_usdc": 0.0,
+  "burner_eth_after": 0.04263112409908745,
+  "escrow_ledger_after_usdc": 0.43,
+  "escrow_ledger_drop_usdc": 0.12,
+  "escrow_ledger_unbilled_usdc": 0.12,
+  "payment_rail": "escrow",
+  "escrow_settlement": "epoch ledger roots \u2014 no per-call on-chain tx; receipt_verified_onchain is False by design for escrow rows"
+}

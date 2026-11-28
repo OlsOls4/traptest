@@ -32,7 +32,16 @@ configured in prep"; the x402 provider (traptest/x402.py, used live
   (trap_id, provider_id) pairs already in the file are NOT re-bought
   and NOT duplicated — a second run with the same traps appends
   zero rows and spends zero. Appending a different trap set (sha256
-  mismatch) is refused: different traps go in a new file.
+  mismatch) is refused: different traps go in a new file. Every
+  invocation appends one per-run record to the file's ``runs`` list
+  (provider set, billed cost, ledger before/after/drop, verification)
+  and the top-level totals (``total_cost_usd``, ``provider_ids`` /
+  ``providers``, ledger before/after/drop, ``receipt_verified_ledger``)
+  are the UNION / SUM across all runs in ``runs`` — never the last run
+  alone (fixed 28 Nov 2026, Loop 3: the old code overwrote the
+  top-level providers/ledger fields with each --append run's values
+  while ``total_cost_usd`` stayed cumulative, so the metric run file
+  contradicted itself).
 - --dry-run: validates everything (gates, trap file, key file,
   provider resolution against the live catalogue, output path) and
   spends nothing, writes nothing, buys nothing.
@@ -114,6 +123,146 @@ def check_gates(today=None, marker=None, require_marker=True):
 def _new_run_id():
     return ("run-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
             + "-" + uuid.uuid4().hex[:6])
+
+
+def _all_verified(values):
+    """True iff every value is True; False if any is False; None if
+    any is unknown (a ledger read failed) and none is False."""
+    known = [v for v in values if v is not None]
+    if any(v is False for v in known):
+        return False
+    if known and len(known) == len(values):
+        return True
+    return None
+
+
+def _synthesise_legacy_run_record(doc):
+    """Build one run record from a pre-fix results file (no ``runs``
+    list). The record is the best reconstruction the old top-level
+    fields allow — cost from ``total_cost_usd``, providers and ledger
+    figures as the file recorded them — and is flagged as synthesised,
+    because the old top level mixed cumulative totals with last-run
+    ledger/provider values. A file that already has ``runs`` never
+    goes through this path."""
+    run_ids = list(doc.get("run_ids") or [])
+    if not run_ids and doc.get("run"):
+        run_ids = [doc["run"]]
+    return {
+        "run_id": run_ids[0] if run_ids else None,
+        "provider_ids": list(doc.get("provider_ids") or []),
+        "providers": dict(doc.get("providers") or {}),
+        "cost_usd": round(float(doc.get("total_cost_usd") or 0), 4),
+        "escrow_credit_usd": round(float(doc.get("escrow_credit_usd") or 0), 4),
+        "spend_cap_usd": doc.get("spend_cap_usd"),
+        "rows": len(doc.get("scores") or []),
+        "escrow_ledger_before_usdc": doc.get("escrow_ledger_before_usdc"),
+        "escrow_ledger_after_usdc": doc.get("escrow_ledger_after_usdc"),
+        "escrow_ledger_drop_usdc": doc.get("escrow_ledger_drop_usdc"),
+        "escrow_ledger_billed_usdc": doc.get("escrow_ledger_run_billed_usdc"),
+        "escrow_ledger_credit_usdc": doc.get("escrow_ledger_run_credit_usdc"),
+        "escrow_ledger_unbilled_usdc": doc.get("escrow_ledger_unbilled_usdc"),
+        "receipt_verified_ledger": doc.get("receipt_verified_ledger"),
+        "escrow_ledger_alt_verified": doc.get("escrow_ledger_alt_verified"),
+        "burner_balance_before_usdc": doc.get("burner_balance_before_usdc"),
+        "burner_balance_after_usdc": doc.get("burner_balance_after_usdc"),
+        "burner_eth_before": doc.get("burner_eth_before"),
+        "burner_eth_after": doc.get("burner_eth_after"),
+        "synthesised_from_legacy_top_level": True,
+    }
+
+
+def _records_top_level(records):
+    """Derive the cumulative top-level fields of a results file from
+    its per-run records (Loop 3 --append fix).
+
+    Providers are the UNION across runs (first-seen order); cost and
+    escrow credit are SUMS across runs; the ledger before is the
+    FIRST run's before, the after is the LAST run's after, and the
+    drop / billed / credit are the SUMS of the per-run figures.
+    Nothing here takes a value from the last run alone — that was
+    the wart: on an --append run the old save() overwrote
+    provider_ids/providers and the ledger fields with the new run's
+    values while total_cost_usd stayed cumulative, so the file
+    contradicted itself (metric run: total $0.12, ledger drop $0.00,
+    providers only 71021). Escrow keys are emitted only when at
+    least one record carries ledger data (an x402-only file has
+    none). Per-run values live in the records themselves, under
+    ``runs``; the top-level ``escrow_ledger_run_billed_usdc`` /
+    ``escrow_ledger_drop_usdc`` are now cumulative across runs,
+    not this run's figures."""
+    provider_ids = []
+    providers = {}
+    for rec in records:
+        for mid in rec.get("provider_ids") or []:
+            if mid not in provider_ids:
+                provider_ids.append(mid)
+        for mid, name in (rec.get("providers") or {}).items():
+            providers.setdefault(mid, name)
+    out = {
+        "provider_ids": provider_ids,
+        "providers": providers,
+        "total_cost_usd": round(
+            sum(float(r.get("cost_usd") or 0) for r in records), 4),
+        "escrow_credit_usd": round(
+            sum(float(r.get("escrow_credit_usd") or 0) for r in records), 4),
+    }
+    burner_before = next(
+        (r.get("burner_balance_before_usdc") for r in records
+         if r.get("burner_balance_before_usdc") is not None), None)
+    burner_after = next(
+        (r.get("burner_balance_after_usdc") for r in reversed(records)
+         if r.get("burner_balance_after_usdc") is not None), None)
+    if burner_before is not None:
+        out["burner_balance_before_usdc"] = burner_before
+    if burner_after is not None:
+        out["burner_balance_after_usdc"] = burner_after
+    if burner_before is not None and burner_after is not None:
+        out["balance_drop_usdc"] = round(burner_before - burner_after, 4)
+    eth_before = next((r.get("burner_eth_before") for r in records
+                       if r.get("burner_eth_before") is not None), None)
+    eth_after = next((r.get("burner_eth_after") for r in reversed(records)
+                      if r.get("burner_eth_after") is not None), None)
+    if eth_before is not None:
+        out["burner_eth_before"] = eth_before
+    if eth_after is not None:
+        out["burner_eth_after"] = eth_after
+    escrow_records = [r for r in records
+                      if r.get("escrow_ledger_before_usdc") is not None]
+    if escrow_records:
+        ledger_before = escrow_records[0]["escrow_ledger_before_usdc"]
+        ledger_after = next(
+            (r.get("escrow_ledger_after_usdc") for r in reversed(records)
+             if r.get("escrow_ledger_after_usdc") is not None), None)
+        out["escrow_ledger_before_usdc"] = ledger_before
+        if ledger_after is not None:
+            out["escrow_ledger_after_usdc"] = ledger_after
+        drops = [float(r["escrow_ledger_drop_usdc"]) for r in escrow_records
+                 if r.get("escrow_ledger_drop_usdc") is not None]
+        if len(drops) == len(escrow_records):
+            out["escrow_ledger_drop_usdc"] = round(sum(drops), 4)
+        elif ledger_after is not None:
+            # A middle run's drop is unknown (ledger read failed):
+            # fall back to first-before minus last-after.
+            out["escrow_ledger_drop_usdc"] = round(
+                ledger_before - ledger_after, 4)
+        billed = [float(r["escrow_ledger_billed_usdc"]) for r in escrow_records
+                  if r.get("escrow_ledger_billed_usdc") is not None]
+        if billed:
+            out["escrow_ledger_run_billed_usdc"] = round(sum(billed), 4)
+        credit = [float(r["escrow_ledger_credit_usdc"]) for r in escrow_records
+                  if r.get("escrow_ledger_credit_usdc") is not None]
+        if credit:
+            out["escrow_ledger_run_credit_usdc"] = round(sum(credit), 4)
+        unbilled = next(
+            (r.get("escrow_ledger_unbilled_usdc") for r in reversed(records)
+             if r.get("escrow_ledger_unbilled_usdc") is not None), None)
+        if unbilled is not None:
+            out["escrow_ledger_unbilled_usdc"] = unbilled
+        out["receipt_verified_ledger"] = _all_verified(
+            [r.get("receipt_verified_ledger") for r in escrow_records])
+        out["escrow_ledger_alt_verified"] = _all_verified(
+            [r.get("escrow_ledger_alt_verified") for r in escrow_records])
+    return out
 
 
 def main(argv=None, today=None, transport=None, payment_provider=None,
@@ -305,6 +454,16 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
               + (f" {len(retryable_pairs)} cap-skipped pairs are "
                  f"retryable with a raised cap."
                  if retryable_pairs else ""))
+    # Per-run records (Loop 3 --append fix): the file's "runs" list
+    # carries one record per invocation. A pre-fix file has no "runs"
+    # — synthesise one record from its top-level fields so its totals
+    # still join the sums in _records_top_level.
+    if existing_doc:
+        prior_records = list(existing_doc.get("runs") or [])
+        if not prior_records:
+            prior_records = [_synthesise_legacy_run_record(existing_doc)]
+    else:
+        prior_records = []
     if out_path is None and not args.dry_run:
         print("NO PURCHASE MADE: --out <results file> is required for a "
               "live run (the runner never overwrites; point it at a new "
@@ -467,7 +626,47 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
         return spent + amount_usd <= args.spend_cap
     client.spend_guard = spend_guard
 
+    def _current_snapshot():
+        """This invocation's run record as known so far. Ledger-after
+        fields stay None until the post-loop ledger read (the final
+        block replaces this snapshot with the completed record)."""
+        is_escrow = ledger_before is not None
+        return {
+            "run_id": run_id,
+            "provider_ids": list(provider_ids),
+            "providers": {mid: by_mid[mid].get("name") for mid in provider_ids},
+            "cost_usd": round(run_spent, 4),
+            "escrow_credit_usd": round(run_escrow_credit, 4),
+            "spend_cap_usd": args.spend_cap,
+            "rows": len(new_rows),
+            "escrow_ledger_before_usdc": (
+                int(ledger_before.get("available") or 0) / 1e6
+                if is_escrow else None),
+            "escrow_ledger_after_usdc": None,
+            "escrow_ledger_drop_usdc": None,
+            "escrow_ledger_billed_usdc": (
+                round(run_spent, 4) if is_escrow else None),
+            "escrow_ledger_credit_usdc": (
+                round(run_escrow_credit, 4) if is_escrow else None),
+            "escrow_ledger_unbilled_usdc": None,
+            "receipt_verified_ledger": None,
+            "escrow_ledger_alt_verified": None,
+            "burner_balance_before_usdc": bal_before,
+            "burner_balance_after_usdc": None,
+            "burner_eth_before": eth_before,
+            "burner_eth_after": None,
+        }
+
     def save():
+        # Per-run records (Loop 3): the top level is DERIVED from the
+        # runs list by _records_top_level — providers are the union
+        # across runs, totals are sums — so an --append invocation can
+        # never again overwrite the file's totals with its own values.
+        # Mid-run the current record's ledger-after fields are None
+        # (the post-loop ledger read has not happened yet), so the
+        # ledger totals below cover completed runs only until the
+        # final block replaces this record with the completed one.
+        records = [*prior_records, _current_snapshot()]
         doc = dict(existing_doc) if existing_doc else {}
         doc.update({
             "data_kind": "LIVE",
@@ -478,17 +677,13 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
             "traps_file": args.traps,
             "traps_sha256": traps_sha256,
             "freeze_time_utc": trap_doc.get("freeze_time_utc"),
-            "provider_ids": provider_ids,
-            "providers": {mid: by_mid[mid].get("name") for mid in provider_ids},
+            "runs": records,
             "substitutions": [],
             "spend_cap_usd": args.spend_cap,
-            "total_cost_usd": round(spent, 4),
-            "escrow_credit_usd": round(escrow_credit, 4),
             "burner_address": payer_addr,
-            "burner_balance_before_usdc": bal_before,
-            "burner_eth_before": eth_before,
             "scores": rows,
         })
+        doc.update(_records_top_level(records))
         # Atomic (F8): temp file + fsync + rename, so a crash mid-write
         # cannot corrupt the results file.
         atomic_write_text(out_path, json.dumps(doc, indent=2))
@@ -721,35 +916,33 @@ def main(argv=None, today=None, transport=None, payment_provider=None,
     if run_id not in run_ids:
         run_ids.append(run_id)
     doc["run_ids"] = run_ids
-    doc["total_cost_usd"] = round(spent, 4)
-    doc["escrow_credit_usd"] = round(escrow_credit, 4)
-    if bal_after is not None:
-        doc["burner_balance_after_usdc"] = bal_after
-        doc["burner_eth_after"] = eth_after
-        doc["balance_drop_usdc"] = round(bal_before - bal_after, 4)
+    # Complete this invocation's run record with the post-loop
+    # readings and re-derive the top level from the full runs list,
+    # so the file's totals are the SUM across runs (and its provider
+    # list the union), not this run alone — the Loop 3 --append fix.
+    completed = _current_snapshot()
+    completed["rows"] = len(new_rows)
+    completed["burner_balance_after_usdc"] = bal_after
+    completed["burner_eth_after"] = eth_after
+    if args.payment == "escrow" and ledger_after is not None:
+        completed["escrow_ledger_after_usdc"] = (
+            int(ledger_after.get("available") or 0) / 1e6)
+        completed["escrow_ledger_unbilled_usdc"] = (
+            int(ledger_after.get("unbilled") or 0) / 1e6)
+    if args.payment == "escrow":
+        if ledger_drop is not None:
+            completed["escrow_ledger_drop_usdc"] = round(ledger_drop, 4)
+        completed["receipt_verified_ledger"] = ledger_verified
+        completed["escrow_ledger_alt_verified"] = ledger_alt_verified
+    records = [*prior_records, completed]
+    doc["runs"] = records
+    doc.update(_records_top_level(records))
+    doc["spend_cap_usd"] = args.spend_cap
     if args.payment == "escrow":
         doc["payment_rail"] = "escrow"
         doc["escrow_settlement"] = ("epoch ledger roots — no per-call "
                                     "on-chain tx; receipt_verified_onchain "
                                     "is False by design for escrow rows")
-        if ledger_before is not None:
-            doc["escrow_ledger_before_usdc"] = (
-                int(ledger_before.get("available") or 0) / 1e6)
-        if ledger_after is not None:
-            doc["escrow_ledger_after_usdc"] = (
-                int(ledger_after.get("available") or 0) / 1e6)
-            doc["escrow_ledger_unbilled_usdc"] = (
-                int(ledger_after.get("unbilled") or 0) / 1e6)
-        if ledger_verified is not None:
-            doc["receipt_verified_ledger"] = ledger_verified
-            # Decomposition of the check, so a False is diagnosable:
-            # the drop, this run's billed total, this run's failed-call
-            # escrow credit, and the alternative comparison (drop vs
-            # billed + credit) whose semantics are unestablished.
-            doc["escrow_ledger_drop_usdc"] = round(ledger_drop, 4)
-            doc["escrow_ledger_run_billed_usdc"] = round(run_spent, 4)
-            doc["escrow_ledger_run_credit_usdc"] = round(run_escrow_credit, 4)
-            doc["escrow_ledger_alt_verified"] = ledger_alt_verified
     if verification_error:
         doc["receipt_verification_error"] = verification_error
     if balance_error:

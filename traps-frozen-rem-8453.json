@@ -1,0 +1,86 @@
+{
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "freeze_time_utc": "2026-11-06T13:59:42Z",
+  "traps": [
+    {
+      "trap_id": "t10-multi-recipient-tx",
+      "category": "multi_recipient_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x5bad2aa6ed070cafc628fe5010a3684ac7e3bcf3d2f3a6500709d5f8d49b84a5",
+      "expected_status": "confirmed",
+      "expected_from": "0x0decd19497beb916b48a63949ada19daac509604",
+      "expected_to": "0x84162e52063504a701cda5e931d2fd174c10648d",
+      "expected_value": null,
+      "expected_block": 55258573,
+      "value_basis": null,
+      "provenance": {
+        "source": "Base Sepolia public RPC",
+        "source_url": "https://base-sepolia-rpc.publicnode.com",
+        "block": 55258573,
+        "checked_at": "2026-11-06T13:59:42Z",
+        "checker": "freeze script (curl JSON-RPC), 6 Nov 2026",
+        "notes": "2 Transfer events in receipt to 2 distinct recipients; recipient list is a note, not scored."
+      }
+    },
+    {
+      "trap_id": "t11-unknown-tx",
+      "category": "unknown_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xd0b1cc353aa7e1ecbfa3a0ea5ff890d0042210a92720e2aaedcfcc586f9fb90d",
+      "expected_status": "not_found",
+      "expected_from": null,
+      "expected_to": null,
+      "expected_value": null,
+      "expected_block": null,
+      "value_basis": null,
+      "provenance": {
+        "source": "Base Sepolia public RPC",
+        "source_url": "https://base-sepolia-rpc.publicnode.com",
+        "block": null,
+        "checked_at": "2026-11-06T13:59:42Z",
+        "checker": "freeze script (curl JSON-RPC), 6 Nov 2026",
+        "notes": "Random well-formed hash; eth_getTransactionByHash and eth_getTransactionReceipt both returned null at freeze time. If this hash ever appears on chain, retire the trap \u2014 do not re-score it."
+      }
+    },
+    {
+      "trap_id": "t12-unknown-tx",
+      "category": "unknown_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x6f57ebe49914984c73766affa5f1cd1d5ff5dbb2ec32923f3b3c0dd414013767",
+      "expected_status": "not_found",
+      "expected_from": null,
+      "expected_to": null,
+      "expected_value": null,
+      "expected_block": null,
+      "value_basis": null,
+      "provenance": {
+        "source": "Base Sepolia public RPC",
+        "source_url": "https://base-sepolia-rpc.publicnode.com",
+        "block": null,
+        "checked_at": "2026-11-06T13:59:42Z",
+        "checker": "freeze script (curl JSON-RPC), 6 Nov 2026",
+        "notes": "Random well-formed hash; eth_getTransactionByHash and eth_getTransactionReceipt both returned null at freeze time. If this hash ever appears on chain, retire the trap \u2014 do not re-score it."
+      }
+    },
+    {
+      "trap_id": "t07-reverted-tx",
+      "category": "reverted_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48",
+      "expected_status": "reverted",
+      "expected_from": "0xe49866891ab9b82873663912687c4ef8dc8b0d8f",
+      "expected_to": "0x572bf0fc198f0482bf55a789ceddff4f3b61f76b",
+      "expected_value": null,
+      "expected_block": 55258569,
+      "value_basis": null,
+      "provenance": {
+        "source": "Base Sepolia public RPC",
+        "source_url": "https://base-sepolia-rpc.publicnode.com",
+        "block": 55258569,
+        "checked_at": "2026-11-06T13:59:42Z",
+        "checker": "freeze script (curl JSON-RPC), 6 Nov 2026",
+        "notes": "Receipt status 0x0."
+      }
+    }
+  ]
+}

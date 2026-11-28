@@ -9,8 +9,9 @@
   ],
   "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
   "traps_file": [
-    "traps-frozen-2026-11-06.json (frozen remainder, subset files in /tmp/loop2)",
-    "traps-frozen-2026-11-09.json (expansion set)"
+    "traps-frozen-rem-8453.json + traps-frozen-rem-9002.json (frozen remainder, subset manifests in the repo root)",
+    "traps-frozen-2026-11-09.json (expansion set)",
+    "traps-t24-9002.json (t24 remainder, subset manifest in the repo root)"
   ],
   "traps_sha256": [
     "0f84494bc8a6b1773aa74f2f9e3c15b6e7eb42b397c8849bbea3068bd4a1d534",
@@ -2047,12 +2048,30 @@
   "escrow_ledger_run_billed_usdc": 0.31,
   "escrow_ledger_run_credit_usdc": 0.0,
   "escrow_ledger_alt_verified": true,
+  "ledger_gap_note": "Ledger gap $0.01: this file starts at escrow ledger $0.49 while the partial control file results-live/control-rerun-2026-11-28.json ends at $0.50 because a $0.01 smoke call (run-20261128T221205Z-c7ec02, t01 x Truvian 8453, 28 Nov 22:12 UTC, ledger $0.50 -> $0.49, billed $0.01, receipt_verified_ledger True) ran between them; it is recorded separately in results-live/control-rerun-2-invocations/smoke-2026-11-29.json and in NEITHER control file.",
   "merge_note": {
     "merged_from": [
-      "inv1: inv4-t24-9002.json (run run-20261128T221316Z-6cfc1d, billed $0.03, ledger 0.49 -> 0.46, receipt_verified_ledger True)",
-      "inv2: inv4-t24-9002.json (run run-20261128T221355Z-4157de, billed $0.04, ledger 0.46 -> 0.42, receipt_verified_ledger True)",
-      "inv3: inv4-t24-9002.json (run run-20261128T221439Z-20b36e, billed $0.23, ledger 0.42 -> 0.19, receipt_verified_ledger True)",
+      "inv1: inv1-frozen-8453.json (run run-20261128T221316Z-6cfc1d, billed $0.03, ledger 0.49 -> 0.46, receipt_verified_ledger True)",
+      "inv2: inv2-frozen-9002.json (run run-20261128T221355Z-4157de, billed $0.04, ledger 0.46 -> 0.42, receipt_verified_ledger True)",
+      "inv3: inv3-expansion.json (run run-20261128T221439Z-20b36e, billed $0.23, ledger 0.42 -> 0.19, receipt_verified_ledger True)",
       "inv4: inv4-t24-9002.json (run run-20261128T221841Z-09ef0f, billed $0.01, ledger 0.19 -> 0.18, receipt_verified_ledger True)"
+    ],
+    "subset_manifests": [
+      {
+        "file": "traps-frozen-rem-8453.json",
+        "sha256": "62e132aff22161873380e92388fdfd9df31bd82fcd5afee37794bd236e8a0466",
+        "used_by": "inv1"
+      },
+      {
+        "file": "traps-frozen-rem-9002.json",
+        "sha256": "f780642f81653f93e1c15fc4d43c62e40a5272c4f12975249793fdb9743bfc45",
+        "used_by": "inv2"
+      },
+      {
+        "file": "traps-t24-9002.json",
+        "sha256": "f3f94f67b5d29a5440fb84628aeb38a2ba266f1247eb8ce652b2eab0709dfc2b",
+        "used_by": "inv4"
+      }
     ],
     "skipped_cap_rows_dropped": [
       "inv1: t07-reverted-tx x 8453 (never attempted, never bought)",
@@ -2062,7 +2081,7 @@
     ],
     "method": "concatenated served rows only, in invocation order; no row edited; file-level totals recomputed from rows and the recorded per-invocation ledger values; assertions above fail the merge on any mismatch",
     "why_merged": "the stock runner buys the full traps x providers cross product per invocation and --append requires an identical traps_sha256, so the exact 31 wanted pairs needed four invocations; the merged file is the single completion file for the control re-run",
-    "smoke_excluded": "the $0.01 smoke call (run-20261128T221205Z-c7ec02, t01 x Truvian, ledger $0.50 -> $0.49) is NOT in this file; it is in /tmp/loop2/smoke-2026-11-29.json",
+    "smoke_excluded": "the $0.01 smoke call (run-20261128T221205Z-c7ec02, t01 x Truvian, ledger $0.50 -> $0.49) is NOT in this file; it is in results-live/control-rerun-2-invocations/smoke-2026-11-29.json",
     "per_provider": {
       "8453": {
         "rows": 3,

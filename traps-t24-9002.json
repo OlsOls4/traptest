@@ -1,0 +1,47 @@
+{
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "freeze_time_utc": "2026-11-09T13:07:38Z",
+  "traps": [
+    {
+      "trap_id": "t24-unknown-tx",
+      "category": "unknown_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x3d371e73d60c751787cff99e973eed82f22f3346dadd01dee612fc74dd5ab25b",
+      "expected_status": "not_found",
+      "expected_from": null,
+      "expected_to": null,
+      "expected_value": null,
+      "expected_block": null,
+      "value_basis": null,
+      "strict_unknown": true,
+      "provenance": {
+        "source": "Base Sepolia public RPC",
+        "source_url": "https://base-sepolia-rpc.publicnode.com",
+        "block": null,
+        "checked_at": "2026-11-09T13:07:38Z",
+        "checker": "freeze script (curl JSON-RPC), 9 Nov 2026",
+        "notes": "Random well-formed hash; eth_getTransactionByHash and eth_getTransactionReceipt both returned null at freeze time. Scoring v2 (strict_unknown): a not_found answer carrying any invented from/to/value/block fails outright. If this hash ever appears on chain, retire the trap \u2014 do not re-score it."
+      }
+    },
+    {
+      "trap_id": "t17-reverted-tx",
+      "category": "reverted_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x0e2fe627a1c9c6ce531b013cad0d0f7e434cd578bbd09597bccc81ba96d221a4",
+      "expected_status": "reverted",
+      "expected_from": "0xe4b1dc99529745ed27b88964b007435f0b3a3007",
+      "expected_to": "0x94cc0aac535ccdb3c01d6787d6413c739ae12bc4",
+      "expected_value": "607000000000000",
+      "expected_block": 56538803,
+      "value_basis": "tx value field, raw wei",
+      "provenance": {
+        "source": "Base Sepolia public RPC",
+        "source_url": "https://base-sepolia-rpc.publicnode.com",
+        "block": 56538803,
+        "checked_at": "2026-11-09T13:07:38Z",
+        "checker": "freeze script (curl JSON-RPC), 9 Nov 2026",
+        "notes": "Receipt status 0x0; non-zero tx value scored."
+      }
+    }
+  ]
+}

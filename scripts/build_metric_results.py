@@ -1,15 +1,18 @@
-"""Build docs/leaderboard/results-metric.json from the live metric run.
+"""Build docs/leaderboard/results-metric.json from the live metric runs.
 
-Reads results-live/metric-run-2026-11-29.json (the only completed
-metric run file) and traps-metric-frozen-2026-11-29.json, and derives
-the ranked table, field accuracy and unservable list from the rows —
-never from the run file's top-level ``providers`` / ledger fields,
-which the --append second run overwrote with its own values (runner
-wart, flagged in the Loop 2 build log: top-level providers and
-ledger fields describe the LAST run only; the rows carry the full
-evidence, and run 1's ledger check — drop $0.12 == billed $0.12,
-receipt_verified_ledger True — is recorded here from run 1's
-printed post-loop summary).
+Reads results-live/metric-run-2026-11-29.json (TxLens + ZK + 71021,
+Loop 2) and results-live/metric-livecert-2026-11-28.json (LiveCert
+4433, Loop 4 worker E, 28 Nov 2026) plus
+traps-metric-frozen-2026-11-29.json, and derives the ranked table,
+field accuracy and unservable list from the rows.
+The first run file's top level is derived from per-run records
+(``runs[]``) since the Loop 3 re-emit, which repaired the pre-fix
+--append overwrite wart (top-level providers/ledger fields used to
+describe the last run only). Run 1's ledger check — drop $0.12 ==
+billed $0.12, receipt_verified_ledger True — is recorded in the
+file's runs[0]. The LiveCert file is a single run:
+run-20261128T233626Z-616997, ledger $0.43 -> $0.31, drop $0.12 ==
+billed $0.12, receipt_verified_ledger True.
 
 Usage: python3 scripts/build_metric_results.py   (from the repo root)
 Writes docs/leaderboard/results-metric.json.
@@ -18,19 +21,23 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RUN_FILE = ROOT / "results-live" / "metric-run-2026-11-29.json"
+RUN_FILES = [ROOT / "results-live" / "metric-run-2026-11-29.json",
+             ROOT / "results-live" / "metric-livecert-2026-11-28.json"]
 TRAPS_FILE = ROOT / "traps-metric-frozen-2026-11-29.json"
 OUT = ROOT / "docs" / "leaderboard" / "results-metric.json"
 
 NAMES = {"9002": "TxLens",
          "732261": "ZK Authenticated Ethereum Account Metrics",
-         "71021": "ETH Balance At Block"}
+         "71021": "ETH Balance At Block",
+         "4433": "LiveCert"}
 
 
 def main():
-    run = json.loads(RUN_FILE.read_text())
+    runs = [json.loads(p.read_text()) for p in RUN_FILES]
+    run = runs[0]
     traps_doc = json.loads(TRAPS_FILE.read_text())
-    scores = run["scores"]
+    scores = [r for f in runs for r in f["scores"]]
+    run_ids = [rid for f in runs for rid in (f.get("run_ids") or [f.get("run")])]
     served = [r for r in scores if r.get("answer") is not None]
     failed = [r for r in scores if r.get("answer") is None]
 
@@ -77,8 +84,9 @@ def main():
     doc = {
         "data_kind": "LIVE",
         "run": "metric-2026-11-28",
-        "run_ids": run.get("run_ids"),
-        "source_file": "results-live/metric-run-2026-11-29.json",
+        "run_ids": run_ids,
+        "source_file": ("results-live/metric-run-2026-11-29.json + "
+                        "results-live/metric-livecert-2026-11-28.json"),
         "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
         "traps_file": "traps-metric-frozen-2026-11-29.json",
         "traps_sha256": run["traps_sha256"],
@@ -107,9 +115,9 @@ def main():
             "Sepolia."
         ),
         "spend_usd": {
-            "billed": 0.12,
-            "per_provider_billed": {"9002": 0.12, "732261": 0.0,
-                                    "71021": 0.0},
+            "billed": 0.24,
+            "per_provider_billed": {"9002": 0.12, "4433": 0.12,
+                                    "732261": 0.0, "71021": 0.0},
             "spend_cap": 0.50,
             # Run 1 (TxLens + 732261) ledger check, from run 1's printed
             # post-loop summary — the run file's top-level ledger fields
@@ -119,6 +127,17 @@ def main():
             "escrow_ledger_after_usdc": 0.56,
             "escrow_ledger_drop_usdc": 0.12,
             "receipt_verified_ledger": True,
+            # LiveCert run (Loop 4 worker E, 28 Nov 2026,
+            # run-20261128T233626Z-616997): billed $0.12, ledger
+            # $0.43 -> $0.31, drop $0.12 == billed $0.12,
+            # receipt_verified_ledger True (file level). No top-up:
+            # the ledger still held $0.43 after the TX_LOOKUP
+            # LiveCert probe ($0.55 -> $0.43) and the ChainWire
+            # frozen retry2 ($0.43 -> $0.43, $0 billed).
+            "livecert_escrow_ledger_before_usdc": 0.43,
+            "livecert_escrow_ledger_after_usdc": 0.31,
+            "livecert_escrow_ledger_drop_usdc": 0.12,
+            "livecert_receipt_verified_ledger": True,
             "escrow_top_up_usdc": 0.50,
             "escrow_top_up_note": (
                 "Ledger available was $0.18 at run time (another "

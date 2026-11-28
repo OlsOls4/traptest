@@ -85,9 +85,17 @@ def receipt_cell(row):
 
 
 def rank_rows(stats, field_acc):
-    """Ranking: pass rate, then traps run, then lower cost, then provider id."""
+    """Ranking: pass rate, then field accuracy, then traps run, then lower cost, then provider id.
+
+    Field accuracy breaks pass-rate ties (Loop 4): two metric providers are both 0/12,
+    so provider-id order put LiveCert (3/48) above TxLens (24/48) while the verdict list
+    ranks TxLens first by field accuracy. Now both orders agree."""
+    def fa(pid):
+        f = (field_acc or {}).get(pid) or {}
+        a = f.get("accuracy")
+        return a if a is not None else -1
     ranked = [s for s in stats.values() if s["served"] > 0]
-    ranked.sort(key=lambda s: (-(s["passed"] / s["run"]), -s["run"], s["cost"], s["provider_id"]))
+    ranked.sort(key=lambda s: (-(s["passed"] / s["run"]), -fa(s["provider_id"]), -s["run"], s["cost"], s["provider_id"]))
     return ranked
 
 
@@ -494,7 +502,8 @@ def build_metric(data):
 
     A fourth, separate measure — never combined with the frozen,
     expansion or holdout counts (different intent, different
-    scoring semantics). One provider served (TxLens 0/12); two
+    scoring semantics). Two providers served (TxLens 0/12, LiveCert
+    0/12 — LiveCert added Loop 4, 28 Nov 2026); two
     served zero traps and sit in the unservable tier with no pass
     rate. Unserved cells render as an em dash, never FAIL: a
     provider that served nothing has no pass rate to fail.
@@ -531,31 +540,46 @@ def build_metric(data):
         "the right address at the right block \u2014 but chain 0/12 and value 0/12. It returns "
         "<code>chain: \"eth\"</code> (shorthand, not the schema's enum value "
         "<code>\"ethereum\"</code>) and, in the <code>balance_gwei</code> field, the ETH value "
-        "instead of Gwei on 5 of the 6 nonzero balances (m01, m05, m06, m07, m08), the ETH value "
-        "divided by 1,000 on m03, and the raw wei value on the m09 tx_count trap \u2014 the digits "
+        "instead of Gwei on all 6 nonzero balances (m01, m03, m05, m06, m07, m08) \u2014 uniformly "
+        "10\u2079 too small \u2014 and the raw wei value on the m09 tx_count trap (10\u2079 too large) "
+        "\u2014 the digits "
         "are right, the scale is wrong and inconsistent. Zero balances come back "
         "<code>balance_gwei: null</code> (m02, m04) instead of 0, and every tx_count trap comes "
         "back with the balance and <code>tx_count: null</code> \u2014 the nonce metric is never "
-        "served. A buyer using <code>balance_gwei</code> as Gwei would be off by 10<sup>3</sup> to "
-        "10<sup>9</sup>.</li>"
+        "served. A buyer using <code>balance_gwei</code> as Gwei would understate every balance by a "
+        "factor of 10<sup>9</sup> (m09 overstates by 10<sup>9</sup>).</li>"
+        "<li><strong>What LiveCert gets wrong:</strong> field accuracy 3/48 (address 0/12, block "
+        "0/12, chain 0/12, value 3/12). Every answer carries only <code>balance_gwei</code> \\u2014 "
+        "address, block, chain and <code>tx_count</code> are all null, so it never echoes the "
+        "requested address, block or chain, and the nonce metric is never served (every tx_count "
+        "trap comes back with a balance instead). Its units are right where TxLens's are wrong: "
+        "<code>balance_gwei</code> is genuinely Gwei, so m01 passes within the 1000-wei tolerance "
+        "(710 wei off) and the two zero balances (m02, m04) pass; the other nonzero balances fail "
+        "on float64 precision (e.g. m03 off by 472,419 wei). Run "
+        "<code>run-20261128T233626Z-616997</code>, 28 Nov 2026, $0.12, escrow ledger $0.43 "
+        "&rarr; $0.31, receipt_verified_ledger True.</li>"
         "<li><strong>Unservable:</strong> ZK Authenticated Ethereum Account Metrics (732261) \u2014 "
         "miner HTTP 400 invalid_params on all 12 asks ($0); ETH Balance At Block (71021) \u2014 "
         "engine HTTP 503 no_compatible_miner on all 12 asks ($0). Neither served a trap, so "
         "neither has a pass rate. The catalogue lists 46 miners for this intent, but the engine's "
         "request builder cannot send the address/block params to most of them (see their "
-        "compatibility_reason strings); only TxLens served.</li>"
+        "compatibility_reason strings); two served (TxLens and LiveCert).</li>"
         "<li><strong>Source:</strong> runs <code>" +
         "</code>, <code>".join(esc(r) for r in data.get("run_ids", [])) + "</code> (28 Nov 2026, " +
-        esc(data.get("source_file", "")) + ") \u2014 12 traps \u00d7 3 providers, 12 served rows "
-        "(all TxLens, 12/12 receipts present, payment mode escrow). The 732261 run and the 71021 "
-        "run are separate runs appended to the same file; the file's top-level providers/ledger "
-        "fields describe the last run only (runner wart) \u2014 the rows carry the full evidence.</li>"
-        "<li><strong>Cost:</strong> $0.12 billed (12 \u00d7 $0.01, TxLens only); escrow ledger $0.68 "
-        "&rarr; $0.56 (drop $0.12 == billed $0.12, receipt_verified_ledger True at file level for "
-        "run 1). The ledger needed a $0.50 test-USDC top-up first (approve + depositUSDC, Sepolia "
-        "txs in results-metric.json) because another agent's unbilled charges had drawn available "
-        "to $0.18; the runner refused the run cleanly pre-flight at $0.19 before the top-up.</li>"
-        "<li><strong>Honest limits:</strong> n=12 traps, one run, ONE serving provider \u2014 this is a "
+        esc(data.get("source_file", "")) + ") \u2014 12 traps \u00d7 4 providers, 24 served rows "
+        "(TxLens 12/12 + LiveCert 12/12, receipts present on all 24, payment mode escrow). The "
+        "732261 run and the 71021 run are separate runs appended to the first file; the LiveCert "
+        "run is a separate file (run-20261128T233626Z-616997). The first file's top level is now "
+        "derived from per-run records (runs[], Loop 3 fix to the --append overwrite wart) \u2014 the "
+        "rows carry the full evidence.</li>"
+        "<li><strong>Cost:</strong> $0.24 billed (TxLens $0.12 + LiveCert $0.12); escrow ledger $0.68 "
+        "&rarr; $0.56 for the first file (drop $0.12 == billed $0.12, receipt_verified_ledger True "
+        "at file level for run 1) and $0.43 &rarr; $0.31 for the LiveCert run (drop $0.12 == billed "
+        "$0.12, receipt_verified_ledger True). The ledger needed a $0.50 test-USDC top-up first "
+        "(approve + depositUSDC, Sepolia txs in results-metric.json) because another agent's "
+        "unbilled charges had drawn available to $0.18; the runner refused the run cleanly "
+        "pre-flight at $0.19 before the top-up. No top-up was needed for the LiveCert run.</li>"
+        "<li><strong>Honest limits:</strong> n=12 traps, three runs (TxLens \u00d72, LiveCert \u00d71), TWO serving providers \u2014 this is a "
         "first measurement of a second intent, not a ranking. The chain fails are a shorthand "
         "(\"eth\"), not a wrong chain; the value fails are a unit/scale defect, not wrong digits. "
         "No provider has passed a metric trap yet.</li>")
@@ -565,6 +589,13 @@ def build_metric(data):
         for u in unservable) + ".") if unservable else "None."
 
     col_pids = [s["provider_id"] for s in ranked] + [u["provider_id"] for u in unservable]
+    # The matrix body renders one cell per col_pid (ranked, then
+    # unservable), so the head must list the same columns in the same
+    # order — unlike the frozen/expansion matrices, whose heads list
+    # served providers only. Without this the head goes stale the
+    # moment a second provider serves (LiveCert, Loop 4).
+    matrix_head = ("<tr><th>Trap</th><th>Category</th>" +
+                   "".join("<th>" + label(pid) + "</th>" for pid in col_pids) + "</tr>")
     trap_ids = sorted({s["trap_id"] for s in scores})
     matrix_rows = []
     for tid in trap_ids:
@@ -588,6 +619,7 @@ def build_metric(data):
         "metric-verdict-list": verdict_items,
         "ranked-metric": ranked_html,
         "unservable-metric": unservable_html,
+        "matrix-metric-head": matrix_head,
         "matrix-metric": "".join(matrix_rows),
         "metric-note": esc(data.get("settlement_note",
             "Escrow settles in epoch ledger roots, not per-call on-chain txs. Each served row's "
@@ -671,6 +703,7 @@ def main():
         ("ranked-metric", *table_body("ranked-metric")),
         ("unservable-metric", re.compile(r'(<p id="unservable-metric" class="muted">)'),
          re.compile(r'(</p>)')),
+        ("matrix-metric-head", re.compile(r'(<table id="matrix-metric">[\s\S]*?<thead>)'), re.compile(r'(</thead>)')),
         ("matrix-metric", *table_body("matrix-metric")),
         ("metric-note", re.compile(r'(<p class="muted" id="metric-note">)'),
          re.compile(r'(</p>)')),
