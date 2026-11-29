@@ -574,8 +574,9 @@ def build_metric(data):
         "<li><strong>Source:</strong> runs <code>" +
         "</code>, <code>".join(esc(r) for r in data.get("run_ids", [])) + "</code> (28 Nov 2026, " +
         esc(data.get("source_file", "")) + ") \u2014 12 traps \u00d7 4 providers, 24 served rows "
-        "(TxLens 12/12 + LiveCert 12/12, receipts present on all 24, payment mode escrow). The "
-        "732261 run and the 71021 run are separate runs appended to the first file; the LiveCert "
+        "(TxLens 12/12 + LiveCert 12/12, receipts present on all 24, payment mode escrow). "
+        "732261 was part of run 1 (run-20261128T222059Z-4f4552) alongside TxLens; only the "
+        "71021 run (run-20261128T222459Z-9a6169) was appended to the first file; the LiveCert "
         "run is a separate file (run-20261128T233626Z-616997). The first file's top level is now "
         "derived from per-run records (runs[], Loop 3 fix to the --append overwrite wart) \u2014 the "
         "rows carry the full evidence. Plus the repeat run "

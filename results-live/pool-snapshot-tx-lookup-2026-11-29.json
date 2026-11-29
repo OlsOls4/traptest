@@ -1,5 +1,5 @@
 {
-  "fetched_utc": "2026-11-29T00:15:20Z",
+  "fetched_utc": "2026-11-29T00:25:08Z",
   "source": "https://anjoman.ai/api/evalpool/status?intent_id=ONCHAIN_TX_LOOKUP_GENERAL",
   "note": "Public read-only pool API, fetched by curl. Saved so the pool reconciliation in the submission pack is verifiable from the repo.",
   "response": {

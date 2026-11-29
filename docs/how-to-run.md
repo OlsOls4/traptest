@@ -571,6 +571,17 @@ frozen-ground-truth correct/wrong/missing).
   frozen ground truth, rejected = real TxLens live answers) were
   uploaded to Anjoman 28 Nov 23:10 ("12 stored, 0 already there, 0 refused";
   pool 756 → 768 rows; Eligible 25 → 37 pending the next epoch rollover).
+  Rollover check, Loop 6 (29 Nov 00:25 UTC): the public pool API
+  (`https://anjoman.ai/api/evalpool/status?intent_id=ONCHAIN_METRIC_VERIFY_GENERAL`,
+  no auth; responses saved (verbatim API response inside a fetched_utc/source wrapper) in
+  `results-live/pool-snapshot-metric-2026-11-29.json` and
+  `results-live/pool-snapshot-tx-lookup-2026-11-29.json`) returns the IDENTICAL
+  metric snapshot (corpus ee340b96…, published 28 Nov 23:16:42 UTC, eligible
+  still 510, current epoch still 76) — the rollover has NOT happened yet,
+  ~75 minutes after the upload. The same response shows the metric intent's
+  truth sources need 1 more distinct submitter (2 of 3 eligible) — TrapTest
+  has submitted pairs only for this intent, no truth source; that is an
+  unmade contribution, not a claim.
   TxLens metric REPEAT, 29 Nov 00:02 UTC (Loop 5, run-20261129T000237Z-260a88,
   escrow, $0.12, ledger $0.31 → $0.19, receipt_verified_ledger True): the same 12
   frozen traps re-run against TxLens alone — 12/12 served, 0/12 passed, field

@@ -427,20 +427,31 @@ pushed — the coordinator pushes once at the end of the loop).
   chosen = frozen ground truth, rejected = real TxLens wrong answers) —
   uploaded to Anjoman 28 Nov 23:10 ("12 stored, 0 already there, 0 refused";
   pool 756 → 768 rows; Eligible 25 → 37 pending the next epoch rollover).
-  Pool reconciliation (public API, fetched 29 Nov 00:02 UTC, re-fetched and
-  saved verbatim 29 Nov 00:15:20 UTC in
+  Pool reconciliation (public API, endpoint
+  `https://anjoman.ai/api/evalpool/status?intent_id=<INTENT>` — no auth;
+  fetched 29 Nov 00:02 UTC, re-fetched and saved verbatim 29 Nov 00:15:20 UTC,
+  re-fetched again 29 Nov 00:25 UTC in Loop 6 and saved in the same files
   `results-live/pool-snapshot-metric-2026-11-29.json` and
-  `results-live/pool-snapshot-tx-lookup-2026-11-29.json`): the 756 → 768
+  `results-live/pool-snapshot-tx-lookup-2026-11-29.json` (verbatim API response inside a
+  fetched_utc/source wrapper)): the 756 → 768
   figure is the ONCHAIN_METRIC_VERIFY_GENERAL pool total — the API now returns
   768 total (510 eligible + 256 quarantine + 2 rejected), 8 submitters, snapshot
   published 28 Nov 23:16:42 UTC (epoch 76, current epoch 76), i.e. the snapshot
-  published 6 minutes after the upload, +12 rows exactly. The ONCHAIN_TX_LOOKUP_GENERAL
+  published 6 minutes after the upload, +12 rows exactly. The Loop 6 re-fetch
+  returns the IDENTICAL snapshot (same corpus_version ee340b96…, same
+  published_at, eligible still 510, current epoch still 76) — the epoch
+  rollover has NOT happened yet, ~75 minutes after the upload. The ONCHAIN_TX_LOOKUP_GENERAL
   pool is a separate pool and is unchanged: the same fetch returns 934 eligible,
   1,075 total (934 + 134 quarantine + 3 rejected + 4 superseded), 9 submitters,
   snapshot still the 25 Nov 17:24:21 UTC one (corpus d6c868b4…, activation epoch 56).
   The "Eligible 25 → 37" count is TrapTest's own eligible rows across intents
   (13 + 12 + 12) and is NOT broken out by the public pool API, so it stays
   reported here, pending rollover confirmation — not API-confirmed.
+  Open, from the same API response: the metric intent's truth sources need
+  1 more distinct submitter (2 of 3 eligible; 1 submitter has truth sources
+  waiting for the next freeze) — TrapTest has submitted preference pairs only
+  for this intent, no truth source. A metric truth source (mainnet-RPC ground
+  truth at the pinned block, already in hand) is an unmade contribution.
 - **Honest limits.** n=12 traps, four invocations, three serving provider-runs (TxLens ×2, LiveCert ×1), TWO serving providers. The
   chain fails are a shorthand, not a wrong chain; the value fails are
   a unit/scale defect, not wrong digits. No provider has passed a
