@@ -430,28 +430,35 @@ pushed — the coordinator pushes once at the end of the loop).
   Pool reconciliation (public API, endpoint
   `https://anjoman.ai/api/evalpool/status?intent_id=<INTENT>` — no auth;
   fetched 29 Nov 00:02 UTC, re-fetched and saved verbatim 29 Nov 00:15:20 UTC,
-  re-fetched again 29 Nov 00:25 UTC in Loop 6 and saved in the same files
+  re-fetched again 29 Nov 00:33 UTC in Loop 7 and saved in the same files
   `results-live/pool-snapshot-metric-2026-11-29.json` and
   `results-live/pool-snapshot-tx-lookup-2026-11-29.json` (verbatim API response inside a
   fetched_utc/source wrapper)): the 756 → 768
-  figure is the ONCHAIN_METRIC_VERIFY_GENERAL pool total — the API now returns
-  768 total (510 eligible + 256 quarantine + 2 rejected), 8 submitters, snapshot
+  figure is the ONCHAIN_METRIC_VERIFY_GENERAL pool total — the API returned
+  768 total (510 eligible + 256 quarantine + 2 rejected) at that snapshot, 8 submitters, snapshot
   published 28 Nov 23:16:42 UTC (epoch 76, current epoch 76), i.e. the snapshot
-  published 6 minutes after the upload, +12 rows exactly. The Loop 6 re-fetch
+  published 6 minutes after the upload, +12 rows exactly. The Loop 7 re-fetch
   returns the IDENTICAL snapshot (same corpus_version ee340b96…, same
   published_at, eligible still 510, current epoch still 76) — the epoch
-  rollover has NOT happened yet, ~75 minutes after the upload. The ONCHAIN_TX_LOOKUP_GENERAL
+  snapshot rollover has NOT happened yet, ~85 minutes after the upload. The live
+  counts have since moved by one row: a metric truth source was uploaded 29 Nov
+  00:29 ('Sent. 1 stored, 0 already there, 0 refused'; truth-source-metric.yaml,
+  dRPC mainnet RPC, 12/12 frozen values verified) and now shows as admitted: 1,
+  pool total 768 → 769. The dashboard lists the 12 metric pairs as Eligible and
+  the truth source as Admitted; the API's active snapshot is unchanged, so the
+  truth-source quorum (2 of 3 distinct submitters; 2 submitters now waiting for
+  the next freeze) is still pending the next snapshot freeze. The ONCHAIN_TX_LOOKUP_GENERAL
   pool is a separate pool and is unchanged: the same fetch returns 934 eligible,
   1,075 total (934 + 134 quarantine + 3 rejected + 4 superseded), 9 submitters,
   snapshot still the 25 Nov 17:24:21 UTC one (corpus d6c868b4…, activation epoch 56).
   The "Eligible 25 → 37" count is TrapTest's own eligible rows across intents
   (13 + 12 + 12) and is NOT broken out by the public pool API, so it stays
   reported here, pending rollover confirmation — not API-confirmed.
-  Open, from the same API response: the metric intent's truth sources need
-  1 more distinct submitter (2 of 3 eligible; 1 submitter has truth sources
-  waiting for the next freeze) — TrapTest has submitted preference pairs only
-  for this intent, no truth source. A metric truth source (mainnet-RPC ground
-  truth at the pinned block, already in hand) is an unmade contribution.
+  Closed 29 Nov 00:29 (after the Loop 7 freeze): the metric truth source
+  (mainnet-RPC ground truth at the pinned block) was uploaded and admitted
+  (see above) — no longer an unmade contribution. Still open: its quorum
+  effect waits on the next snapshot freeze (active snapshot still 2 of 3
+  eligible truth-source submitters, 2 waiting).
 - **Honest limits.** n=12 traps, four invocations, three serving provider-runs (TxLens ×2, LiveCert ×1), TWO serving providers. The
   chain fails are a shorthand, not a wrong chain; the value fails are
   a unit/scale defect, not wrong digits. No provider has passed a

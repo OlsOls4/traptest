@@ -1,89 +1,89 @@
 {
-  "fetched_utc": "2026-11-29T00:25:08Z",
-  "source": "https://anjoman.ai/api/evalpool/status?intent_id=ONCHAIN_TX_LOOKUP_GENERAL",
-  "note": "Public read-only pool API, fetched by curl. Saved so the pool reconciliation in the submission pack is verifiable from the repo.",
-  "response": {
-    "intent_id": "ONCHAIN_TX_LOOKUP_GENERAL",
-    "counts": [
-      {
-        "status": "eligible",
-        "count": 934
-      },
-      {
-        "status": "quarantine",
-        "reason": "rate_limited",
-        "count": 134
-      },
-      {
-        "status": "rejected",
-        "reason": "near_duplicate",
-        "count": 3
-      },
-      {
-        "status": "superseded",
-        "reason": "duplicate_case",
-        "count": 4
-      }
-    ],
-    "by_state": {
-      "eligible": 934,
-      "quarantine": 134,
-      "rejected": 3,
-      "superseded": 4
-    },
-    "submitters": 9,
-    "eligible_submitters": 9,
-    "snapshot": {
-      "corpus_version": "d6c868b4039797203f0580e12475e1b39f7343b4ea247d6a23d3bbcdd5210c75",
-      "rows": 934,
-      "submitters": 9,
-      "qualification": 483,
-      "ranking": 451,
-      "ranking_split_bps": 5000,
-      "quality_rules_version": "evalpool-quality-v1",
-      "published_at": "2026-11-25T17:24:21.64019Z",
-      "activation_epoch": 56
-    },
-    "active_snapshot": {
-      "corpus_version": "d6c868b4039797203f0580e12475e1b39f7343b4ea247d6a23d3bbcdd5210c75",
-      "rows": 934,
-      "submitters": 9,
-      "qualification": 483,
-      "ranking": 451,
-      "ranking_split_bps": 5000,
-      "quality_rules_version": "evalpool-quality-v1",
-      "published_at": "2026-11-25T17:24:21.64019Z",
-      "activation_epoch": 56,
-      "authority": "unbound"
-    },
-    "current_epoch": 76,
-    "min_submitters": 3,
-    "truth_sources": {
-      "min_submitters": 3,
-      "needed_for_ranking": false,
-      "active": {
-        "corpus_version": "d6c868b4039797203f0580e12475e1b39f7343b4ea247d6a23d3bbcdd5210c75",
-        "activation_epoch": 56,
-        "sources": 5,
-        "submitters": 5
-      },
-      "latest": {
-        "corpus_version": "d6c868b4039797203f0580e12475e1b39f7343b4ea247d6a23d3bbcdd5210c75",
-        "activation_epoch": 56,
-        "sources": 5,
-        "submitters": 5
-      },
-      "by_state": {
-        "eligible": 5,
-        "quarantine": 1
-      },
-      "reasons": {
-        "rate_limited": 1
-      },
-      "submitters": 6,
-      "eligible_submitters": 5,
-      "pending_submitters": 1,
-      "missing_submitters": 0
-    }
+ "fetched_utc": "2026-11-29T00:33:10Z",
+ "source": "https://anjoman.ai/api/evalpool/status?intent_id=ONCHAIN_TX_LOOKUP_GENERAL",
+ "note": "Loop 7 final re-fetch, 29 Nov 2026: identical to the Loop 6 fetch (934/1,075/9, snapshot 25 Nov 17:24 UTC). No change.",
+ "response": {
+  "intent_id": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "counts": [
+   {
+    "status": "eligible",
+    "count": 934
+   },
+   {
+    "status": "quarantine",
+    "reason": "rate_limited",
+    "count": 134
+   },
+   {
+    "status": "rejected",
+    "reason": "near_duplicate",
+    "count": 3
+   },
+   {
+    "status": "superseded",
+    "reason": "duplicate_case",
+    "count": 4
+   }
+  ],
+  "by_state": {
+   "eligible": 934,
+   "quarantine": 134,
+   "rejected": 3,
+   "superseded": 4
+  },
+  "submitters": 9,
+  "eligible_submitters": 9,
+  "snapshot": {
+   "corpus_version": "d6c868b4039797203f0580e12475e1b39f7343b4ea247d6a23d3bbcdd5210c75",
+   "rows": 934,
+   "submitters": 9,
+   "qualification": 483,
+   "ranking": 451,
+   "ranking_split_bps": 5000,
+   "quality_rules_version": "evalpool-quality-v1",
+   "published_at": "2026-11-25T17:24:21.64019Z",
+   "activation_epoch": 56
+  },
+  "active_snapshot": {
+   "corpus_version": "d6c868b4039797203f0580e12475e1b39f7343b4ea247d6a23d3bbcdd5210c75",
+   "rows": 934,
+   "submitters": 9,
+   "qualification": 483,
+   "ranking": 451,
+   "ranking_split_bps": 5000,
+   "quality_rules_version": "evalpool-quality-v1",
+   "published_at": "2026-11-25T17:24:21.64019Z",
+   "activation_epoch": 56,
+   "authority": "unbound"
+  },
+  "current_epoch": 76,
+  "min_submitters": 3,
+  "truth_sources": {
+   "min_submitters": 3,
+   "needed_for_ranking": false,
+   "active": {
+    "corpus_version": "d6c868b4039797203f0580e12475e1b39f7343b4ea247d6a23d3bbcdd5210c75",
+    "activation_epoch": 56,
+    "sources": 5,
+    "submitters": 5
+   },
+   "latest": {
+    "corpus_version": "d6c868b4039797203f0580e12475e1b39f7343b4ea247d6a23d3bbcdd5210c75",
+    "activation_epoch": 56,
+    "sources": 5,
+    "submitters": 5
+   },
+   "by_state": {
+    "eligible": 5,
+    "quarantine": 1
+   },
+   "reasons": {
+    "rate_limited": 1
+   },
+   "submitters": 6,
+   "eligible_submitters": 5,
+   "pending_submitters": 1,
+   "missing_submitters": 0
   }
+ }
 }
