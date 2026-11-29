@@ -1,0 +1,86 @@
+{
+  "fetched_utc": "2026-11-29T00:15:20Z",
+  "source": "https://anjoman.ai/api/evalpool/status?intent_id=ONCHAIN_METRIC_VERIFY_GENERAL",
+  "note": "Public read-only pool API, fetched by curl. Saved so the pool reconciliation in the submission pack is verifiable from the repo.",
+  "response": {
+    "intent_id": "ONCHAIN_METRIC_VERIFY_GENERAL",
+    "counts": [
+      {
+        "status": "eligible",
+        "count": 510
+      },
+      {
+        "status": "quarantine",
+        "reason": "rate_limited",
+        "count": 256
+      },
+      {
+        "status": "rejected",
+        "reason": "source_unparseable",
+        "count": 2
+      }
+    ],
+    "by_state": {
+      "eligible": 510,
+      "quarantine": 256,
+      "rejected": 2
+    },
+    "submitters": 8,
+    "eligible_submitters": 7,
+    "snapshot": {
+      "corpus_version": "ee340b968d4e30512aa5d5bab4b43c5b973df6addfd6634838848e8d0dc38701",
+      "rows": 510,
+      "submitters": 7,
+      "qualification": 266,
+      "ranking": 244,
+      "ranking_split_bps": 5000,
+      "quality_rules_version": "evalpool-quality-v1",
+      "published_at": "2026-11-28T23:16:42.854898Z",
+      "activation_epoch": 76
+    },
+    "active_snapshot": {
+      "corpus_version": "ee340b968d4e30512aa5d5bab4b43c5b973df6addfd6634838848e8d0dc38701",
+      "rows": 510,
+      "submitters": 7,
+      "qualification": 266,
+      "ranking": 244,
+      "ranking_split_bps": 5000,
+      "quality_rules_version": "evalpool-quality-v1",
+      "published_at": "2026-11-28T23:16:42.854898Z",
+      "activation_epoch": 76,
+      "authority": "bound"
+    },
+    "current_epoch": 76,
+    "min_submitters": 3,
+    "truth_sources": {
+      "min_submitters": 3,
+      "needed_for_ranking": false,
+      "active": {
+        "corpus_version": "ee340b968d4e30512aa5d5bab4b43c5b973df6addfd6634838848e8d0dc38701",
+        "activation_epoch": 76,
+        "sources": 3,
+        "submitters": 2
+      },
+      "latest": {
+        "corpus_version": "ee340b968d4e30512aa5d5bab4b43c5b973df6addfd6634838848e8d0dc38701",
+        "activation_epoch": 76,
+        "sources": 3,
+        "submitters": 2
+      },
+      "by_state": {
+        "eligible": 3,
+        "quarantine": 1,
+        "rejected": 2
+      },
+      "reasons": {
+        "rate_limited": 1,
+        "source_unparseable": 2
+      },
+      "submitters": 4,
+      "eligible_submitters": 2,
+      "pending_submitters": 1,
+      "missing_submitters": 1,
+      "missing": "needs 1 more distinct truth-source submitter(s) in the active snapshot (has 2 of 3); 1 submitter(s) have truth sources waiting for the next freeze; 2 truth source(s) were rejected (see reasons)"
+    }
+  }
+}

@@ -6,7 +6,13 @@
     "run-20261128T222459Z-9a6169",
     "run-20261128T233626Z-616997"
   ],
+  "repeat_run_ids": [
+    "run-20261129T000237Z-260a88"
+  ],
   "source_file": "results-live/metric-run-2026-11-29.json + results-live/metric-livecert-2026-11-28.json",
+  "repeat_source_files": [
+    "metric-repeat-txlens-2026-11-29.json"
+  ],
   "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
   "traps_file": "traps-metric-frozen-2026-11-29.json",
   "traps_sha256": "f01d76d26b279eb654664839a5f069c1fe475bf495b6d7e570271b0479f2022f",
@@ -49,6 +55,28 @@
       "accuracy": 0.5
     }
   },
+  "repeats": [
+    {
+      "source_file": "metric-repeat-txlens-2026-11-29.json",
+      "run_id": "run-20261129T000237Z-260a88",
+      "provider_id": "9002",
+      "provider": "TxLens",
+      "served": 12,
+      "passed": 0,
+      "field_accuracy": {
+        "correct": 24,
+        "scored": 48,
+        "accuracy": 0.5
+      },
+      "billed_usd": 0.12,
+      "escrow_ledger_before_usdc": 0.31,
+      "escrow_ledger_after_usdc": 0.19,
+      "escrow_ledger_drop_usdc": 0.12,
+      "receipt_verified_ledger": true,
+      "identical_to_first_run": true,
+      "note": "All 12 raw answers identical to the provider's first metric run: same values, same scale errors, same 'eth' chain shorthand, same null tx_count. Stability evidence \u2014 the provider has not changed."
+    }
+  ],
   "unservable": [
     {
       "provider_id": "71021",
@@ -68,11 +96,11 @@
     }
   ],
   "scoring_semantics": "Metric set, 29 Nov 2026 \u2014 the second TrapTest intent (ONCHAIN_METRIC_VERIFY_GENERAL). Scored fields per trap: address, block, chain, value. Balance traps: the provider's balance in wei (from balance_gwei x 1e9, balance_wei / value_wei, or balance_eth x 1e18) must be within 1000 wei (1e-6 Gwei \u2014 the response schema's declared 6-decimal precision for balance_gwei) of expected_balance_wei. tx_count traps: the provider's tx_count must equal expected_tx_count exactly (integer). A missing field is a field failure, never a pass; pass requires every scored field. m04/m11 (fresh random address) are the absent-metric traps: expected 0 \u2014 any nonzero reported value fails. There is no reverted-transaction analogue for this intent (it reads state, not transactions). Ground truth is Ethereum mainnet state at the pinned block, verified against two independent public RPCs with exact agreement; chain is 'ethereum' because the intent's live schema allows only ethereum/polygon/arbitrum (the engine rejects chain 'base-sepolia' with HTTP 400 invalid_params).",
-  "method": "Second TrapTest intent (Loop 2, 28 Nov 2026). 12 frozen traps: 8 native-balance + 4 tx_count (nonce) reads for one address at pinned Ethereum mainnet block 26516566 (hash 0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38), ground truth from two independent public RPCs with exact agreement. Ask params are the intent's canonical schema (address/block/chain/metric; chain ethereum). Scored fields: address, block, chain, value. Balance value passes within 1000 wei (1e-6 Gwei, the response schema's 6-decimal precision); tx_count must match exactly. Chain 'base-sepolia' is NOT in this intent: the engine rejects it with HTTP 400 invalid_params (probed free, 28 Nov 2026), so the queried chain is Ethereum mainnet while payment stays testnet USDC on Sepolia.",
+  "method": "Second TrapTest intent (Loop 2, 28 Nov 2026). 12 frozen traps: 8 native-balance + 4 tx_count (nonce) reads for one address at pinned Ethereum mainnet block 26516566 (hash 0x298f10a7003338144952478cf0c1140754be4eb39b567df78d8eb48e59db0b38), ground truth from two independent public RPCs with exact agreement. Ask params are the intent's canonical schema (address/block/chain/metric; chain ethereum). Scored fields: address, block, chain, value. Balance value passes within 1000 wei (1e-6 Gwei, the response schema's 6-decimal precision); tx_count must match exactly. Chain 'base-sepolia' is NOT in this intent: the engine rejects it with HTTP 400 invalid_params (probed free, 28 Nov 2026), so the queried chain is Ethereum mainnet while payment stays testnet USDC on Sepolia. Loop 5 (29 Nov 2026) added a TxLens repeat run of the same 12 frozen traps (run-20261129T000237Z-260a88): 12/12 served, 0/12 passed, field 24/48, raw answers identical to the first run \u2014 stability evidence, recorded under 'repeats', not merged into the first-measurement table.",
   "spend_usd": {
-    "billed": 0.24,
+    "billed": 0.36,
     "per_provider_billed": {
-      "9002": 0.12,
+      "9002": 0.24,
       "4433": 0.12,
       "732261": 0.0,
       "71021": 0.0
@@ -86,6 +114,10 @@
     "livecert_escrow_ledger_after_usdc": 0.31,
     "livecert_escrow_ledger_drop_usdc": 0.12,
     "livecert_receipt_verified_ledger": true,
+    "repeat_txlens_escrow_ledger_before_usdc": 0.31,
+    "repeat_txlens_escrow_ledger_after_usdc": 0.19,
+    "repeat_txlens_escrow_ledger_drop_usdc": 0.12,
+    "repeat_txlens_receipt_verified_ledger": true,
     "escrow_top_up_usdc": 0.5,
     "escrow_top_up_note": "Ledger available was $0.18 at run time (another agent's unbilled charges had drawn it down from $0.50 earlier the same evening), below the $0.24 the run needed \u2014 the runner refused cleanly pre-flight, $0 spent. Topped up $0.50 test USDC (approve + depositUSDC, Sepolia txs 0x18fbc76248167125693a1e55a8f3a4b786611bea67c2e777672246d5fd5e0166 and 0x0e2a3de4deb9ddb2d8144fe78bef15ec02885fc94ec0fed23ab8235933198299; first approve attempt reverted on out-of-gas \u2014 the mock token's approve costs ~129k gas, the 120k limit was short). Ledger $0.68 at run 1 start. The top-up is testnet USDC the project already held (burner 27.48 -> 26.98); it is escrow balance, not spend \u2014 only the $0.12 billed is spend.",
     "wallet_before_usdc": 26.98,

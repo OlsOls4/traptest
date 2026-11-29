@@ -5,6 +5,14 @@ Loop 2) and results-live/metric-livecert-2026-11-28.json (LiveCert
 4433, Loop 4 worker E, 28 Nov 2026) plus
 traps-metric-frozen-2026-11-29.json, and derives the ranked table,
 field accuracy and unservable list from the rows.
+Repeat runs are kept OUT of the first-measurement table and recorded
+separately under ``repeats`` so the table stays one row per provider
+per first measurement: results-live/metric-repeat-txlens-2026-11-29.json
+(TxLens repeat, Loop 5, 29 Nov 2026, run-20261129T000237Z-260a88):
+12/12 served, 0/12 passed, field 24/48 — raw answers identical to
+the first run, so the repeat is stability evidence, not a new
+measurement. Ledger $0.31 -> $0.19, drop $0.12 == billed $0.12,
+receipt_verified_ledger True.
 The first run file's top level is derived from per-run records
 (``runs[]``) since the Loop 3 re-emit, which repaired the pre-fix
 --append overwrite wart (top-level providers/ledger fields used to
@@ -23,6 +31,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RUN_FILES = [ROOT / "results-live" / "metric-run-2026-11-29.json",
              ROOT / "results-live" / "metric-livecert-2026-11-28.json"]
+REPEAT_FILES = [ROOT / "results-live" /
+                "metric-repeat-txlens-2026-11-29.json"]
 TRAPS_FILE = ROOT / "traps-metric-frozen-2026-11-29.json"
 OUT = ROOT / "docs" / "leaderboard" / "results-metric.json"
 
@@ -34,12 +44,57 @@ NAMES = {"9002": "TxLens",
 
 def main():
     runs = [json.loads(p.read_text()) for p in RUN_FILES]
+    repeats = [json.loads(p.read_text()) for p in REPEAT_FILES]
     run = runs[0]
     traps_doc = json.loads(TRAPS_FILE.read_text())
     scores = [r for f in runs for r in f["scores"]]
     run_ids = [rid for f in runs for rid in (f.get("run_ids") or [f.get("run")])]
+    repeat_ids = [rid for f in repeats
+                  for rid in (f.get("run_ids") or [f.get("run")])]
     served = [r for r in scores if r.get("answer") is not None]
     failed = [r for r in scores if r.get("answer") is None]
+
+    # Repeat runs: same traps, same provider, later run. Kept out of the
+    # first-measurement table; each repeat gets its own record with an
+    # identity check against the provider's first-run answers (raw
+    # normalised answers compared per trap). A repeat that is identical
+    # is stability evidence, not a new measurement.
+    repeat_records = []
+    for i, f in enumerate(repeats):
+        rrows = [r for r in f["scores"] if r.get("answer") is not None]
+        pid = f["provider_ids"][0] if f.get("provider_ids") else None
+        first_rows = {r["trap_id"]: r for r in scores
+                      if r.get("provider_id") == pid}
+        identical = bool(rrows) and all(
+            r["trap_id"] in first_rows and
+            r.get("normalised_answer") ==
+            first_rows[r["trap_id"]].get("normalised_answer")
+            for r in rrows)
+        fc = sum(1 for r in rrows for fld in r["fields"] if fld["passed"])
+        fs = sum(len(r["fields"]) for r in rrows)
+        repeat_records.append({
+            "source_file": str(REPEAT_FILES[i].name),
+            "run_id": (f.get("run_ids") or [f.get("run")])[0],
+            "provider_id": pid,
+            "provider": NAMES.get(pid, pid),
+            "served": len(rrows),
+            "passed": sum(1 for r in rrows if r["passed"]),
+            "field_accuracy": {"correct": fc, "scored": fs,
+                               "accuracy": fc / fs if fs else None},
+            "billed_usd": round(sum(r["cost_usd"] or 0 for r in rrows), 4),
+            "escrow_ledger_before_usdc": f.get("escrow_ledger_before_usdc"),
+            "escrow_ledger_after_usdc": f.get("escrow_ledger_after_usdc"),
+            "escrow_ledger_drop_usdc": f.get("escrow_ledger_drop_usdc"),
+            "receipt_verified_ledger": f.get("receipt_verified_ledger"),
+            "identical_to_first_run": identical,
+            "note": ("All 12 raw answers identical to the provider's first "
+                     "metric run: same values, same scale errors, same "
+                     "'eth' chain shorthand, same null tx_count. "
+                     "Stability evidence — the provider has not changed."
+                     if identical else
+                     "Answers differ from the provider's first metric run; "
+                     "see the run file for the per-trap diff."),
+        })
 
     table = {}
     field_accuracy = {}
@@ -85,8 +140,10 @@ def main():
         "data_kind": "LIVE",
         "run": "metric-2026-11-28",
         "run_ids": run_ids,
+        "repeat_run_ids": repeat_ids,
         "source_file": ("results-live/metric-run-2026-11-29.json + "
                         "results-live/metric-livecert-2026-11-28.json"),
+        "repeat_source_files": [str(p.name) for p in REPEAT_FILES],
         "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
         "traps_file": "traps-metric-frozen-2026-11-29.json",
         "traps_sha256": run["traps_sha256"],
@@ -96,6 +153,7 @@ def main():
                       for pid in sorted({r["provider_id"] for r in scores})},
         "table": table,
         "field_accuracy": field_accuracy,
+        "repeats": repeat_records,
         "unservable": unservable,
         "scoring_semantics": traps_doc["scoring_semantics"],
         "method": (
@@ -112,11 +170,15 @@ def main():
             "is NOT in this intent: the engine rejects it with HTTP 400 "
             "invalid_params (probed free, 28 Nov 2026), so the queried "
             "chain is Ethereum mainnet while payment stays testnet USDC on "
-            "Sepolia."
+            "Sepolia. Loop 5 (29 Nov 2026) added a TxLens repeat run of "
+            "the same 12 frozen traps (run-20261129T000237Z-260a88): "
+            "12/12 served, 0/12 passed, field 24/48, raw answers "
+            "identical to the first run — stability evidence, recorded "
+            "under 'repeats', not merged into the first-measurement table."
         ),
         "spend_usd": {
-            "billed": 0.24,
-            "per_provider_billed": {"9002": 0.12, "4433": 0.12,
+            "billed": 0.36,
+            "per_provider_billed": {"9002": 0.24, "4433": 0.12,
                                     "732261": 0.0, "71021": 0.0},
             "spend_cap": 0.50,
             # Run 1 (TxLens + 732261) ledger check, from run 1's printed
@@ -138,6 +200,15 @@ def main():
             "livecert_escrow_ledger_after_usdc": 0.31,
             "livecert_escrow_ledger_drop_usdc": 0.12,
             "livecert_receipt_verified_ledger": True,
+            # TxLens repeat (Loop 5, 29 Nov 2026,
+            # run-20261129T000237Z-260a88): billed $0.12, ledger
+            # $0.31 -> $0.19, drop $0.12 == billed $0.12,
+            # receipt_verified_ledger True (file level). 12/12 served,
+            # 0/12 passed, field 24/48 — identical to the first run.
+            "repeat_txlens_escrow_ledger_before_usdc": 0.31,
+            "repeat_txlens_escrow_ledger_after_usdc": 0.19,
+            "repeat_txlens_escrow_ledger_drop_usdc": 0.12,
+            "repeat_txlens_receipt_verified_ledger": True,
             "escrow_top_up_usdc": 0.50,
             "escrow_top_up_note": (
                 "Ledger available was $0.18 at run time (another "

@@ -560,7 +560,7 @@ frozen-ground-truth correct/wrong/missing).
   file alone: total == sum of `runs[].cost_usd` == sum of row
   `cost_usd`; ledger drop == sum of `runs[].escrow_ledger_drop_usdc`
   == before − after.
-- Honest limit: n=12 traps, three runs (TxLens \u00d72, LiveCert \u00d71), TWO serving providers — a first
+- Honest limit: n=12 traps, four invocations, three serving provider-runs (TxLens ×2, LiveCert ×1), TWO serving providers — a first
   measurement of a second intent, not a ranking. No provider has
   passed a metric trap yet. LiveCert (4433) ran the same 12 frozen
   traps the same evening (Loop 4, run-20261128T233626Z-616997, escrow,
@@ -571,5 +571,17 @@ frozen-ground-truth correct/wrong/missing).
   frozen ground truth, rejected = real TxLens live answers) were
   uploaded to Anjoman 28 Nov 23:10 ("12 stored, 0 already there, 0 refused";
   pool 756 → 768 rows; Eligible 25 → 37 pending the next epoch rollover).
+  TxLens metric REPEAT, 29 Nov 00:02 UTC (Loop 5, run-20261129T000237Z-260a88,
+  escrow, $0.12, ledger $0.31 → $0.19, receipt_verified_ledger True): the same 12
+  frozen traps re-run against TxLens alone — 12/12 served, 0/12 passed, field
+  accuracy 24/48, every raw answer identical to the first run (address 12/12,
+  block 12/12, chain 0/12, value 0/12). The scale defect is NOT fixed. This is
+  stability evidence, not a new measurement: it is recorded separately in
+  `docs/leaderboard/results-metric.json` under `repeats` (with
+  `identical_to_first_run: true`, machine-checked by
+  `scripts/build_metric_results.py`) and in
+  `results-live/metric-repeat-txlens-2026-11-29.json`, never merged into the
+  first-measurement table. Metric spend is now $0.36 billed (TxLens $0.24
+  across two runs + LiveCert $0.12).
   Parent-reported; not verifiable from the repo — recorded here as
   reported, eligibility pending the rollover, not yet live.
