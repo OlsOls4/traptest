@@ -1,6 +1,6 @@
 # Anjoman evaluation material — TrapTest (ONCHAIN_TX_LOOKUP_GENERAL)
 
-**Correction note (28 Nov 2026 — figures only; the submitted records below are unchanged):** live pool API snapshot 25 Nov 2026 17:24 UTC is now **934 eligible rows, 1,075 total, 9 submitters** (the "898 / 1,057 / 6" figures below are the 13 Nov snapshot). A signed-in dashboard re-check 13 Nov confirmed all 12 expansion pairs eligible (Eligible ·25 total: 13 original + 12 expansion) — the "still pending" line below is superseded.
+**Correction note (28 Nov 2026 — figures only; the submitted records below are unchanged):** live pool API snapshot 25 Nov 2026 17:24 UTC is now **934 eligible rows, 1,075 total, 9 submitters** (the "898 / 1,057 / 6" figures below are the 13 Nov snapshot). A signed-in dashboard re-check 13 Nov confirmed all 12 expansion pairs eligible (Eligible ·25 total: 13 original + 12 expansion) — the "still pending" line below is superseded. Loop 8 correction (30 Nov 2026): re-fetched 30 Nov ~20:52 UTC — snapshot published 29 Nov 21:44 UTC (epoch 82) is now **936 eligible rows, 1,076 total, 10 submitters**.
 
 SUBMITTED 8 Nov 2026 11:20–11:21 — 12 preference pairs + 1 truth source admitted on
 Anjoman (pool went 4 → 5 contributors, activation threshold met). EXPANSION

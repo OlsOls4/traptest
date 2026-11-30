@@ -1,0 +1,85 @@
+{
+  "intent_id": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "counts": [
+    {
+      "status": "eligible",
+      "count": 936
+    },
+    {
+      "status": "quarantine",
+      "reason": "rate_limited",
+      "count": 133
+    },
+    {
+      "status": "rejected",
+      "reason": "near_duplicate",
+      "count": 3
+    },
+    {
+      "status": "superseded",
+      "reason": "duplicate_case",
+      "count": 4
+    }
+  ],
+  "by_state": {
+    "eligible": 936,
+    "quarantine": 133,
+    "rejected": 3,
+    "superseded": 4
+  },
+  "submitters": 10,
+  "eligible_submitters": 10,
+  "snapshot": {
+    "corpus_version": "841dc357f9059bb2b366df9a16977aa25edf6420c5335f0d595a873ac0fb6041",
+    "rows": 936,
+    "submitters": 10,
+    "qualification": 484,
+    "ranking": 452,
+    "ranking_split_bps": 5000,
+    "quality_rules_version": "evalpool-quality-v1",
+    "published_at": "2026-11-29T21:44:08.018306Z",
+    "activation_epoch": 82
+  },
+  "active_snapshot": {
+    "corpus_version": "841dc357f9059bb2b366df9a16977aa25edf6420c5335f0d595a873ac0fb6041",
+    "rows": 936,
+    "submitters": 10,
+    "qualification": 484,
+    "ranking": 452,
+    "ranking_split_bps": 5000,
+    "quality_rules_version": "evalpool-quality-v1",
+    "published_at": "2026-11-29T21:44:08.018306Z",
+    "activation_epoch": 82,
+    "authority": "bound"
+  },
+  "current_epoch": 89,
+  "min_submitters": 3,
+  "truth_sources": {
+    "min_submitters": 3,
+    "needed_for_ranking": false,
+    "active": {
+      "corpus_version": "841dc357f9059bb2b366df9a16977aa25edf6420c5335f0d595a873ac0fb6041",
+      "activation_epoch": 82,
+      "sources": 5,
+      "submitters": 5
+    },
+    "latest": {
+      "corpus_version": "841dc357f9059bb2b366df9a16977aa25edf6420c5335f0d595a873ac0fb6041",
+      "activation_epoch": 82,
+      "sources": 5,
+      "submitters": 5
+    },
+    "by_state": {
+      "eligible": 5,
+      "quarantine": 1
+    },
+    "reasons": {
+      "rate_limited": 1
+    },
+    "submitters": 6,
+    "eligible_submitters": 5,
+    "pending_submitters": 1,
+    "missing_submitters": 0
+  },
+  "fetched_utc": "2026-11-30T20:50:44Z"
+}

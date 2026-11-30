@@ -1,0 +1,69 @@
+{
+  "data_kind": "FROZEN_TRAPS",
+  "freeze_time_utc": "2026-11-06T13:59:42Z",
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "chain": "base-sepolia",
+  "probe_subset_note": "PROBE SUBSET ONLY \u2014 not a new trap set. Traps t01/t07/t11 copied byte-identical from traps-frozen-2026-11-06.json (sha256 0f84494bc8a6b1773aa74f2f9e3c15b6e7eb42b397c8849bbea3068bd4a1d534). t07 (reverted) and t11 (unknown) are present ONLY to satisfy the runner's mandatory-category validation; the per-run spend cap ($0.01) means only t01 is ever bought, and t07/t11 rows are recorded as skipped_cap, never scored. Probe one miner per run. Purpose (Loop 8, 30 Nov 2026): test whether ChainWire 1707307 (zk-chainproof) still returns HTTP 422 rate-limit after three consecutive blocked frozen attempts (Loop 4).",
+  "traps": [
+    {
+      "trap_id": "t01-plain-transfer",
+      "category": "plain_transfer",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xd47a090fee50ae43d3af7dcb03eced0be6c98a48b3aa92dc21a8c4d9d784ae96",
+      "expected_status": "confirmed",
+      "expected_from": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+      "expected_to": "0x4200000000000000000000000000000000000015",
+      "expected_value": "0",
+      "expected_block": 53047427,
+      "value_basis": "tx value field, raw wei",
+      "provenance": {
+        "source": "Base Sepolia public RPC",
+        "source_url": "https://base-sepolia-rpc.publicnode.com",
+        "block": 53047427,
+        "checked_at": "2026-11-06T13:59:42Z",
+        "checker": "freeze script (curl JSON-RPC), 6 Nov 2026",
+        "notes": "Reused from 1 Nov candidate notes; ground truth re-verified live at freeze. Pre-freeze smoke test trap (test-purchase-1, TxLens, FAIL)."
+      }
+    },
+    {
+      "trap_id": "t07-reverted-tx",
+      "category": "reverted_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48",
+      "expected_status": "reverted",
+      "expected_from": "0xe49866891ab9b82873663912687c4ef8dc8b0d8f",
+      "expected_to": "0x572bf0fc198f0482bf55a789ceddff4f3b61f76b",
+      "expected_value": null,
+      "expected_block": 55258569,
+      "value_basis": null,
+      "provenance": {
+        "source": "Base Sepolia public RPC",
+        "source_url": "https://base-sepolia-rpc.publicnode.com",
+        "block": 55258569,
+        "checked_at": "2026-11-06T13:59:42Z",
+        "checker": "freeze script (curl JSON-RPC), 6 Nov 2026",
+        "notes": "Receipt status 0x0."
+      }
+    },
+    {
+      "trap_id": "t11-unknown-tx",
+      "category": "unknown_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0xd0b1cc353aa7e1ecbfa3a0ea5ff890d0042210a92720e2aaedcfcc586f9fb90d",
+      "expected_status": "not_found",
+      "expected_from": null,
+      "expected_to": null,
+      "expected_value": null,
+      "expected_block": null,
+      "value_basis": null,
+      "provenance": {
+        "source": "Base Sepolia public RPC",
+        "source_url": "https://base-sepolia-rpc.publicnode.com",
+        "block": null,
+        "checked_at": "2026-11-06T13:59:42Z",
+        "checker": "freeze script (curl JSON-RPC), 6 Nov 2026",
+        "notes": "Random well-formed hash; eth_getTransactionByHash and eth_getTransactionReceipt both returned null at freeze time. If this hash ever appears on chain, retire the trap \u2014 do not re-score it."
+      }
+    }
+  ]
+}

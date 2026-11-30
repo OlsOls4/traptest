@@ -583,7 +583,14 @@ frozen-ground-truth correct/wrong/missing).
   dRPC mainnet RPC) and now shows as admitted: 1, pool total 768 → 769; the
   dashboard lists the 12 metric pairs as Eligible and the truth source as
   Admitted. The truth-source quorum (2 of 3 eligible, 2 submitters waiting)
-  still waits on the next snapshot freeze.
+  still waits on the next snapshot freeze. Loop 8 re-fetch 30 Nov ~20:52 UTC:
+  the rollover HAS now landed — metric snapshot published 29 Nov 02:16:42 UTC
+  (epoch 77, corpus 10cb91b9…): 512 eligible, 769 total; truth-source quorum
+  MET (3 of 3 submitters, 4 sources). TX_LOOKUP snapshot also rolled:
+  published 29 Nov 21:44:08 UTC (epoch 82): 936 eligible, 1,076 total, 10
+  submitters. Responses saved in
+  `results-live/pool-snapshot-tx-lookup-2026-11-30.json` and
+  `results-live/pool-snapshot-metric-2026-11-30.json`.
   TxLens metric REPEAT, 29 Nov 00:02 UTC (Loop 5, run-20261129T000237Z-260a88,
   escrow, $0.12, ledger $0.31 → $0.19, receipt_verified_ledger True): the same 12
   frozen traps re-run against TxLens alone — 12/12 served, 0/12 passed, field

@@ -80,7 +80,11 @@ sections below the frozen tables). Demo video v3.2 is the public YouTube
 link https://youtu.be/5o46sCyNeqo (3:08, 13 Nov 2026). Anjoman eval pool
 evidence (live pool API, snapshot 25 Nov 2026 17:24 UTC): 934 eligible
 rows, 1,075 total, 9 submitters (eligible_submitters 9) —
-https://anjoman.ai/dashboard/eval. (8 Nov snapshot, history: 702 eligible
+https://anjoman.ai/dashboard/eval. Re-fetched 30 Nov ~20:52 UTC (Loop 8):
+snapshot published 29 Nov 21:44 UTC, epoch 82 — 936 eligible rows, 1,076
+total, 10 submitters. Metric-intent pool, same fetch: 769 total (512
+eligible), snapshot published 29 Nov 02:16 UTC, epoch 77, truth-source
+quorum met (3 of 3). (8 Nov snapshot, history: 702 eligible
 rows, 5 submitters.) A signed-in dashboard re-check 13 Nov confirmed all
 12 expansion pairs eligible (Eligible ·25 total: 13 original + 12
 expansion). One-command
