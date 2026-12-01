@@ -19,7 +19,7 @@ trusted — not just who is ranked first.
 
 **Next step:**
 - Open the leaderboard (`docs/leaderboard/`, or the live link above) and check all four ranked tables and all four verdicts — plus the "Latest measurement (30 Nov 2026)" table at the top, which is the current ranking.
-- Verify in 60 seconds with no spend: the checks in `docs/how-to-run.md` §2 (225 tests + the static leaderboard page).
+- Verify in 60 seconds with no spend: the checks in `docs/how-to-run.md` §2 (227 tests + the static leaderboard page).
 - One-command replay (tests + live miners + dry-run; spends and writes nothing): `./scripts/replay.sh` — or the dry-run directly: `.venv/bin/python -m traptest.run --traps traps-frozen-2026-11-09.json --providers 9002,8453 --key .burner3.key --out results-live/replay-<date>.json --dry-run --payment escrow`
 
 **New in the repo (28 Nov 2026):**
@@ -173,7 +173,7 @@ testnet, scored pass/fail against the truth, and published as a live leaderboard
   12 stored / 0 already there / 0 refused; Admitted ·12 new. The clean
   re-run (36 calls, $0.36) took the wallet 28.84 → 28.48 test USDC;
   cumulative 30.00 → 28.48 (drop $1.52: $1.25 billed + $0.27 escrow
-  credit). Tests: 225, all passing (`python3 -m unittest discover
+  credit). Tests: 227, all passing (`python3 -m unittest discover
   -s tests`, 28 Nov 2026).
 - Comparator WASM: KILLED with evidence 9 Nov 2026 — see
   `docs/comparator-wasm-kill.md` (one-integer scoring cannot express
