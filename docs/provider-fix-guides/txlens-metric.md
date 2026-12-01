@@ -79,7 +79,7 @@ This is a projection from the raw answers, not a re-score: the same frozen traps
 
 ## Re-run offer (dated)
 
-If you make the fixes above, we will re-run the same 12 frozen metric traps against TxLens (12 traps × $0.01 = **$0.12**, testnet USDC, our cost) and publish the new score beside the old one on the leaderboard — old score kept, not overwritten. Offer made 28 Nov 2026; re-run to be scheduled before the hackathon deadline of **1 Dec 2026 23:59 UTC**.
+If you make the fixes above, we will re-run the same 12 frozen metric traps against TxLens (12 traps × $0.01 = **$0.12**, testnet USDC, our cost) and publish the new score beside the old one on the leaderboard — old score kept, not overwritten. Offer made 28 Nov 2026; re-run to be scheduled before the hackathon deadline of **3 Dec 2026 23:59 UTC** (extended +48h, 1 Dec).
 
 ## Dispute / correction route
 
@@ -93,4 +93,4 @@ If any of the above is wrong — a trap's ground truth, a scored field, or the r
 - Trap set frozen 28 Nov 22:16 UTC, sha256 `f01d76d26b279eb654664839a5f069c1fe475bf495b6d7e570271b0479f2022f`, pinned block 26516566, ground truth from two mainnet RPCs: `traps-metric-frozen-2026-11-29.json`; `traptest/metric.py` (scorer: balance within 1000 wei, tx_count exact; response schema v4: `balance_gwei` in Gwei with 6 decimals, `chain` enum `ethereum`/`polygon`/`arbitrum`).
 - Re-run cost $0.12 = 12 × $0.01: verified $0.01/call price (`docs/how-to-run.md` §3; this run billed $0.12 for 12 TxLens calls, ledger $0.68 → $0.56, `receipt_verified_ledger: true`).
 - Transaction-lookup scores (2/12 frozen, 2/12 expansion): `docs/provider-fix-guides/txlens.md`; `docs/leaderboard/results.json`, `docs/leaderboard/results-expansion.json`.
-- Deadline 1 Dec 2026 23:59 UTC: brief (Telegraph Hackathon Season II).
+- Deadline 3 Dec 2026 23:59 UTC (extended +48h, 1 Dec): brief (Telegraph Hackathon Season II).

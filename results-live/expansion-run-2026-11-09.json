@@ -10,16 +10,20 @@
   "traps_sha256": "940a00400477e0aefb38afe1da20fb98cc03b187e7218da252d322fd4699b5ba",
   "freeze_time_utc": "2026-11-09T13:07:38Z",
   "provider_ids": [
+    "8453",
+    "9002",
     "1707307"
   ],
   "providers": {
+    "8453": "Truvian Exact On-Chain Truth Engine",
+    "9002": "TxLens",
     "1707307": "ChainWire Cross-Checked Transaction Lookup"
   },
   "substitutions": [],
   "spend_cap_usd": 0.3,
   "total_cost_usd": 0.29,
   "escrow_credit_usd": 0.0,
-  "burner_balance_before_usdc": 28.96,
+  "burner_balance_before_usdc": 29.26,
   "burner_eth_before": 0.05301184639784,
   "scores": [
     {
@@ -1954,7 +1958,7 @@
   ],
   "burner_balance_after_usdc": 28.91,
   "burner_eth_after": 0.05301184639784,
-  "balance_drop_usdc": 0.05,
+  "balance_drop_usdc": 0.35,
   "receipt_verification_backfill": "Receipt verification flags backfilled 9 Nov 2026 (free Sepolia RPC reads only, no spend, no re-buy): the runner verified these receipts on-chain at run time (logs: 24/24, 5/5, 7/7, 1/1 x3) but a runner bug discarded the per-row flags before writing the file. Fixed in traptest/run.py the same day; this backfill re-ran the same verify_receipts() over the stored receipts and persisted the flags. No score, cost, or answer field was touched.",
   "sub_runs": [
     {
@@ -1986,5 +1990,72 @@
     }
   ],
   "scoring_version_correction": "Corrected 9 Nov 2026 (local only, no re-run, no re-buy). Before: 25 rows labelled v1, 4 labelled v2-strict-unknown, 7 cap-skipped rows with no label. After: all 29 SCORED rows carry v2-strict-unknown -- the semantics actually applied to the expansion set (native tx value for token traps + strict unknown-tx rule, per traps-frozen-2026-11-09.json scoring_semantics). The 7 cap-skipped placeholder rows (skipped_cap=true, never attempted) carry not-scored-cap-skipped, because no scoring was applied to them; labelling them v2 would falsely imply they were scored. Root cause: traptest/harness.py build_scored_row stamps v1 on every trap except strict-unknown ones, so the v2 native-value semantics was never reflected in the label. No score, cost, answer, receipt, or total field was changed; pass/fail and field accuracy are identical before/after.",
-  "accounting_reconciliation_note": "Corrected 9 Nov 2026 (note only; no totals changed). Why this file's total_cost_usd ($0.29) does not match its balance_drop_usdc ($0.05) on the file's own face: on --append the runner (traptest/run.py) seeds `spent` from the file's existing total_cost_usd, so total_cost_usd is CUMULATIVE across sub-runs ($0.24 run 1 + $0.05 run 2 = $0.29), while burner_balance_before/after_usdc and balance_drop_usdc are OVERWRITTEN with the LATEST sub-run's readings only (run 2: 28.96 -> 28.91, drop $0.05). Per-sub-run balances are in the sub_runs field: run 1 (run-20261109T130832Z-ec1e41, Truvian 8453 + TxLens 9002) $0.24 cost, wallet 29.26 -> 29.02; run 2 (run-20261109T132120Z-ff6620, ChainWire 1707307) $0.05 cost, wallet 28.96 -> 28.91. Per-sub-run drops sum to $0.29 = total_cost_usd. Global expansion-task money reconciles exactly: wallet 29.26 -> 28.84 = $0.42 = $0.29 (this file) + $0.06 probes ($0.03 billed + $0.03 Verity 9001 escrow credit, results-live/probe-*.json) + $0.07 ChainWire rest run (expansion-run-1707307-rest-2026-11-09.json, wallet 28.91 -> 28.84). The $0.24 gap a reader sees in this file alone is the run-1 balance window, not missing money."
+  "accounting_reconciliation_note": "Corrected 9 Nov 2026 (note only; no totals changed). Why this file's total_cost_usd ($0.29) does not match its balance_drop_usdc ($0.05) on the file's own face: on --append the runner (traptest/run.py) seeds `spent` from the file's existing total_cost_usd, so total_cost_usd is CUMULATIVE across sub-runs ($0.24 run 1 + $0.05 run 2 = $0.29), while burner_balance_before/after_usdc and balance_drop_usdc are OVERWRITTEN with the LATEST sub-run's readings only (run 2: 28.96 -> 28.91, drop $0.05). Per-sub-run balances are in the sub_runs field: run 1 (run-20261109T130832Z-ec1e41, Truvian 8453 + TxLens 9002) $0.24 cost, wallet 29.26 -> 29.02; run 2 (run-20261109T132120Z-ff6620, ChainWire 1707307) $0.05 cost, wallet 28.96 -> 28.91. Per-sub-run drops sum to $0.29 = total_cost_usd. Global expansion-task money reconciles exactly: wallet 29.26 -> 28.84 = $0.42 = $0.29 (this file) + $0.06 probes ($0.03 billed + $0.03 Verity 9001 escrow credit, results-live/probe-*.json) + $0.07 ChainWire rest run (expansion-run-1707307-rest-2026-11-09.json, wallet 28.91 -> 28.84). The $0.24 gap a reader sees in this file alone is the run-1 balance window, not missing money.",
+  "runs": [
+    {
+      "run_id": "run-20261109T130832Z-ec1e41",
+      "provider_ids": [
+        "8453",
+        "9002"
+      ],
+      "providers": {
+        "8453": "Truvian Exact On-Chain Truth Engine",
+        "9002": "TxLens"
+      },
+      "cost_usd": 0.24,
+      "escrow_credit_usd": 0.0,
+      "rows": 24,
+      "escrow_ledger_before_usdc": null,
+      "escrow_ledger_after_usdc": null,
+      "escrow_ledger_drop_usdc": null,
+      "escrow_ledger_billed_usdc": null,
+      "escrow_ledger_credit_usdc": null,
+      "escrow_ledger_unbilled_usdc": null,
+      "receipt_verified_ledger": null,
+      "escrow_ledger_alt_verified": null,
+      "burner_balance_before_usdc": 29.26,
+      "burner_balance_after_usdc": 29.02,
+      "burner_eth_before": null,
+      "burner_eth_after": null,
+      "synthesised_from_legacy_top_level": true,
+      "synthesised_derived_fields": [],
+      "synthesised_from_sub_runs": true,
+      "synthesised_note": "Built from the file's own sub_runs[0] and verified against the 24 rows for providers 8453/9002 (24 charged, $0.24, 4 passed). X402-era: no escrow ledger data exists, so all escrow fields are None."
+    },
+    {
+      "run_id": "run-20261109T132120Z-ff6620",
+      "provider_ids": [
+        "1707307"
+      ],
+      "providers": {
+        "1707307": "ChainWire Cross-Checked Transaction Lookup"
+      },
+      "cost_usd": 0.05,
+      "escrow_credit_usd": 0.0,
+      "rows": 12,
+      "escrow_ledger_before_usdc": null,
+      "escrow_ledger_after_usdc": null,
+      "escrow_ledger_drop_usdc": null,
+      "escrow_ledger_billed_usdc": null,
+      "escrow_ledger_credit_usdc": null,
+      "escrow_ledger_unbilled_usdc": null,
+      "receipt_verified_ledger": null,
+      "escrow_ledger_alt_verified": null,
+      "burner_balance_before_usdc": 28.96,
+      "burner_balance_after_usdc": 28.91,
+      "burner_eth_before": null,
+      "burner_eth_after": null,
+      "synthesised_from_legacy_top_level": true,
+      "synthesised_derived_fields": [],
+      "synthesised_from_sub_runs": true,
+      "synthesised_note": "Built from the file's own sub_runs[1] and verified against the 12 rows for provider 1707307 (5 charged, $0.05, 4 passed, 7 cap-skipped). X402-era: no escrow ledger data exists, so all escrow fields are None."
+    }
+  ],
+  "reemit_note": {
+    "reemitted": "2026-12-01 Loop 11 follow-up (no provider call re-run; rows untouched)",
+    "why": "Pre-Loop-3 --append wart, last instance: no runs[] list, and the top level mixed cumulative totals (total $0.29, provider_ids run-2-only) with last-run balances (28.96 -> 28.91, drop $0.05). Two run records are now built from the file's own sub_runs entries, verified against the row partition by provider, and the top level is derived from runs[] by traptest.run._records_top_level.",
+    "run_ledger_source": "The file's own sub_runs entries plus its 36 rows (24 charged $0.24 in run 1; 5 charged $0.05 + 7 cap-skipped in run 2). X402-era: no escrow ledger data exists anywhere in the file, so no escrow figure was derived or applied.",
+    "balance_drop_note": "Derived top-level balance_drop_usdc $0.35 is the wallet window (first run's before 29.26 -> last run's after 28.91) and INCLUDES the $0.06 probe spend between the sub-runs, per the file's accounting_reconciliation_note. It is NOT the file's cost: per-run drops sum to $0.24 + $0.05 = $0.29 = total_cost_usd. The old top-level drop ($0.05) was run 2's window only.",
+    "rows_sha256_unchanged": "57bb81ad7fb9332a2eff0f9006352242f5675e1d86ba8c653074a323d751c0c0"
+  }
 }

@@ -73,9 +73,9 @@ traps in `traps-frozen-2026-11-06.json` (frozen 13:59:42Z, before the first
 scored purchase of the run; SHA-256
 `0f84494bc8a6b1773aa74f2f9e3c15b6e7eb42b397c8849bbea3068bd4a1d534`, also
 rendered on the page from `results.json`). The page is NOT a frozen snapshot
-of 6 Nov only: it carries measurements to 28 Nov 2026 (expansion 9 Nov,
-hidden holdout + Truvian refresh 28 Nov — see the "Latest measurement
-(28 Nov 2026)" table at the top of `index.html` and the expansion/holdout
+of 6 Nov only: it carries measurements to 1 Dec 2026 (expansion 9 Nov,
+hidden holdout + Truvian refresh 28 Nov, ChainWire frozen 30 Nov, ChainWire Verified Read 1 Dec — see the "Latest measurement
+(1 Dec 2026)" table at the top of `index.html` and the expansion/holdout
 sections below the frozen tables). Demo video v3.2 is the public YouTube
 link https://youtu.be/5o46sCyNeqo (3:08, 13 Nov 2026). Anjoman eval pool
 evidence (live pool API, snapshot 25 Nov 2026 17:24 UTC): 934 eligible
@@ -136,7 +136,7 @@ excluded from this file; the 7 bought rows live in
 9 Nov 2/12 was refreshed 28 Nov 2026 to **12/12 (field 47/47)** —
 both defects fixed provider-side; the refresh (run
 `run-20261128T210333Z-e9ba6b`, escrow, $0.12) sits beside the 9 Nov
-2/12 in the "Latest measurement (28 Nov 2026)" table, not replacing
+2/12 in the "Latest measurement (1 Dec 2026)" table, not replacing
 it. Render check:
 `node render-check.cjs` in this folder (37 assertions, no dependencies)
 — it verifies the frozen tables still render exactly 2 ranked rows,

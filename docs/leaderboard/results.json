@@ -4660,5 +4660,65 @@
         "note": "value excluded: expected_value is the Transfer EVENT amount, which no provider returns in value_eth (native tx value)"
       }
     ]
+  },
+  "latest_measurement": {
+    "label": "Latest (1 Dec 2026)",
+    "note": "Separate 1 Dec 2026 measurement, NOT part of the corrected 6 Nov re-analysis above: ChainWire Canonical Transaction Lookup 7377343 (zk-txbrief) scored 9/12 on the frozen 12 (12/12 served, field accuracy 44/47).",
+    "provider_id": "7377343",
+    "provider": "ChainWire Canonical Transaction Lookup",
+    "slug": "zk-txbrief",
+    "measure": "Frozen (12 traps)",
+    "passed": 9,
+    "traps": 12,
+    "served": 12,
+    "fields_ok": 44,
+    "fields_n": 47,
+    "passes": [
+      "t01",
+      "t02",
+      "t05",
+      "t06",
+      "t07",
+      "t09",
+      "t10",
+      "t11",
+      "t12"
+    ],
+    "fails_value_only": [
+      "t03",
+      "t04",
+      "t08"
+    ],
+    "run": "run-20261201T163638Z-d1efd9",
+    "probe_run": "run-20261201T163612Z-dfafb2",
+    "date": "2026-12-01",
+    "payment": "escrow",
+    "cost_usd": 0.12,
+    "escrow_ledger_before_usdc": 0.49,
+    "escrow_ledger_after_usdc": 0.37,
+    "escrow_ledger_drop_usdc": 0.12,
+    "escrow_ledger_run_billed_usdc": 0.12,
+    "receipt_verified_ledger": true,
+    "escrow_now_usdc": 0.35,
+    "escrow_note": "Escrow $0.37 after this run; two $0.01 t01-probe screens the same day (VeriReceipt 774921, run-20261201T164618Z-d30da1; Plumb 7310060, run-20261201T164640Z-16fc25) took it to $0.35.",
+    "screens": [
+      {
+        "provider_id": "774921",
+        "provider": "VeriReceipt Deterministic Oracle",
+        "trap": "t01-plain-transfer",
+        "passed": true,
+        "cost_usd": 0.01,
+        "run": "run-20261201T164618Z-d30da1"
+      },
+      {
+        "provider_id": "7310060",
+        "provider": "Plumb On-Chain and CVE Truth",
+        "trap": "t01-plain-transfer",
+        "passed": true,
+        "cost_usd": 0.01,
+        "run": "run-20261201T164640Z-16fc25"
+      }
+    ],
+    "source": "results-live/chainwire-7377343-frozen-run-2026-12-01.json"
   }
 }

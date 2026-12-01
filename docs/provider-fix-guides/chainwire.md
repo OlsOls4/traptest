@@ -26,7 +26,7 @@ Two reverted-value misses (t08, t17) and two token-value definition misses (t03,
 
 ## Re-run offer (dated)
 
-If you change the behaviour, we will re-run the 12-trap expansion set against ChainWire (12 traps × $0.01 = **$0.12**, testnet USDC, our cost) and publish the new score beside the old one on the leaderboard — old score kept, not overwritten. The frozen set was already re-run 30 Nov 2026 (9/12, 44/47) after the 28 Nov rate limit cleared; a further frozen re-run after a value fix is the same $0.12. Offer made 13 Nov 2026; re-runs to be scheduled before the hackathon deadline of 1 Dec 2026 23:59 UTC.
+If you change the behaviour, we will re-run the 12-trap expansion set against ChainWire (12 traps × $0.01 = **$0.12**, testnet USDC, our cost) and publish the new score beside the old one on the leaderboard — old score kept, not overwritten. The frozen set was already re-run 30 Nov 2026 (9/12, 44/47) after the 28 Nov rate limit cleared; a further frozen re-run after a value fix is the same $0.12. Offer made 13 Nov 2026; re-runs to be scheduled before the hackathon deadline of 3 Dec 2026 23:59 UTC (extended +48h, 1 Dec).
 
 ## Dispute / correction route
 
@@ -42,4 +42,4 @@ If any of the above is wrong — the t17 ground truth, a scored field, or the re
 - Truvian 2/12 (39/49), TxLens 2/12 (2/47): `docs/leaderboard/results-expansion.json` (`table`, `field_accuracy`).
 - Truvian returned the t17 value correctly: `docs/leaderboard/results-expansion.json` (t17, provider 8453: value 607000000000000, passed).
 - Re-run cost $0.12 = 12 × $0.01: verified $0.01/call price (`docs/how-to-run.md` §3; expansion run billed $0.36 for 36 calls).
-- Deadline 1 Dec 2026 23:59 UTC: brief (Telegraph Hackathon Season II).
+- Deadline 3 Dec 2026 23:59 UTC (extended +48h, 1 Dec): brief (Telegraph Hackathon Season II).

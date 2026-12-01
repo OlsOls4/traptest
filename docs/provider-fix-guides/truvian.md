@@ -22,7 +22,7 @@ One thing we are not asking you to change: the frozen t03/t04 value fails. Those
 
 ## Re-run offer (dated) — FULFILLED 28 Nov 2026
 
-If you make either fix, we will re-run the 12-trap expansion set against Truvian (12 traps × $0.01 = **$0.12**, testnet USDC, our cost) and publish the new score beside the old one on the leaderboard — old score kept, not overwritten. Offer made 13 Nov 2026; re-run to be scheduled before the hackathon deadline of 1 Dec 2026 23:59 UTC.
+If you make either fix, we will re-run the 12-trap expansion set against Truvian (12 traps × $0.01 = **$0.12**, testnet USDC, our cost) and publish the new score beside the old one on the leaderboard — old score kept, not overwritten. Offer made 13 Nov 2026; re-run to be scheduled before the hackathon deadline of 3 Dec 2026 23:59 UTC (extended +48h, 1 Dec).
 
 **Fulfilled:** both fixes were made provider-side and the re-run happened 28 Nov 2026 — run `run-20261128T210333Z-e9ba6b` (results-live/truvian-refresh-2026-11-28.json), escrow, $0.12: **12/12, field accuracy 47/47**, published beside the 9 Nov 2/12 on the leaderboard. The offer is closed; no further re-run is owed under it.
 
@@ -38,4 +38,4 @@ If any of the above is wrong — a trap's ground truth, a scored field, or the r
 - Frozen six-of-eight fails only on status: `docs/how-to-run.md` §2 ("Truvian fails 8, six of them only on a missing `status`"); verified against `results.json` corrected rows.
 - t03/t04 value semantics (Transfer-event amount, unwinnable as specified; v2 scores native value): `docs/leaderboard/results.json` (`value_excluded_view` methodology); `docs/leaderboard/results-expansion.json` (`scoring_semantics`).
 - Re-run cost $0.12 = 12 × $0.01: verified $0.01/call price (`docs/how-to-run.md` §3; expansion run billed $0.36 for 36 calls, `results-live/expansion-clean-run-2026-11-09.json`).
-- Deadline 1 Dec 2026 23:59 UTC: brief (Telegraph Hackathon Season II).
+- Deadline 3 Dec 2026 23:59 UTC (extended +48h, 1 Dec): brief (Telegraph Hackathon Season II).

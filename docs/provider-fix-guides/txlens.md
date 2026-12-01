@@ -15,7 +15,7 @@ Serve mined transactions: return `confirmed` or `reverted` with the correct `fro
 
 ## Re-run offer (dated)
 
-If you change the behaviour, we will re-run the 12-trap expansion set against TxLens (12 traps × $0.01 = **$0.12**, testnet USDC, our cost) and publish the new score beside the old one on the leaderboard — old score kept, not overwritten. Offer made 13 Nov 2026; re-run to be scheduled before the hackathon deadline of 1 Dec 2026 23:59 UTC.
+If you change the behaviour, we will re-run the 12-trap expansion set against TxLens (12 traps × $0.01 = **$0.12**, testnet USDC, our cost) and publish the new score beside the old one on the leaderboard — old score kept, not overwritten. Offer made 13 Nov 2026; re-run to be scheduled before the hackathon deadline of 3 Dec 2026 23:59 UTC (extended +48h, 1 Dec).
 
 ## Dispute / correction route
 
@@ -29,4 +29,4 @@ If any of the above is wrong — a trap's ground truth, a scored field, or the r
 - Truvian 39/49, ChainWire 46/47 (expansion): `docs/leaderboard/results-expansion.json` (`field_accuracy`).
 - Ground truth source (Base Sepolia public RPC): `anjoman-material/truth-source.yaml`; `traps-frozen-2026-11-06.json` / `traps-frozen-2026-11-09.json` (provenance per trap).
 - Re-run cost $0.12 = 12 × $0.01: verified $0.01/call price (`docs/how-to-run.md` §3; expansion run billed $0.36 for 36 calls, `results-live/expansion-clean-run-2026-11-09.json`).
-- Deadline 1 Dec 2026 23:59 UTC: brief (Telegraph Hackathon Season II).
+- Deadline 3 Dec 2026 23:59 UTC (extended +48h, 1 Dec): brief (Telegraph Hackathon Season II).
