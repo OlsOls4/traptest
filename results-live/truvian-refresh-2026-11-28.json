@@ -775,5 +775,46 @@
   "escrow_ledger_before_usdc": 0.3,
   "escrow_ledger_after_usdc": 0.18,
   "escrow_ledger_unbilled_usdc": 0.12,
-  "receipt_verified_ledger": true
+  "receipt_verified_ledger": true,
+  "runs": [
+    {
+      "run_id": "run-20261128T210333Z-e9ba6b",
+      "provider_ids": [
+        "8453"
+      ],
+      "providers": {
+        "8453": "Truvian Exact On-Chain Truth Engine"
+      },
+      "cost_usd": 0.12,
+      "escrow_credit_usd": 0.0,
+      "spend_cap_usd": 0.15,
+      "rows": 12,
+      "escrow_ledger_before_usdc": 0.3,
+      "escrow_ledger_after_usdc": 0.18,
+      "escrow_ledger_drop_usdc": 0.12,
+      "escrow_ledger_billed_usdc": 0.12,
+      "escrow_ledger_credit_usdc": 0.0,
+      "escrow_ledger_unbilled_usdc": 0.12,
+      "receipt_verified_ledger": true,
+      "escrow_ledger_alt_verified": null,
+      "burner_balance_before_usdc": 27.98,
+      "burner_balance_after_usdc": 27.98,
+      "burner_eth_before": 0.042945152105831906,
+      "burner_eth_after": 0.042945152105831906,
+      "synthesised_from_legacy_top_level": true,
+      "synthesised_derived_fields": [
+        "escrow_ledger_run_credit_usdc"
+      ]
+    }
+  ],
+  "escrow_ledger_drop_usdc": 0.12,
+  "escrow_ledger_run_billed_usdc": 0.12,
+  "escrow_ledger_alt_verified": null,
+  "reemit_note": {
+    "reemitted": "2026-12-01 Loop 10 (no provider call re-run; rows untouched)",
+    "why": "Pre-fix --append wart, residual form: the top level recorded a ledger $0.30 -> $0.18 but left drop/billed/credit as None, so the next --append synthesised those Nones forward and the file read total $0.12, drop $0.12, billed $0.00. The single run record is now derived from the file's own top level by traptest.run._synthesise_legacy_run_record (drop from before-minus-after, billed from the drop at zero escrow credit) and the top level from runs[] by traptest.run._records_top_level.",
+    "run_ledger_source": "The file's own top level (ledger $0.30 -> $0.18, total $0.12, credit $0.00) plus its 12 rows (12 charged, rows cost sum $0.12, 12 passed).",
+    "rows_sha256_unchanged": "0bf623645a442cf607edcc04785d8885575fd878460cc338f4c05636e496d359"
+  },
+  "escrow_ledger_run_credit_usdc": 0.0
 }

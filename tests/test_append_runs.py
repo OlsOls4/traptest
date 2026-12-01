@@ -307,5 +307,103 @@ class TestEscrowAppendAccumulatesLedger(AppendRunsTestBase):
         self.assertEqual(doc["provider_ids"], ["9002", "8453"])
 
 
+class TestLegacyMissingDropBilled(AppendRunsTestBase):
+    """Loop 10: a pre-fix file that recorded a ledger before/after but
+    left drop/billed as None (live case: truvian-refresh-2026-11-28.json,
+    $0.30 -> $0.18, drop/billed None). Before the fix, appending a
+    no-new-pairs run onto such a file re-contradicted it: top level
+    read total $0.12, drop $0.12, billed $0.00. The synthesis now
+    derives the missing figures (drop from before-minus-after; billed
+    from the drop when escrow credit is $0.00), and the top-level
+    billed/credit figures are all-or-omit instead of subset sums."""
+
+    def _legacy_truvian_refresh_shape(self, credit=0.0):
+        scores = [{"trap_id": t["trap_id"], "provider_id": "8453",
+                   "passed": True, "cost_usd": 0.01}
+                  for t in json.loads(self.traps_path.read_text())["traps"]]
+        self.out.write_text(json.dumps({
+            "data_kind": "LIVE", "run": "run-20261128T210333Z-e9ba6b",
+            "run_ids": ["run-20261128T210333Z-e9ba6b"],
+            "traps_sha256": self.traps_sha256,
+            "provider_ids": ["8453"], "providers": {"8453": "Truvian"},
+            "total_cost_usd": 0.12, "escrow_credit_usd": credit,
+            "escrow_ledger_before_usdc": 0.30,
+            "escrow_ledger_after_usdc": 0.18,
+            "escrow_ledger_drop_usdc": None,
+            "escrow_ledger_run_billed_usdc": None,
+            "escrow_ledger_run_credit_usdc": None,
+            "escrow_ledger_unbilled_usdc": 0.12,
+            "receipt_verified_ledger": True,
+            "burner_balance_before_usdc": 27.98,
+            "burner_balance_after_usdc": 27.98,
+            "scores": scores}))
+
+    def _append_noop_escrow(self):
+        from traptest.x402 import make_escrow_provider
+        key_text = self.key.read_text().strip()
+        provider = make_escrow_provider(key_text)
+        payer = Account.from_key(key_text).address
+        available = iter([180000, 180000])
+
+        def ledger_reader(addr):
+            return {"available": next(available), "deposited": 1500000,
+                    "unbilled": 0}
+
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = main(
+                self._args(["--providers", "8453", "--append"],
+                           payment="escrow"),
+                today=TODAY, transport=EscrowFake(self.by_tx, payer),
+                payment_provider=provider,
+                balance_reader=lambda addr: (27.98, 0.05),
+                receipt_verifier=lambda rows: (0, len(rows)),
+                ledger_reader=ledger_reader)
+        return code, err.getvalue()
+
+    def test_append_onto_legacy_missing_drop_billed_stays_consistent(self):
+        self._legacy_truvian_refresh_shape(credit=0.0)
+        code, err = self._append_noop_escrow()
+        self.assertEqual(code, 0, err)
+        doc = json.loads(self.out.read_text())
+        self.assertEqual(len(doc["runs"]), 2)
+        synth = doc["runs"][0]
+        self.assertTrue(synth["synthesised_from_legacy_top_level"])
+        self.assertEqual(synth["escrow_ledger_drop_usdc"], 0.12)
+        self.assertEqual(synth["escrow_ledger_billed_usdc"], 0.12)
+        self.assertEqual(synth["synthesised_derived_fields"],
+                         ["escrow_ledger_drop_usdc",
+                          "escrow_ledger_run_billed_usdc",
+                          "escrow_ledger_run_credit_usdc"])
+        # Top level: total == drop == billed, not billed $0.00.
+        self.assertEqual(doc["total_cost_usd"], 0.12)
+        self.assertEqual(doc["escrow_ledger_drop_usdc"], 0.12)
+        self.assertEqual(doc["escrow_ledger_run_billed_usdc"], 0.12)
+        self.assertEqual(doc["escrow_ledger_before_usdc"], 0.30)
+        self.assertEqual(doc["escrow_ledger_after_usdc"], 0.18)
+
+    def test_nonzero_credit_leaves_billed_unknown_not_zero(self):
+        # With non-zero escrow credit the split of the drop between
+        # billed and credit is genuinely ambiguous, so billed must
+        # stay unknown — and the top level must carry None rather
+        # than assert the new run's $0.00 as the file total.
+        self._legacy_truvian_refresh_shape(credit=0.01)
+        code, err = self._append_noop_escrow()
+        self.assertEqual(code, 0, err)
+        doc = json.loads(self.out.read_text())
+        synth = doc["runs"][0]
+        self.assertEqual(synth["escrow_ledger_drop_usdc"], 0.12)
+        self.assertIsNone(synth["escrow_ledger_billed_usdc"])
+        self.assertEqual(synth["synthesised_derived_fields"],
+                         ["escrow_ledger_drop_usdc",
+                          "escrow_ledger_run_credit_usdc"])
+        self.assertEqual(doc["total_cost_usd"], 0.12)
+        self.assertEqual(doc["escrow_ledger_drop_usdc"], 0.12)
+        # Billed is unknown, not $0.00: the key carries None (the
+        # legacy file's own value), never the new run's $0.00 as a
+        # file total.
+        self.assertIsNone(doc.get("escrow_ledger_run_billed_usdc"))
+
+
 if __name__ == "__main__":
     unittest.main()

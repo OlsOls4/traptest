@@ -1,5 +1,7 @@
 # X post drafts — TrapTest (Telegraph Hackathon Season II, Evaluator track)
 
+Posts 1–3 are LIVE as posted 8 + 12 Nov 2026 (X posts cannot be edited); Post 2 below is the corrected re-post text, not the posted text.
+
 DRAFT ONLY — do NOT post from here. Olly publishes these himself (the X post must be published by a human). Each post is ≤280 characters, tags @Telegraphprotoc, and links the repo. Demo video v3.2 is public: https://youtu.be/5o46sCyNeqo (3:08, 13 Nov 2026).
 
 ## Post 1 — the problem
@@ -8,7 +10,7 @@ Tx-intelligence providers all claim to know what happened on-chain. Nobody check
 
 ## Post 2 — the live result
 
-Live results: Truvian 4/12, TxLens 2/12 — and 3 providers served 0/12. 24 calls, $0.12. Sharpest finding: failed calls still settled $0.24 into Telegraph escrow credit. @Telegraphprotoc https://github.com/OlsOls4/traptest
+Live results (frozen set, 6 Nov; control re-run 28 Nov): Truvian 10/12, TxLens 2/12 — and 3 providers served 0/12. 24 calls, $0.24. Sharpest finding: failed calls still settled $0.24 into Telegraph escrow credit. @Telegraphprotoc https://github.com/OlsOls4/traptest
 
 ## Post 3 — how to reproduce
 

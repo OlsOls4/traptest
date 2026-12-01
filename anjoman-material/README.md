@@ -1,6 +1,6 @@
 # Anjoman evaluation material — TrapTest (ONCHAIN_TX_LOOKUP_GENERAL)
 
-**Correction note (28 Nov 2026 — figures only; the submitted records below are unchanged):** live pool API snapshot 25 Nov 2026 17:24 UTC is now **934 eligible rows, 1,075 total, 9 submitters** (the "898 / 1,057 / 6" figures below are the 13 Nov snapshot). A signed-in dashboard re-check 13 Nov confirmed all 12 expansion pairs eligible (Eligible ·25 total: 13 original + 12 expansion) — the "still pending" line below is superseded. Loop 8 correction (30 Nov 2026): re-fetched 30 Nov ~20:52 UTC — snapshot published 29 Nov 21:44 UTC (epoch 82) is now **936 eligible rows, 1,076 total, 10 submitters**.
+**Correction note (28 Nov 2026 — figures only; the submitted records below are unchanged):** live pool API snapshot 25 Nov 2026 17:24 UTC is now **934 eligible rows, 1,075 total, 9 submitters** (the "898 / 1,057 / 6" figures below are the 13 Nov snapshot). A signed-in dashboard re-check 13 Nov confirmed all 12 expansion pairs eligible (Eligible ·25 total: 13 original + 12 expansion) — the "still pending" line below is superseded. Loop 8 correction (30 Nov 2026): re-fetched 30 Nov ~20:52 UTC — snapshot published 29 Nov 21:44 UTC (epoch 82) is now **936 eligible rows, 1,076 total, 10 submitters**. Metric intent (`ONCHAIN_METRIC_VERIFY_GENERAL`): 12 preference pairs + 1 truth source submitted 28–29 Nov 2026 (see `preference-pairs-metric.jsonl`, `truth-source-metric.yaml`); pool snapshot published 29 Nov 02:16 UTC (epoch 77) is now **512 eligible rows, 769 total**, truth-source quorum met (3 of 3 submitters, 4 sources).
 
 SUBMITTED 8 Nov 2026 11:20–11:21 — 12 preference pairs + 1 truth source admitted on
 Anjoman (pool went 4 → 5 contributors, activation threshold met). EXPANSION
@@ -27,6 +27,8 @@ https://devnode.telegraphprotocol.com/engine/v1/intents/ONCHAIN_TX_LOOKUP_GENERA
 |---|---|
 | `preference-pairs.jsonl` | 12 preference pairs, one per frozen trap (t01–t12, in order). Each line is exactly `{"prompt", "chosen", "rejected"}` — the row shape in the Anjoman docs (`label_kind` defaults to `preference_pair`). |
 | `preference-pairs-expansion.jsonl` | 12 expansion preference pairs, one per expansion trap (t13–t24, in order). UPLOADED to Anjoman 9 Nov 17:09 (browser): 12 stored, 0 already there, 0 refused; Admitted ·12 new. Verification note: `preference-pairs-expansion-VERIFY.md`. |
+| `preference-pairs-metric.jsonl` | 12 metric preference pairs, one per metric trap (m01–m12). UPLOADED to Anjoman 28 Nov 23:10: 12 stored, 0 already there, 0 refused; Eligible ·12. |
+| `truth-source-metric.yaml` | Metric truth source: dRPC Ethereum mainnet public RPC, ground truth at pinned block 26516566. UPLOADED 29 Nov 00:29: 1 stored; Admitted. |
 | `preference-pairs.submitted-v1.jsonl` | Copy of `preference-pairs.jsonl` as submitted 8 Nov 11:20–11:21 (12 pairs, Admitted ·12). |
 | `truth-source.yaml` | Miner-YAML-format truth source: the Base Sepolia public JSON-RPC endpoint that the frozen ground truth was itself verified against. |
 | `README.md` | This file. |

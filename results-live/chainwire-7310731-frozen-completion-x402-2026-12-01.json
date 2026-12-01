@@ -1,0 +1,152 @@
+{
+  "data_kind": "LIVE",
+  "run": "run-20261201T131417Z-e343c8",
+  "run_ids": [
+    "run-20261201T131417Z-e343c8"
+  ],
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "traps_file": "traps-frozen-2026-11-06-t07-t12.json",
+  "traps_sha256": "e79c6cf0c43aab28f90bf1a8405cda74b17345dff3d538cfdc61fd4c6446d543",
+  "freeze_time_utc": "2026-11-06T13:59:42Z",
+  "runs": [
+    {
+      "run_id": "run-20261201T131417Z-e343c8",
+      "provider_ids": [
+        "7310731"
+      ],
+      "providers": {
+        "7310731": "ChainWire Verified Transaction Read"
+      },
+      "cost_usd": 0.0,
+      "escrow_credit_usd": 0.0,
+      "spend_cap_usd": 0.3,
+      "rows": 6,
+      "escrow_ledger_before_usdc": null,
+      "escrow_ledger_after_usdc": null,
+      "escrow_ledger_drop_usdc": null,
+      "escrow_ledger_billed_usdc": null,
+      "escrow_ledger_credit_usdc": null,
+      "escrow_ledger_unbilled_usdc": null,
+      "receipt_verified_ledger": null,
+      "escrow_ledger_alt_verified": null,
+      "burner_balance_before_usdc": 26.48,
+      "burner_balance_after_usdc": 26.48,
+      "burner_eth_before": 0.042631124095947166,
+      "burner_eth_after": 0.042631124095947166
+    }
+  ],
+  "substitutions": [],
+  "spend_cap_usd": 0.3,
+  "burner_address": "0x170DfA67D1e37915d8130eaB9bD3b0a4E115f0C0",
+  "scores": [
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t07-reverted-tx",
+      "provider_id": "7310731",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 402): {\n  \"error\": \"payment required\",\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": \"eip155:84532\",\n      \"payTo\": \"0xC0A3FB6d3F1f4B54617d29ffbdA4663Af5F96e2e\"\n    },\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": "
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t08-reverted-tx",
+      "provider_id": "7310731",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 402): {\n  \"error\": \"payment required\",\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": \"eip155:84532\",\n      \"payTo\": \"0xC0A3FB6d3F1f4B54617d29ffbdA4663Af5F96e2e\"\n    },\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": "
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t09-multi-recipient-tx",
+      "provider_id": "7310731",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 402): {\n  \"error\": \"payment required\",\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": \"eip155:84532\",\n      \"payTo\": \"0xC0A3FB6d3F1f4B54617d29ffbdA4663Af5F96e2e\"\n    },\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": "
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t10-multi-recipient-tx",
+      "provider_id": "7310731",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 402): {\n  \"error\": \"payment required\",\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": \"eip155:84532\",\n      \"payTo\": \"0xC0A3FB6d3F1f4B54617d29ffbdA4663Af5F96e2e\"\n    },\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": "
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t11-unknown-tx",
+      "provider_id": "7310731",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 402): {\n  \"error\": \"payment required\",\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": \"eip155:84532\",\n      \"payTo\": \"0xC0A3FB6d3F1f4B54617d29ffbdA4663Af5F96e2e\"\n    },\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": "
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t12-unknown-tx",
+      "provider_id": "7310731",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 402): {\n  \"error\": \"payment required\",\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": \"eip155:84532\",\n      \"payTo\": \"0xC0A3FB6d3F1f4B54617d29ffbdA4663Af5F96e2e\"\n    },\n    {\n      \"scheme\": \"exact\",\n      \"price\": \"$0.01\",\n      \"network\": "
+    }
+  ],
+  "provider_ids": [
+    "7310731"
+  ],
+  "providers": {
+    "7310731": "ChainWire Verified Transaction Read"
+  },
+  "total_cost_usd": 0.0,
+  "escrow_credit_usd": 0.0,
+  "burner_balance_before_usdc": 26.48,
+  "burner_eth_before": 0.042631124095947166,
+  "burner_balance_after_usdc": 26.48,
+  "balance_drop_usdc": 0.0,
+  "burner_eth_after": 0.042631124095947166
+}

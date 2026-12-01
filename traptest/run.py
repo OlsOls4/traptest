@@ -41,7 +41,13 @@ configured in prep"; the x402 provider (traptest/x402.py, used live
   alone (fixed 28 Nov 2026, Loop 3: the old code overwrote the
   top-level providers/ledger fields with each --append run's values
   while ``total_cost_usd`` stayed cumulative, so the metric run file
-  contradicted itself).
+  contradicted itself). Loop 10 repair (1 Dec 2026): pre-fix files
+  whose top level left the ledger drop/billed as None (truvian-refresh)
+  had those Nones synthesised forward, so the next --append again
+  reported billed $0.00 against total $0.12 — the synthesis now
+  derives a missing drop from before-minus-after and a missing billed
+  from the drop when escrow credit is $0.00, and the top-level billed /
+  credit figures are all-or-omit instead of subset sums.
 - --dry-run: validates everything (gates, trap file, key file,
   provider resolution against the live catalogue, output path) and
   spends nothing, writes nothing, buys nothing.
@@ -143,23 +149,63 @@ def _synthesise_legacy_run_record(doc):
     figures as the file recorded them — and is flagged as synthesised,
     because the old top level mixed cumulative totals with last-run
     ledger/provider values. A file that already has ``runs`` never
-    goes through this path."""
+    goes through this path.
+
+    Loop 10 repair: some pre-fix files recorded a ledger before/after
+    but left ``escrow_ledger_drop_usdc`` / ``escrow_ledger_run_billed_usdc``
+    as None (live case: truvian-refresh-2026-11-28.json, $0.30 -> $0.18,
+    drop/billed None). Copying those Nones forward made the NEXT
+    --append re-contradict the file: the top level then read drop $0.12
+    (repaired by the before-minus-after fallback in _records_top_level)
+    against billed $0.00 (the new run alone) and total $0.12. So a
+    missing drop is derived from before-minus-after when both are
+    present, and a missing billed is derived from the drop when the
+    file's escrow credit is exactly $0.00 — with zero credit both
+    ledger-verification formulas agree (drop == billed), so the
+    derivation is exact, not a guess. With non-zero credit the split
+    of the drop between billed and credit is genuinely ambiguous
+    (drop == billed, or billed + credit — unestablished ledger
+    semantics), so billed stays None rather than invented, and
+    _records_top_level omits the top-level billed figure instead of
+    summing a subset. Derived fields are listed on the record."""
     run_ids = list(doc.get("run_ids") or [])
     if not run_ids and doc.get("run"):
         run_ids = [doc["run"]]
+    before = doc.get("escrow_ledger_before_usdc")
+    after = doc.get("escrow_ledger_after_usdc")
+    drop = doc.get("escrow_ledger_drop_usdc")
+    credit = round(float(doc.get("escrow_credit_usd") or 0), 4)
+    derived = []
+    if drop is None and before is not None and after is not None:
+        drop = round(float(before) - float(after), 4)
+        derived.append("escrow_ledger_drop_usdc")
+    billed = doc.get("escrow_ledger_run_billed_usdc")
+    if billed is None and drop is not None and credit == 0:
+        billed = drop
+        derived.append("escrow_ledger_run_billed_usdc")
+    ledger_credit = doc.get("escrow_ledger_run_credit_usdc")
+    if ledger_credit is None and before is not None:
+        # The collapsed record stands for the whole file, so its
+        # ledger credit is the file's total escrow credit — the same
+        # convention as cost_usd above. (At zero credit this is exact
+        # under every reading; the billed derivation only fires at
+        # zero credit.) Gated on ledger data existing at all, so a
+        # file with no ledger fields gains no ledger figures.
+        ledger_credit = credit
+        derived.append("escrow_ledger_run_credit_usdc")
     return {
         "run_id": run_ids[0] if run_ids else None,
         "provider_ids": list(doc.get("provider_ids") or []),
         "providers": dict(doc.get("providers") or {}),
         "cost_usd": round(float(doc.get("total_cost_usd") or 0), 4),
-        "escrow_credit_usd": round(float(doc.get("escrow_credit_usd") or 0), 4),
+        "escrow_credit_usd": credit,
         "spend_cap_usd": doc.get("spend_cap_usd"),
         "rows": len(doc.get("scores") or []),
-        "escrow_ledger_before_usdc": doc.get("escrow_ledger_before_usdc"),
-        "escrow_ledger_after_usdc": doc.get("escrow_ledger_after_usdc"),
-        "escrow_ledger_drop_usdc": doc.get("escrow_ledger_drop_usdc"),
-        "escrow_ledger_billed_usdc": doc.get("escrow_ledger_run_billed_usdc"),
-        "escrow_ledger_credit_usdc": doc.get("escrow_ledger_run_credit_usdc"),
+        "escrow_ledger_before_usdc": before,
+        "escrow_ledger_after_usdc": after,
+        "escrow_ledger_drop_usdc": drop,
+        "escrow_ledger_billed_usdc": billed,
+        "escrow_ledger_credit_usdc": ledger_credit,
         "escrow_ledger_unbilled_usdc": doc.get("escrow_ledger_unbilled_usdc"),
         "receipt_verified_ledger": doc.get("receipt_verified_ledger"),
         "escrow_ledger_alt_verified": doc.get("escrow_ledger_alt_verified"),
@@ -168,6 +214,7 @@ def _synthesise_legacy_run_record(doc):
         "burner_eth_before": doc.get("burner_eth_before"),
         "burner_eth_after": doc.get("burner_eth_after"),
         "synthesised_from_legacy_top_level": True,
+        "synthesised_derived_fields": derived,
     }
 
 
@@ -247,11 +294,16 @@ def _records_top_level(records):
                 ledger_before - ledger_after, 4)
         billed = [float(r["escrow_ledger_billed_usdc"]) for r in escrow_records
                   if r.get("escrow_ledger_billed_usdc") is not None]
-        if billed:
+        if len(billed) == len(escrow_records):
+            # All-or-omit (Loop 10): a subset sum would assert a billed
+            # total the file does not know — e.g. appending a $0.00 run
+            # onto a legacy file whose billed was None used to report
+            # billed $0.00 against total $0.12. When a record's billed
+            # is genuinely unknown the key is omitted, not summed short.
             out["escrow_ledger_run_billed_usdc"] = round(sum(billed), 4)
         credit = [float(r["escrow_ledger_credit_usdc"]) for r in escrow_records
                   if r.get("escrow_ledger_credit_usdc") is not None]
-        if credit:
+        if len(credit) == len(escrow_records):
             out["escrow_ledger_run_credit_usdc"] = round(sum(credit), 4)
         unbilled = next(
             (r.get("escrow_ledger_unbilled_usdc") for r in reversed(records)
