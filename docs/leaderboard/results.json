@@ -4663,7 +4663,7 @@
   },
   "latest_measurement": {
     "label": "Latest (1 Dec 2026)",
-    "note": "Separate 1 Dec 2026 measurement, NOT part of the corrected 6 Nov re-analysis above: ChainWire Canonical Transaction Lookup 7377343 (zk-txbrief) scored 9/12 on the frozen 12 (12/12 served, field accuracy 44/47).",
+    "note": "Separate 1 Dec 2026 measurement, NOT part of the corrected 6 Nov re-analysis above: ChainWire Canonical Transaction Lookup 7377343 (zk-txbrief) scored 9/12 on the frozen 12 (12/12 served, field accuracy 44/47). Fails t03/t04/t08 on value only; t03/t04 are the known unwinnable token traps, t08 is a genuine miss (Truvian passes the same trap in the 28 Nov control re-run).",
     "provider_id": "7377343",
     "provider": "ChainWire Canonical Transaction Lookup",
     "slug": "zk-txbrief",
