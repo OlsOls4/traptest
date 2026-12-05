@@ -4864,7 +4864,7 @@
     "served": true,
     "cost_usd": 0.01,
     "run": "run-20261205T082419Z-cf80e8",
-    "note": "Answered not_found for a known tx; full run not attempted (402 wall)."
+    "note": "Answered not_found for a known tx; full run 2/12 (run-20261205T084503Z-5a80ef)."
    },
    {
     "provider_id": "6255",
@@ -4884,7 +4884,7 @@
     "served": true,
     "cost_usd": 0.01,
     "run": "run-20261205T082450Z-c01c98",
-    "note": "Answered unverified; full run not attempted (402 wall)."
+    "note": "Answered unverified; full run 0/12 (run-20261205T084637Z-1b9581)."
    },
    {
     "provider_id": "6314",
