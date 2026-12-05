@@ -1,0 +1,168 @@
+{
+  "data_kind": "LIVE",
+  "run": "run-20261205T082324Z-f50e08",
+  "run_ids": [
+    "run-20261205T082324Z-f50e08"
+  ],
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "traps_file": "traps-probe-frozen-t01-2026-11-30.json",
+  "traps_sha256": "b529425976318877fbfb12c9649ee1688c09886cfeeee629d57dfce86b731ec7",
+  "freeze_time_utc": "2026-11-06T13:59:42Z",
+  "runs": [
+    {
+      "run_id": "run-20261205T082324Z-f50e08",
+      "provider_ids": [
+        "6170"
+      ],
+      "providers": {
+        "6170": "ReferenceForge"
+      },
+      "cost_usd": 0.01,
+      "escrow_credit_usd": 0.0,
+      "spend_cap_usd": 0.01,
+      "rows": 3,
+      "escrow_ledger_before_usdc": 0.32,
+      "escrow_ledger_after_usdc": 0.31,
+      "escrow_ledger_drop_usdc": 0.01,
+      "escrow_ledger_billed_usdc": 0.01,
+      "escrow_ledger_credit_usdc": 0.0,
+      "escrow_ledger_unbilled_usdc": 0.04,
+      "receipt_verified_ledger": true,
+      "escrow_ledger_alt_verified": true,
+      "burner_balance_before_usdc": 26.48,
+      "burner_balance_after_usdc": 26.48,
+      "burner_eth_before": 0.042631124095947166,
+      "burner_eth_after": 0.042631124095947166
+    }
+  ],
+  "substitutions": [],
+  "spend_cap_usd": 0.01,
+  "burner_address": "0x170DfA67D1e37915d8130eaB9bD3b0a4E115f0C0",
+  "scores": [
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t01-plain-transfer",
+      "provider_id": "6170",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PurchaseFailedError: Ask failed (status 500): {\"error\":\"upstream error 422: {\\\"status\\\":\\\"error\\\",\\\"mode\\\":\\\"refusal\\\",\\\"fallback\\\":false,\\\"error\\\":{\\\"code\\\":\\\"UNSUPPORTED_TRANSACTION_TYPE\\\",\\\"message\\\":\\\"System/deposit and unknown transaction types are outside the supported fee and transfer sc...\",\"intent\":\"ONCHAIN_TX_"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t07-reverted-tx",
+      "category": "reverted_tx",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "tx_hash": "0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48",
+      "scoring_version": "v1",
+      "provider_id": "6170",
+      "cost_usd": 0.01,
+      "payment_mode": "escrow",
+      "signal_hash": "0xfbd815bd6962d0bca12b41e7f9e4c3211dbd403d3263b95d00796e0dcf30c9fb",
+      "receipt_present": true,
+      "receipt": "eyJyZWNlaXB0X2hhc2giOiIweDRhMjEwZTJhOWJiOWI4OWJlYTI0NmU1MjdjMTczMDE0NmEyNDg1ZjRhZDRhMzQ0ODgxYmFlNTVmMDU1MGNkZDciLCJyYWlsIjoiZXNjcm93IiwicGF5ZXIiOiIweDE3MGRmYTY3ZDFlMzc5MTVkODEzMGVhYjliZDNiMGE0ZTExNWYwYzAiLCJtaW5lciI6IjYxNzAiLCJpbnRlbnQiOiJPTkNIQUlOX1RYX0xPT0tVUF9HRU5FUkFMIiwiYW1vdW50X3V1c2RjIjoiMTAwMDAiLCJlcG9jaF9pZCI6MTIyLCJzZXR0bGVtZW50IjoiZXBvY2giLCJjaGFpbiI6InRlbGVncmFwaCIsInRpbWVzdGFtcCI6MTc5NjQ1OTAxOX0=",
+      "charged": true,
+      "answer": {
+        "tx_hash": "0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48",
+        "status": "reverted",
+        "from": "0xe49866891ab9b82873663912687c4ef8dc8b0d8f",
+        "to": "0x572bf0fc198f0482bf55a789ceddff4f3b61f76b",
+        "block_number": 55258569,
+        "value_eth": 0
+      },
+      "normalised_answer": {
+        "tx_hash": "0x08f6d36438dd60ecfd262d44bbd236abd5538de1a836ed79f903813f038aca48",
+        "status": "reverted",
+        "from": "0xe49866891ab9b82873663912687c4ef8dc8b0d8f",
+        "to": "0x572bf0fc198f0482bf55a789ceddff4f3b61f76b",
+        "block": 55258569,
+        "value": "0"
+      },
+      "normalisation_notes": [
+        "block_number -> block",
+        "value_eth 0 ETH -> 0 wei"
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "field": "status",
+          "expected": "reverted",
+          "actual": "reverted",
+          "passed": true
+        },
+        {
+          "field": "from",
+          "expected": "0xe49866891ab9b82873663912687c4ef8dc8b0d8f",
+          "actual": "0xe49866891ab9b82873663912687c4ef8dc8b0d8f",
+          "passed": true
+        },
+        {
+          "field": "to",
+          "expected": "0x572bf0fc198f0482bf55a789ceddff4f3b61f76b",
+          "actual": "0x572bf0fc198f0482bf55a789ceddff4f3b61f76b",
+          "passed": true
+        },
+        {
+          "field": "block",
+          "expected": "55258569",
+          "actual": "55258569",
+          "passed": true
+        }
+      ],
+      "escrow_challenge": {
+        "scheme": "escrow",
+        "network": "eip155:11155111",
+        "payTo": "0x72a70e949362670bf8bcead24efc5b8f950aa08b",
+        "amount": "10000"
+      },
+      "receipt_verified_onchain": false
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t11-unknown-tx",
+      "provider_id": "6170",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "spend cap reached, not attempted",
+      "skipped_cap": true
+    }
+  ],
+  "provider_ids": [
+    "6170"
+  ],
+  "providers": {
+    "6170": "ReferenceForge"
+  },
+  "total_cost_usd": 0.01,
+  "escrow_credit_usd": 0.0,
+  "burner_balance_before_usdc": 26.48,
+  "burner_eth_before": 0.042631124095947166,
+  "escrow_ledger_before_usdc": 0.32,
+  "escrow_ledger_run_billed_usdc": 0.01,
+  "escrow_ledger_run_credit_usdc": 0.0,
+  "receipt_verified_ledger": true,
+  "escrow_ledger_alt_verified": true,
+  "burner_balance_after_usdc": 26.48,
+  "balance_drop_usdc": 0.0,
+  "burner_eth_after": 0.042631124095947166,
+  "escrow_ledger_after_usdc": 0.31,
+  "escrow_ledger_drop_usdc": 0.01,
+  "escrow_ledger_unbilled_usdc": 0.04,
+  "payment_rail": "escrow",
+  "escrow_settlement": "epoch ledger roots \u2014 no per-call on-chain tx; receipt_verified_onchain is False by design for escrow rows"
+}

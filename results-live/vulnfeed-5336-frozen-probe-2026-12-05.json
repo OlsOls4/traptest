@@ -1,0 +1,114 @@
+{
+  "data_kind": "LIVE",
+  "run": "run-20261205T082218Z-e462f8",
+  "run_ids": [
+    "run-20261205T082218Z-e462f8"
+  ],
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "traps_file": "traps-probe-frozen-t01-2026-11-30.json",
+  "traps_sha256": "b529425976318877fbfb12c9649ee1688c09886cfeeee629d57dfce86b731ec7",
+  "freeze_time_utc": "2026-11-06T13:59:42Z",
+  "runs": [
+    {
+      "run_id": "run-20261205T082218Z-e462f8",
+      "provider_ids": [
+        "5336"
+      ],
+      "providers": {
+        "5336": "VulnFeed On-Chain Security Intelligence"
+      },
+      "cost_usd": 0.0,
+      "escrow_credit_usd": 0.0,
+      "spend_cap_usd": 0.01,
+      "rows": 3,
+      "escrow_ledger_before_usdc": 0.33,
+      "escrow_ledger_after_usdc": 0.33,
+      "escrow_ledger_drop_usdc": 0.0,
+      "escrow_ledger_billed_usdc": 0.0,
+      "escrow_ledger_credit_usdc": 0.0,
+      "escrow_ledger_unbilled_usdc": 0.02,
+      "receipt_verified_ledger": true,
+      "escrow_ledger_alt_verified": true,
+      "burner_balance_before_usdc": 26.48,
+      "burner_balance_after_usdc": 26.48,
+      "burner_eth_before": 0.042631124095947166,
+      "burner_eth_after": 0.042631124095947166
+    }
+  ],
+  "substitutions": [],
+  "spend_cap_usd": 0.01,
+  "burner_address": "0x170DfA67D1e37915d8130eaB9bD3b0a4E115f0C0",
+  "scores": [
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t01-plain-transfer",
+      "provider_id": "5336",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PaymentRequiredError: 402 challenge amount $0.10 exceeds the per-call ceiling of $0.05; refusing to sign"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t07-reverted-tx",
+      "provider_id": "5336",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PaymentRequiredError: 402 challenge amount $0.10 exceeds the per-call ceiling of $0.05; refusing to sign"
+    },
+    {
+      "data_kind": "LIVE",
+      "trap_id": "t11-unknown-tx",
+      "provider_id": "5336",
+      "passed": false,
+      "cost_usd": 0,
+      "signal_hash": null,
+      "receipt_present": false,
+      "receipt": null,
+      "charged": false,
+      "answer": null,
+      "normalised_answer": null,
+      "normalisation_notes": [],
+      "fields": [],
+      "error": "PaymentRequiredError: 402 challenge amount $0.10 exceeds the per-call ceiling of $0.05; refusing to sign"
+    }
+  ],
+  "provider_ids": [
+    "5336"
+  ],
+  "providers": {
+    "5336": "VulnFeed On-Chain Security Intelligence"
+  },
+  "total_cost_usd": 0.0,
+  "escrow_credit_usd": 0.0,
+  "burner_balance_before_usdc": 26.48,
+  "burner_eth_before": 0.042631124095947166,
+  "escrow_ledger_before_usdc": 0.33,
+  "escrow_ledger_run_billed_usdc": 0.0,
+  "escrow_ledger_run_credit_usdc": 0.0,
+  "receipt_verified_ledger": true,
+  "escrow_ledger_alt_verified": true,
+  "burner_balance_after_usdc": 26.48,
+  "balance_drop_usdc": 0.0,
+  "burner_eth_after": 0.042631124095947166,
+  "escrow_ledger_after_usdc": 0.33,
+  "escrow_ledger_drop_usdc": 0.0,
+  "escrow_ledger_unbilled_usdc": 0.02,
+  "payment_rail": "escrow",
+  "escrow_settlement": "epoch ledger roots \u2014 no per-call on-chain tx; receipt_verified_onchain is False by design for escrow rows"
+}

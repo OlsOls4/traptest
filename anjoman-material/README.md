@@ -164,5 +164,8 @@ Per https://anjoman.ai/docs/scoring/contribute-evaluation-data, uploads are
 signed (EIP-191 `personal_sign`) and POSTed to the devnode; the Anjoman
 dashboard at https://anjoman.ai/dashboard/eval also accepts the files. Do
 not upload without Olly's explicit approval; the eval form and the final
-submission form are separate steps, and the 3 Dec 23:59 UTC deadline (extended +48h, 1 Dec) applies
-to the submission.
+submission form are separate steps. The submission window closes Mon 7 Dec
+08:00 UTC per the Anjoman rules page and banner (Ahmed Ali's 4 Dec
+announcement says Tue 8 Dec 08:00 UTC — plan to the earlier date); the
+38 Eval rows were submitted 5 Dec 07:51 GMT and further contributions may
+be added up to the deadline.

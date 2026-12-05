@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Guard the numbers the docs state against the numbers the repo proves
-(Loop 11, 1 Dec 2026).
+(Loop 11, 1 Dec 2026; Loop 12, 5 Dec 2026: charged rows beat later
+engine-refusal rows in the frozen matrix — see frozen_matrix).
 
 Recurring failure mode across Loops 9-10: a doc states a number the
 repo has already moved past, and a judge finds it. Loop 10's Judge D
@@ -193,6 +194,16 @@ def frozen_matrix(results_dir=RESULTS_DIR, repo_root=REPO_ROOT):
     completion files supplement rather than replace the frozen run.
     Rows flagged ``skipped_cap`` were never attempted (probe files
     stop at the $0.01 cap) and must NOT win over a real scored row.
+    Same for an engine-refusal row (uncharged, e.g. a 402/422/500
+    PurchaseFailedError): a later refusal must NOT overwrite an
+    earlier CHARGED row for the same (provider, trap) — Loop 12
+    (5 Dec 2026) proved the shape: the engine 402-walled every ask
+    from ~08:32 UTC, and the PREFLIGHT re-probe's three 402 rows
+    would otherwise have overwritten its 10/12 full run as 7/12.
+    Charged rows therefore always beat uncharged rows, regardless of
+    time; among rows with the same charged-ness, latest wins. An
+    uncharged row still counts where no charged row exists (e.g.
+    7377307's 0/12 served via the 422 guard is the measurement).
     A provider is reported only when all 12 frozen traps have a
     winning row. ``served`` is charged rows; field accuracy is ok/n
     over served rows' fields.
@@ -215,8 +226,13 @@ def frozen_matrix(results_dir=RESULTS_DIR, repo_root=REPO_ROOT):
             if row.get("skipped_cap"):
                 continue  # never attempted — not a serving result
             cur = best.get((pid, trap))
-            if cur is not None and cur[0] >= key:
-                continue
+            if cur is not None:
+                cur_charged = bool(cur[1].get("charged"))
+                new_charged = bool(row.get("charged"))
+                if cur_charged and not new_charged:
+                    continue  # refusal must not overwrite a scored row
+                if new_charged == cur_charged and cur[0] >= key:
+                    continue  # same kind: latest wins
             best[(pid, trap)] = (key, row)
     matrix = {}
     providers = sorted({pid for (pid, _trap) in best})

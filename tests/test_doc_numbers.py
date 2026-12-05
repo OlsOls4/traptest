@@ -110,6 +110,113 @@ class TestFrozenMatrix(unittest.TestCase):
             {"passed": 9, "traps": 12, "served": 12,
              "fields_ok": 44, "fields_n": 47})
 
+    def test_loop12_provider_rows(self):
+        """Anchor the matrix on the Loop 12 frozen runs (5 Dec 2026).
+
+        6255 PREFLIGHT: 10/12 passed, 12/12 served, fields 45/47 —
+        ties Truvian; fails only the unwinnable t03/t04 token traps.
+        6220 VeriReceipt: 9/12 passed, 10/12 served, fields 36/37
+        (t01/t03 unserved on quorum disagreement, $0.00).
+        6186 Plumb: 4/12 passed, 5/12 served, fields 21/22
+        (t01/t03 sources-disagree; t08-t12 hit the 402 wall, $0.00).
+        Post-wall runs (wall cleared ~08:44 UTC): 6229 Sentinel 2/12,
+        12/12 served, fields 2/47 (passes only t11/t12); 6301 Paydate
+        0/12, 12/12 served, fields 0/47 (answers unverified to all 12);
+        6170 ReferenceForge 6/12, 8/12 served, fields 27/29 (t04/t08
+        value-only fails; t01/t03/t05/t06 upstream 500s); 6161 VulnRank
+        2/12, 12/12 served, fields 2/47 (passes only t11/t12);
+        6204 ChainSight 0 passed, 5/12 served, fields 0/24 — a
+        cap-limited partial run (escrow hit $0.00 after the fifth
+        charged trap), stated as 0/5 attempted in the docs, not a 0/12.
+        """
+        matrix = check_doc_numbers.frozen_matrix(RESULTS_DIR)
+        self.assertEqual(
+            matrix["6255"],
+            {"passed": 10, "traps": 12, "served": 12,
+             "fields_ok": 45, "fields_n": 47})
+        self.assertEqual(
+            matrix["6220"],
+            {"passed": 9, "traps": 12, "served": 10,
+             "fields_ok": 36, "fields_n": 37})
+        self.assertEqual(
+            matrix["6186"],
+            {"passed": 4, "traps": 12, "served": 5,
+             "fields_ok": 21, "fields_n": 22})
+        self.assertEqual(
+            matrix["6229"],
+            {"passed": 2, "traps": 12, "served": 12,
+             "fields_ok": 2, "fields_n": 47})
+        self.assertEqual(
+            matrix["6301"],
+            {"passed": 0, "traps": 12, "served": 12,
+             "fields_ok": 0, "fields_n": 47})
+        self.assertEqual(
+            matrix["6170"],
+            {"passed": 6, "traps": 12, "served": 8,
+             "fields_ok": 27, "fields_n": 29})
+        self.assertEqual(
+            matrix["6161"],
+            {"passed": 2, "traps": 12, "served": 12,
+             "fields_ok": 2, "fields_n": 47})
+        self.assertEqual(
+            matrix["6204"],
+            {"passed": 0, "traps": 12, "served": 5,
+             "fields_ok": 0, "fields_n": 24})
+
+    def test_charged_row_beats_later_refusal(self):
+        """Loop 12: a later engine-refusal row must not overwrite an
+        earlier charged row for the same (provider, trap).
+
+        Synthetic: a full run (all 12 charged, 10 passed) followed
+        by a later all-402 run (0 charged). The matrix must still
+        read the full run. And a refusal-only provider still reads
+        0/12 served — refusals count where no charged row exists.
+        """
+        import tempfile
+        frozen = json.loads(
+            (REPO_ROOT / "traps-frozen-2026-11-06.json").read_text())
+        trap_ids = [t["trap_id"] for t in frozen["traps"]]
+
+        def row(trap, charged, passed):
+            fields = [{"field": "status", "passed": passed},
+                      {"field": "value", "passed": passed}]
+            return {"provider_id": "99999", "trap_id": trap,
+                    "charged": charged, "passed": passed,
+                    "fields": fields}
+
+        full = {"run": "run-20261205T080000Z-aaaaaa", "scores": [
+            row(t, True, i < 10) for i, t in enumerate(trap_ids)]}
+        wall = {"run": "run-20261205T090000Z-bbbbbb", "scores": [
+            row(t, False, False) for t in trap_ids]}
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "a-full.json").write_text(json.dumps(full))
+            Path(d, "b-wall.json").write_text(json.dumps(wall))
+            matrix = check_doc_numbers.frozen_matrix(Path(d), REPO_ROOT)
+        self.assertEqual(
+            matrix["99999"],
+            {"passed": 10, "traps": 12, "served": 12,
+             "fields_ok": 20, "fields_n": 24})
+
+    def test_refusal_only_provider_stays_zero_served(self):
+        """Refusal rows still count where no charged row exists
+        (7377307's 0/12 served via the 422 guard is the measurement).
+        """
+        import tempfile
+        frozen = json.loads(
+            (REPO_ROOT / "traps-frozen-2026-11-06.json").read_text())
+        trap_ids = [t["trap_id"] for t in frozen["traps"]]
+        wall = {"run": "run-20261205T090000Z-bbbbbb", "scores": [
+            {"provider_id": "99998", "trap_id": t,
+             "charged": False, "passed": False, "fields": []}
+            for t in trap_ids]}
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "wall.json").write_text(json.dumps(wall))
+            matrix = check_doc_numbers.frozen_matrix(Path(d), REPO_ROOT)
+        self.assertEqual(
+            matrix["99998"],
+            {"passed": 0, "traps": 12, "served": 0,
+             "fields_ok": 0, "fields_n": 0})
+
 
 if __name__ == "__main__":
     unittest.main()
