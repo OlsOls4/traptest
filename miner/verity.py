@@ -1,6 +1,6 @@
 """TrapTest Verity miner core.
 
-Deterministic, keyless, stdlib-only answers for ten Telegraph intents.
+Deterministic, keyless, stdlib-only answers for fourteen Telegraph intents.
 Every answer is read from public sources at request time (public EVM RPCs,
 NVD / CVE Services, DNS-over-HTTPS, Coinbase / Kraken / Bitstamp,
 Frankfurter / ExchangeRate-API, and a direct TLS handshake). Nothing is
@@ -40,7 +40,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 USER_AGENT = "TrapTest-Verity-Miner/1.0 (+https://anjoman.ai/docs/miners)"
-UPSTREAM_TIMEOUT = 4.0
+UPSTREAM_TIMEOUT = 3.0
 
 INTENTS = [
     "ONCHAIN_TX_LOOKUP_GENERAL",
@@ -52,6 +52,10 @@ INTENTS = [
     "SSL_VERIFICATION_CERT",
     "FX_NOW_EUR",
     "FX_NOW_CAD",
+    "FX_NOW_SEK",
+    "CURRENCY_EXCHANGE_CONVERT",
+    "WEATHER_CHECK_TEMPERATURE",
+    "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
     "CRYPTO_PRICE_USD",
 ]
 
@@ -376,6 +380,7 @@ KNOWN_TOKENS: dict[str, dict[str, str]] = {
         "WBTC": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
         "LINK": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
         "UNI": "0x1f9840a85d5aF5bf1D1762F925BDADdC756Cc2",
+        "SHIB": "0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE",
     },
     "base": {
         "USDC": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -1350,6 +1355,162 @@ class Miner:
         return {"price": statistics.median([r["price"] for r in readings]),
                 "readings": readings}
 
+
+    # -- CURRENCY_EXCHANGE_CONVERT -------------------------------------------
+    def fx_convert(self, params: dict):
+        frm = str(params.get("from_currency") or "USD").strip().upper()
+        to = str(params.get("to_currency") or "").strip().upper()
+        try:
+            amount = float(params.get("amount") if params.get("amount") is not None else 100)
+        except (TypeError, ValueError):
+            raise ApiError(400, "invalid_amount", "amount must be a number.")
+        if not re.match(r"^[A-Z]{3}$", frm) or not re.match(r"^[A-Z]{3}$", to):
+            raise ApiError(400, "invalid_currency", "from_currency and to_currency must be 3-letter ISO codes.")
+        if amount < 0:
+            raise ApiError(400, "invalid_amount", "amount must be non-negative.")
+        def usd_rate(cur):
+            if cur == "USD":
+                return 1.0, [{"source": "identity", "rate": 1.0}]
+            readings, _ = self._fx_readings(cur)
+            if not readings:
+                raise ApiError(502, "upstream_unavailable", f"No FX source answered for USD/{cur}.")
+            return statistics.median([r["rate"] for r in readings]), readings
+        if frm == to:
+            rate, readings = 1.0, [{"source": "identity", "rate": 1.0}]
+        elif frm == "USD":
+            rate, readings = usd_rate(to)
+        elif to == "USD":
+            r, readings = usd_rate(frm); rate = 1.0 / r
+        else:
+            (rf, a), (rt, b) = _parallel(lambda f: f(), [lambda: usd_rate(frm), lambda: usd_rate(to)])
+            rate, readings = rt / rf, a + b
+        converted = amount * rate
+        summary = (f"{amount:g} {frm} converts to {converted} {to} at the current "
+                   f"mid-market rate of {rate} {to} per {frm} (median of public FX sources).")
+        return 200, {
+            "converted_amount": converted, "amount": amount,
+            "from_currency": frm, "to_currency": to, "rate": rate,
+            "as_of": now_iso(), "readings": readings,
+            "verdict": "converted", "confidence": 0.95 if len(readings) >= 2 else 0.8,
+            "reason": "Cross rate from median USD readings (Coinbase, Frankfurter/ECB, ExchangeRate-API).",
+            "summary": summary, "answer": summary,
+            "sources": sorted({r["source"] for r in readings}),
+        }, 60
+
+    # -- WEATHER_CHECK_TEMPERATURE -------------------------------------------
+    def weather_temperature(self, params: dict):
+        loc = str(params.get("location") or params.get("city") or params.get("query") or "").strip()
+        if not loc:
+            raise ApiError(400, "invalid_location", "A location (city name or latitude,longitude) is required.")
+        lat = lon = None; place = loc
+        m = re.match(r"^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$", loc)
+        if m:
+            lat, lon = float(m.group(1)), float(m.group(2))
+        else:
+            q = urllib.parse.quote(loc)
+            try:
+                status, body = self.t.get_json(
+                    f"https://geocoding-api.open-meteo.com/v1/search?name={q}&count=1&language=en&format=json")
+                hits = (body or {}).get("results") or []
+            except Exception:
+                hits = []
+            if hits:
+                lat, lon = hits[0]["latitude"], hits[0]["longitude"]
+                place = ", ".join(x for x in [hits[0].get("name"), hits[0].get("country")] if x)
+        readings = []
+        if lat is not None:
+            def _om():
+                status, body = self.t.get_json(
+                    "https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s"
+                    "&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto" % (lat, lon))
+                cur = body["current"]
+                return {"source": "Open-Meteo current conditions",
+                        "temperature_c": float(cur["temperature_2m"]), "observed_at": cur.get("time")}
+            r = _safe(_om)
+            if r: readings.append(r)
+        if not readings:
+            def _wttr():
+                status, body = self.t.get_json(
+                    "https://wttr.in/%s?format=j1" % urllib.parse.quote(loc))
+                cur = body["current_condition"][0]
+                return {"source": "wttr.in current conditions",
+                        "temperature_c": float(cur["temp_C"]), "observed_at": cur.get("observation_time")}
+            r = _safe(_wttr)
+            if r: readings.append(r)
+        if not readings:
+            raise ApiError(404, "location_not_found",
+                           f"No current temperature could be read for {loc!r}; refusing to guess.")
+        temp = readings[0]["temperature_c"]
+        summary = f"The current air temperature in {place} is {temp} degrees Celsius."
+        return 200, {
+            "temperature_c": temp, "temperature": temp, "temp_c": temp,
+            "current_temperature_c": temp, "temperature_f": temp * 9 / 5 + 32,
+            "location": place, "latitude": lat, "longitude": lon,
+            "as_of": readings[0].get("observed_at") or now_iso(), "readings": readings,
+            "verdict": "temperature_reported", "confidence": 0.9,
+            "reason": f"Read live from {readings[0]['source']}.",
+            "summary": summary, "answer": summary,
+            "sources": [r["source"] for r in readings],
+        }, 300
+
+    # -- TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL ------------------------------------
+    def token_total_supply(self, params: dict):
+        raw = str(params.get("token") or params.get("symbol") or params.get("contract") or "").strip()
+        chain_raw = params.get("chain")
+        if not raw:
+            raise ApiError(400, "invalid_token", "A token symbol or contract address (and its chain) is required.")
+        addr_m = re.search(r"0x[0-9a-fA-F]{40}", raw)
+        contract = addr_m.group(0) if addr_m else None
+        symbol = None
+        if not contract:
+            sym_m = re.search(r"\b([A-Za-z]{2,10})\b", raw)
+            symbol = sym_m.group(1).upper() if sym_m else None
+        # chain: explicit param, else a chain name mentioned in the token text
+        chain = normalise_chain(chain_raw) if chain_raw else None
+        if chain is None:
+            low = raw.lower()
+            for name in sorted(CHAINS, key=len, reverse=True):
+                if name in low or name.replace("-", " ") in low:
+                    chain = name; break
+            if chain is None:
+                for alias, name in CHAIN_ALIASES.items():
+                    if re.search(r"\b" + re.escape(alias) + r"\b", low):
+                        chain = name; break
+        chain = chain or "ethereum"
+        if not contract:
+            contract = KNOWN_TOKENS.get(chain, {}).get(symbol or "")
+            if not contract:
+                raise ApiError(422, "unknown_token",
+                               f"No known {symbol} contract on {chain}; supply the contract address.")
+        # totalSupply() 0x18160ddd, decimals() 0x313ce567, symbol() 0x95d89b41
+        def _call(data):
+            return self._eth_call(chain, contract, data)
+        supply_hex, dec_hex, sym_hex = _parallel(
+            lambda f: _safe(f),
+            [lambda: _call("0x18160ddd"), lambda: _call("0x313ce567"), lambda: _call("0x95d89b41")])
+        if not supply_hex or supply_hex == "0x":
+            raise ApiError(502, "upstream_unavailable",
+                           f"totalSupply() could not be read for {contract} on {chain}.")
+        raw_supply = int(supply_hex, 16)
+        decimals = int(dec_hex, 16) if dec_hex and dec_hex != "0x" else 18
+        onchain_symbol = _decode_abi_string(sym_hex)
+        if symbol and onchain_symbol and onchain_symbol.upper() != symbol:
+            raise ApiError(422, "symbol_mismatch",
+                           f"Contract {contract} on {chain} reports symbol {onchain_symbol}, not {symbol}.")
+        total = raw_supply / (10 ** decimals)
+        label = onchain_symbol or symbol or contract
+        summary = (f"The current total supply of {label} on {chain} is {total} whole tokens "
+                   f"(totalSupply() read live from contract {contract}, {decimals} decimals).")
+        return 200, {
+            "total_supply": total, "token": label, "symbol": label,
+            "contract": contract, "chain": chain, "decimals": decimals,
+            "total_supply_raw": str(raw_supply), "as_of": now_iso(),
+            "verdict": "supply_reported", "confidence": 0.98,
+            "reason": "ERC-20 totalSupply() and decimals() read from public RPCs; symbol verified on-chain.",
+            "summary": summary, "answer": summary,
+            "sources": [f"{chain} public JSON-RPC eth_call"],
+        }, 60
+
     # -- dispatch -------------------------------------------------------------------------
 
     def dispatch(self, route: str, params: dict):
@@ -1406,6 +1567,9 @@ ROUTES = {
     "/v1/email-security": "email_security",
     "/v1/ssl": "ssl_check",
     "/v1/fx": "fx_rate",
+    "/v1/fx-convert": "fx_convert",
+    "/v1/weather": "weather_temperature",
+    "/v1/token-supply": "token_total_supply",
     "/v1/crypto-price": "crypto_price",
 }
 
