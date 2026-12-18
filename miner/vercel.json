@@ -1,38 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/*.py": {
-      "includeFiles": "verity.py",
-      "maxDuration": 30
-    }
-  },
-  "headers": [
-    {
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/yaml; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=300"
-        }
-      ],
-      "source": "/miner.yaml"
-    }
-  ],
+  "functions": {"api/miner.py": {"includeFiles": "verity.py", "maxDuration": 30}},
+  "headers": [{"headers": [
+      {"key": "Content-Type", "value": "text/yaml; charset=utf-8"},
+      {"key": "Cache-Control", "value": "public, max-age=60"}],
+    "source": "/miner.yaml"}],
   "rewrites": [
-    {
-      "source": "/v1/ssl",
-      "destination": "/api/ssl-check"
-    },
-    {
-      "destination": "/api/:path*",
-      "source": "/v1/:path*"
-    },
-    {
-      "destination": "/api/health",
-      "source": "/health"
-    }
+    {"source": "/v1/:path*", "destination": "/api/miner?__route=/v1/:path*"},
+    {"source": "/health", "destination": "/api/miner?__route=/health"}
   ]
 }

@@ -1,6 +1,6 @@
 # TrapTest Verity — Telegraph miner
 
-Deterministic, keyless, Python-stdlib-only miner for ten Telegraph
+Deterministic, keyless, Python-stdlib-only miner for fourteen Telegraph
 intents. Every answer is read from public sources at request time and
 cross-checked across independent sources where possible. Definitive
 negative answers (tx `not_found`, DNS `has_record: false`, TLS
@@ -16,8 +16,15 @@ negative answers (tx `not_found`, DNS `has_record: false`, TLS
 | `DNS_RECORD_LOOKUP_GENERAL` | `GET /v1/dns?name=&record_type=` | Cloudflare + Google DoH |
 | `EMAIL_SECURITY_GENERAL` | `GET /v1/email-security?domain=&record_type=` | Cloudflare + Google DoH; `lookup_ok` = DNS status 0 |
 | `SSL_VERIFICATION_CERT` | `GET /v1/ssl?host=` | Direct TLS handshake, full verification; verified-HTTPS fallback |
-| `FX_NOW_EUR`, `FX_NOW_CAD` | `GET /v1/fx?currency=` | Median of Coinbase, Frankfurter (ECB), ExchangeRate-API |
+| `FX_NOW_EUR`, `FX_NOW_CAD`, `FX_NOW_SEK` | `GET /v1/fx?currency=` | Median of Coinbase, Frankfurter (ECB), ExchangeRate-API |
+| `CURRENCY_EXCHANGE_CONVERT` | `GET /v1/fx-convert?from_currency=&to_currency=&amount=` | Cross rate of median USD FX readings |
+| `WEATHER_CHECK_TEMPERATURE` | `GET /v1/weather?location=` | Open-Meteo geocoding + current conditions, wttr.in fallback |
+| `TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL` | `GET /v1/token-supply?token=` | On-chain `totalSupply()`/`decimals()`, symbol verified |
 | `CRYPTO_PRICE_USD` | `GET /v1/crypto-price?symbol=` | Median of Coinbase, Kraken, Bitstamp |
+
+Registration 6496, slug `traptest-verity`, live at
+https://traptest-verity.vercel.app — self-evaluation evidence at
+`/evidence.json`.
 
 Chains: ethereum, base, arbitrum, optimism, polygon, bsc, avalanche,
 ethereum-sepolia, base-sepolia (aliases + numeric ids accepted; unknown

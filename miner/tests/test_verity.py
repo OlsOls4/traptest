@@ -393,11 +393,54 @@ class MarketTests(unittest.TestCase):
         self.assertEqual(status, 422)
 
 
+class ExtensionTests(unittest.TestCase):
+    def test_fx_convert_usd_eur(self):
+        fake = FakeTransport()
+        fake.get_routes = [
+            ("coinbase.com/v2/exchange-rates", 200, {"data": {"rates": {"EUR": "0.9200"}}}),
+            ("frankfurter.dev", 200, {"date": "2026-12-18", "rates": {"EUR": 0.93423}}),
+            ("open.er-api.com", 200, {"rates": {"EUR": 0.9300}, "time_last_update_utc": "Fri, 18 Dec 2026"}),
+        ]
+        _, body, _ = Miner(fake).dispatch("/v1/fx-convert",
+            {"from_currency": "USD", "to_currency": "EUR", "amount": 100})
+        self.assertAlmostEqual(body["converted_amount"], 93.0)
+
+    def test_weather_open_meteo(self):
+        fake = FakeTransport()
+        fake.get_routes = [
+            ("geocoding-api.open-meteo.com", 200, {"results": [
+                {"name": "London", "country": "United Kingdom",
+                 "latitude": 51.50853, "longitude": -0.12574}]}),
+            ("api.open-meteo.com", 200, {"current": {
+                "temperature_2m": 9.4, "time": "2026-12-18T23:00"}}),
+        ]
+        _, body, _ = Miner(fake).dispatch("/v1/weather", {"location": "London"})
+        self.assertEqual(body["temperature_c"], 9.4)
+
+    def test_token_supply_onchain(self):
+        fake = FakeTransport()
+        def eth_call(params):
+            data = params[0]["data"]
+            if data == "0x18160ddd":
+                return hex(46_000_000_000 * 10 ** 6)
+            if data == "0x313ce567":
+                return hex(6)
+            # symbol() -> "USDC" ABI string
+            raw = b"USDC"
+            return "0x" + (32).to_bytes(32, "big").hex() + \
+                len(raw).to_bytes(32, "big").hex() + raw.ljust(32, b"\0").hex()
+        fake.rpc = {"eth_call": eth_call}
+        _, body, _ = Miner(fake).dispatch(
+            "/v1/token-supply", {"token": "USDC on ethereum"})
+        self.assertEqual(body["total_supply"], 46_000_000_000.0)
+        self.assertEqual(body["symbol"], "USDC")
+
+
 class DispatchTests(unittest.TestCase):
     def test_health_and_unknown_route(self):
         status, body, _ = handle_request("/health", {})
         self.assertEqual(status, 200)
-        self.assertEqual(len(body["intents"]), 10)
+        self.assertEqual(len(body["intents"]), 14)
         status, body, _ = handle_request("/v1/nope", {})
         self.assertEqual(status, 404)
         self.assertIn("error", body)

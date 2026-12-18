@@ -13,7 +13,7 @@ description: >-
   transaction lookup, wallet balances and gas prices from multiple public
   RPCs per chain; CVE CVSS scores from NVD with CVE Services fallback; DNS
   records via Cloudflare and Google DNS-over-HTTPS; TLS certificate
-  validity by direct verified handshake; USD FX rates and crypto prices as
+  validity by direct verified handshake; USD FX rates, currency conversion, current temperature, ERC-20 total supply and crypto prices as
   medians of several public sources. Definitive negative answers
   (transaction not_found, has_record false, certificate_valid false) are
   returned as HTTP 200 answers with the scored field set. Unsupported
@@ -170,14 +170,14 @@ endpoints:
       Current USD exchange rate: how many units of the currency one US
       dollar buys (rate field), as the median of Coinbase, Frankfurter
       (ECB reference) and ExchangeRate-API readings.
-    intents: [FX_NOW_EUR, FX_NOW_CAD]
+    intents: [FX_NOW_EUR, FX_NOW_CAD, FX_NOW_SEK]
     params:
       query:
         required:
           - name: currency
             type: string
             intents: ["*"]
-            description: "ISO currency code quoted per US dollar, e.g. EUR or CAD. Rate is currency units per 1 USD."
+            description: "ISO currency code quoted per US dollar, e.g. EUR, CAD or SEK. Rate is currency units per 1 USD."
   - path: /v1/crypto-price
     external_path: /v1/crypto-price
     method: GET
@@ -192,6 +192,62 @@ endpoints:
             type: string
             intents: ["*"]
             description: "Asset symbol, e.g. BTC, ETH, SOL, BNB or XRP."
+  - path: /v1/fx-convert
+    external_path: /v1/fx-convert
+    method: GET
+    description: >-
+      Convert an amount between two fiat currencies at the current
+      mid-market rate (converted_amount field), as a cross rate of median
+      Coinbase, Frankfurter (ECB reference) and ExchangeRate-API readings.
+    intents: [CURRENCY_EXCHANGE_CONVERT]
+    params:
+      query:
+        required:
+          - name: from_currency
+            type: string
+            intents: ["*"]
+            description: "ISO currency code to convert from, e.g. USD."
+          - name: to_currency
+            type: string
+            intents: ["*"]
+            description: "ISO currency code to convert into, e.g. EUR, GBP or JPY."
+        optional:
+          - name: amount
+            type: number
+            intents: ["*"]
+            description: "Amount to convert in the source currency (default 100)."
+  - path: /v1/weather
+    external_path: /v1/weather
+    method: GET
+    description: >-
+      Current air temperature in degrees Celsius (temperature_c) for a
+      city or place, geocoded and read live from Open-Meteo current
+      conditions with wttr.in as fallback. Unknown places return 404,
+      never a guessed temperature.
+    intents: [WEATHER_CHECK_TEMPERATURE]
+    params:
+      query:
+        required:
+          - name: location
+            type: string
+            intents: ["*"]
+            description: "City or place name, e.g. London, Karachi or Tokyo, or latitude,longitude."
+  - path: /v1/token-supply
+    external_path: /v1/token-supply
+    method: GET
+    description: >-
+      Current total supply of an ERC-20 token in whole tokens
+      (total_supply), read live on-chain via totalSupply() and
+      decimals() from public RPCs, with the on-chain symbol verified.
+      Accepts a well-known symbol with its chain, or a contract address.
+    intents: [TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL]
+    params:
+      query:
+        required:
+          - name: token
+            type: string
+            intents: ["*"]
+            description: "Token symbol or contract address, and its chain, e.g. 'USDC on ethereum' or a 0x contract address."
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -207,6 +263,10 @@ semantics:
     - SSL_VERIFICATION_CERT
     - FX_NOW_EUR
     - FX_NOW_CAD
+    - FX_NOW_SEK
+    - CURRENCY_EXCHANGE_CONVERT
+    - WEATHER_CHECK_TEMPERATURE
+    - TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL
     - CRYPTO_PRICE_USD
 intent_mapping:
   ONCHAIN_TX_LOOKUP_GENERAL:
@@ -285,6 +345,32 @@ intent_mapping:
       currency: {from: const, value: CAD}
     output:
       rate: {path: rate}
+  FX_NOW_SEK:
+    endpoint: /v1/fx
+    input:
+      currency: {from: const, value: SEK}
+    output:
+      rate: {path: rate}
+  CURRENCY_EXCHANGE_CONVERT:
+    endpoint: /v1/fx-convert
+    input:
+      from_currency: {from: from_currency}
+      to_currency: {from: to_currency}
+      amount: {from: amount}
+    output:
+      converted_amount: {path: converted_amount}
+  WEATHER_CHECK_TEMPERATURE:
+    endpoint: /v1/weather
+    input:
+      location: {from: location}
+    output:
+      temperature_c: {path: temperature_c}
+  TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL:
+    endpoint: /v1/token-supply
+    input:
+      token: {from: token}
+    output:
+      total_supply: {path: total_supply}
   CRYPTO_PRICE_USD:
     endpoint: /v1/crypto-price
     input:
