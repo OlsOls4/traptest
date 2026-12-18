@@ -1,0 +1,293 @@
+# TrapTest Verity — Telegraph miner declaration.
+# IMPORTANT: base_url below is the intended production URL. Confirm the
+# deployed URL matches exactly (or edit this file) BEFORE computing the
+# SHA-256 hash and registering; the node verifies hosted bytes == hash.
+version: "1"
+kind: miner
+slug: traptest-verity
+protocol: generic
+name: TrapTest Verity
+description: >-
+  Deterministic, keyless answers read from public sources at request time
+  and cross-checked across independent sources where possible: EVM
+  transaction lookup, wallet balances and gas prices from multiple public
+  RPCs per chain; CVE CVSS scores from NVD with CVE Services fallback; DNS
+  records via Cloudflare and Google DNS-over-HTTPS; TLS certificate
+  validity by direct verified handshake; USD FX rates and crypto prices as
+  medians of several public sources. Definitive negative answers
+  (transaction not_found, has_record false, certificate_valid false) are
+  returned as HTTP 200 answers with the scored field set. Unsupported
+  chains or inputs are refused with a 4xx error body; nothing is
+  fabricated. Built by the TrapTest team.
+base_url: https://traptest-verity.vercel.app
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+endpoints:
+  - path: /v1/tx
+    external_path: /v1/tx
+    method: GET
+    description: >-
+      Look up an EVM transaction by hash on a named chain. Returns status
+      (confirmed, reverted, pending or not_found), sender, recipient,
+      block number, native value in whole units (value_eth) and wei, plus
+      ERC-20 Transfer events. A hash that does not exist on the chain
+      returns HTTP 200 with status not_found. Supported chains: ethereum,
+      base, arbitrum, optimism, polygon, bsc, avalanche,
+      ethereum-sepolia, base-sepolia (aliases and numeric chain ids also
+      accepted).
+    intents: [ONCHAIN_TX_LOOKUP_GENERAL]
+    params:
+      query:
+        required:
+          - name: tx_hash
+            type: string
+            intents: ["*"]
+            description: "Transaction hash: 0x followed by 64 hex characters."
+          - name: chain
+            type: string
+            intents: ["*"]
+            description: "Chain the transaction is on, e.g. ethereum, base, base-sepolia, arbitrum, optimism, polygon, bsc, avalanche, ethereum-sepolia. Numeric chain id also accepted."
+  - path: /v1/wallet-balance
+    external_path: /v1/wallet-balance
+    method: GET
+    description: >-
+      Native-coin or ERC-20 balance of a wallet address (or ENS name) on a
+      named EVM chain, read at a pinned block from two RPCs. Balance is in
+      whole token units (not wei). Omit token for the native coin; token
+      may be a contract address or a well-known symbol such as USDC.
+    intents: [WALLET_BALANCE_CHECK_GENERAL]
+    params:
+      query:
+        required:
+          - name: address
+            type: string
+            intents: ["*"]
+            description: "EVM wallet address (0x + 40 hex) or ENS name such as vitalik.eth."
+          - name: chain
+            type: string
+            intents: ["*"]
+            description: "Chain to read the balance on: ethereum, base, arbitrum, optimism, polygon, bsc, avalanche, ethereum-sepolia or base-sepolia."
+        optional:
+          - name: token
+            type: string
+            intents: ["*"]
+            description: "Token contract address, or well-known symbol (USDC, USDT, DAI, WETH). Empty means the chain native coin."
+  - path: /v1/gas
+    external_path: /v1/gas
+    method: GET
+    description: >-
+      Current gas price in gwei for a named EVM chain, as the median
+      eth_gasPrice across several public RPCs, with base fee and the USD
+      cost of a standard 21000-gas transfer where the native coin has a
+      market price.
+    intents: [GAS_PRICE_GENERAL]
+    params:
+      query:
+        required:
+          - name: chain
+            type: string
+            intents: ["*"]
+            description: "Blockchain network: ethereum, base, arbitrum, optimism, polygon, bsc, avalanche, ethereum-sepolia or base-sepolia."
+  - path: /v1/cve
+    external_path: /v1/cve
+    method: GET
+    description: >-
+      CVSS base score, severity, description, publication date and
+      references for a CVE identifier, from the NVD API with CVE Services
+      as fallback. Unknown CVE ids return HTTP 404.
+    intents: [CVE_LOOKUP_CVSS]
+    params:
+      query:
+        required:
+          - name: cve_id
+            type: string
+            intents: ["*"]
+            description: "CVE identifier, e.g. CVE-2021-44228."
+  - path: /v1/dns
+    external_path: /v1/dns
+    method: GET
+    description: >-
+      DNS record lookup via Cloudflare and Google DNS-over-HTTPS. Returns
+      has_record (whether at least one record of the requested type
+      exists), the records themselves and the DNS status code. A name with
+      no such record returns HTTP 200 with has_record false.
+    intents: [DNS_RECORD_LOOKUP_GENERAL]
+    params:
+      query:
+        required:
+          - name: name
+            type: string
+            intents: ["*"]
+            description: "Domain name, e.g. example.com."
+          - name: record_type
+            type: string
+            intents: ["*"]
+            description: "DNS record type: A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV or PTR."
+  - path: /v1/email-security
+    external_path: /v1/email-security
+    method: GET
+    description: >-
+      DNS lookup for email-security records (MX, TXT for SPF/DMARC, etc.)
+      via Cloudflare and Google DNS-over-HTTPS. Returns lookup_ok, true
+      exactly when the DNS status is 0 (NOERROR), plus the records.
+    intents: [EMAIL_SECURITY_GENERAL]
+    params:
+      query:
+        required:
+          - name: domain
+            type: string
+            intents: ["*"]
+            description: "Email domain, e.g. example.com."
+          - name: record_type
+            type: string
+            intents: ["*"]
+            description: "DNS record type to look up, e.g. MX or TXT."
+  - path: /v1/ssl
+    external_path: /v1/ssl
+    method: GET
+    description: >-
+      Whether a hostname's TLS certificate is currently valid and trusted,
+      checked by a direct TLS handshake with full chain and hostname
+      verification. Expired or self-signed certificates return HTTP 200
+      with certificate_valid false.
+    intents: [SSL_VERIFICATION_CERT]
+    params:
+      query:
+        required:
+          - name: host
+            type: string
+            intents: ["*"]
+            description: "Hostname without scheme or port, e.g. google.com."
+  - path: /v1/fx
+    external_path: /v1/fx
+    method: GET
+    description: >-
+      Current USD exchange rate: how many units of the currency one US
+      dollar buys (rate field), as the median of Coinbase, Frankfurter
+      (ECB reference) and ExchangeRate-API readings.
+    intents: [FX_NOW_EUR, FX_NOW_CAD]
+    params:
+      query:
+        required:
+          - name: currency
+            type: string
+            intents: ["*"]
+            description: "ISO currency code quoted per US dollar, e.g. EUR or CAD. Rate is currency units per 1 USD."
+  - path: /v1/crypto-price
+    external_path: /v1/crypto-price
+    method: GET
+    description: >-
+      Current price of a crypto asset in US dollars (price_usd), as the
+      median spot price across Coinbase, Kraken and Bitstamp.
+    intents: [CRYPTO_PRICE_USD]
+    params:
+      query:
+        required:
+          - name: symbol
+            type: string
+            intents: ["*"]
+            description: "Asset symbol, e.g. BTC, ETH, SOL, BNB or XRP."
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+    - ONCHAIN_TX_LOOKUP_GENERAL
+    - WALLET_BALANCE_CHECK_GENERAL
+    - GAS_PRICE_GENERAL
+    - CVE_LOOKUP_CVSS
+    - DNS_RECORD_LOOKUP_GENERAL
+    - EMAIL_SECURITY_GENERAL
+    - SSL_VERIFICATION_CERT
+    - FX_NOW_EUR
+    - FX_NOW_CAD
+    - CRYPTO_PRICE_USD
+intent_mapping:
+  ONCHAIN_TX_LOOKUP_GENERAL:
+    endpoint: /v1/tx
+    input:
+      tx_hash: {from: tx_hash}
+      chain: {from: chain}
+    output:
+      tx_hash: {path: tx_hash}
+      status: {path: status}
+      from: {path: from}
+      to: {path: to}
+      block_number: {path: block_number}
+      value_eth: {path: value_eth}
+  WALLET_BALANCE_CHECK_GENERAL:
+    endpoint: /v1/wallet-balance
+    input:
+      address: {from: address}
+      chain: {from: chain}
+      token: {from: token}
+    output:
+      address: {path: address}
+      chain: {path: chain}
+      balance: {path: balance}
+      token_symbol: {path: token_symbol}
+      as_of: {path: as_of}
+  GAS_PRICE_GENERAL:
+    endpoint: /v1/gas
+    input:
+      chain: {from: chain}
+    output:
+      chain: {path: chain}
+      gas_price_gwei: {path: gas_price_gwei}
+      transfer_fee_usd: {path: transfer_fee_usd}
+      as_of: {path: as_of}
+  CVE_LOOKUP_CVSS:
+    endpoint: /v1/cve
+    input:
+      cve_id: {from: cve_id}
+    output:
+      cve_id: {path: cve_id}
+      cvss_score: {path: cvss_score}
+      severity: {path: severity}
+      description: {path: description}
+      published: {path: published}
+      references: {path: references}
+  DNS_RECORD_LOOKUP_GENERAL:
+    endpoint: /v1/dns
+    input:
+      name: {from: name}
+      record_type: {from: record_type}
+    output:
+      has_record: {path: has_record}
+  EMAIL_SECURITY_GENERAL:
+    endpoint: /v1/email-security
+    input:
+      domain: {from: domain}
+      record_type: {from: record_type}
+    output:
+      lookup_ok: {path: lookup_ok}
+  SSL_VERIFICATION_CERT:
+    endpoint: /v1/ssl
+    input:
+      host: {from: host}
+    output:
+      certificate_valid: {path: certificate_valid}
+  FX_NOW_EUR:
+    endpoint: /v1/fx
+    input:
+      currency: {from: const, value: EUR}
+    output:
+      rate: {path: rate}
+  FX_NOW_CAD:
+    endpoint: /v1/fx
+    input:
+      currency: {from: const, value: CAD}
+    output:
+      rate: {path: rate}
+  CRYPTO_PRICE_USD:
+    endpoint: /v1/crypto-price
+    input:
+      symbol: {from: symbol}
+    output:
+      price_usd: {path: price_usd}
