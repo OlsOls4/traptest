@@ -1,0 +1,314 @@
+{
+ "ACADEMIC_SEARCH_GENERAL": {
+  "traps": 7,
+  "probe_rows": 3,
+  "pairs": 1,
+  "held": 6,
+  "hard_neg": 0,
+  "miner_scores": {
+   "acad-openalex-works": "0/2",
+   "scholarwire-academic-search": "1/1"
+  }
+ },
+ "CRYPTO_PRICE_USD": {
+  "traps": 9,
+  "probe_rows": 25,
+  "pairs": 8,
+  "held": 1,
+  "hard_neg": 0,
+  "miner_scores": {
+   "cp-binance": "0/9",
+   "crypto-coinbase": "8/8",
+   "nightshift-crypto": "7/8"
+  }
+ },
+ "CRYPTO_TRANSFER_VERIFY_GENERAL": {
+  "traps": 4,
+  "probe_rows": 9,
+  "pairs": 2,
+  "held": 2,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "3/4",
+   "ctx-cg": "0/1",
+   "livecert": "1/4"
+  }
+ },
+ "CURRENCY_EXCHANGE_CONVERT": {
+  "traps": 8,
+  "probe_rows": 19,
+  "pairs": 6,
+  "held": 2,
+  "hard_neg": 6,
+  "miner_scores": {
+   "finwire-currency-exchange": "7/7",
+   "fxex-frankfurter": "0/7",
+   "nightshift-fx-convert": "5/5"
+  }
+ },
+ "CVE_LOOKUP_CVSS": {
+  "traps": 9,
+  "probe_rows": 18,
+  "pairs": 2,
+  "held": 7,
+  "hard_neg": 0,
+  "miner_scores": {
+   "cve-nvd": "0/9",
+   "verireceipt": "2/9"
+  }
+ },
+ "EVENT_OUTCOME_RESOLUTION_GENERAL": {
+  "traps": 8,
+  "probe_rows": 24,
+  "pairs": 4,
+  "held": 4,
+  "hard_neg": 4,
+  "miner_scores": {
+   "a1-preflight": "0/8",
+   "event-manifold": "0/7",
+   "tradewire-event-outcome-resolution": "4/8",
+   "zk-event-oracle": "0/1"
+  }
+ },
+ "FACT_CHECK_GENERAL": {
+  "traps": 10,
+  "probe_rows": 21,
+  "pairs": 7,
+  "held": 3,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "1/1",
+   "factwire-fact-check": "0/10",
+   "wikipedia-fact-check": "7/10"
+  }
+ },
+ "FX_NOW_CAD": {
+  "traps": 1,
+  "probe_rows": 3,
+  "pairs": 1,
+  "held": 0,
+  "hard_neg": 0,
+  "miner_scores": {
+   "fx-frankfurter": "1/1",
+   "fx-now-frankfurter": "1/1",
+   "verifywire-fx-now": "0/1"
+  }
+ },
+ "FX_NOW_EUR": {
+  "traps": 1,
+  "probe_rows": 4,
+  "pairs": 1,
+  "held": 0,
+  "hard_neg": 0,
+  "miner_scores": {
+   "fx-coinbase": "0/1",
+   "fx-frankfurter": "1/1",
+   "fx-now-frankfurter": "1/1",
+   "verifywire-fx-now": "1/1"
+  }
+ },
+ "FX_NOW_SEK": {
+  "traps": 1,
+  "probe_rows": 4,
+  "pairs": 1,
+  "held": 0,
+  "hard_neg": 0,
+  "miner_scores": {
+   "agbe-fx-ecb": "1/1",
+   "fx-now-frankfurter": "1/1",
+   "fx-riksbank": "0/1",
+   "verifywire-fx-now": "1/1"
+  }
+ },
+ "GAME_RESULT_GENERAL": {
+  "traps": 8,
+  "probe_rows": 18,
+  "pairs": 5,
+  "held": 3,
+  "hard_neg": 2,
+  "miner_scores": {
+   "a1-preflight": "0/2",
+   "game-tsdb-event": "0/8",
+   "sportwire-game-result": "5/8"
+  }
+ },
+ "IP_GEOLOCATION_GENERAL": {
+  "traps": 8,
+  "probe_rows": 24,
+  "pairs": 1,
+  "held": 7,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "3/8",
+   "ipgeo-ipapi": "0/8",
+   "webin-ip-rdap": "1/8"
+  }
+ },
+ "LANGUAGE_TRANSLATION_GENERAL": {
+  "traps": 8,
+  "probe_rows": 16,
+  "pairs": 6,
+  "held": 2,
+  "hard_neg": 6,
+  "miner_scores": {
+   "a1-preflight": "6/8",
+   "langwire-translation": "0/8"
+  }
+ },
+ "MACRO_ECONOMIC_INDICATOR_GENERAL": {
+  "traps": 5,
+  "probe_rows": 15,
+  "pairs": 0,
+  "held": 5,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "0/5",
+   "macro-wb-gdp-us": "0/5",
+   "truvian-macro": "0/5"
+  }
+ },
+ "ONCHAIN_METRIC_VERIFY_GENERAL": {
+  "traps": 8,
+  "probe_rows": 24,
+  "pairs": 0,
+  "held": 8,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "0/8",
+   "ocm-eth-balance-drpc": "0/8",
+   "verireceipt": "0/8"
+  }
+ },
+ "ONCHAIN_TX_LOOKUP_GENERAL": {
+  "traps": 7,
+  "probe_rows": 21,
+  "pairs": 0,
+  "held": 7,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "0/7",
+   "txlens": "0/7",
+   "verity-onchain-lookup": "0/7"
+  }
+ },
+ "QUESTION_ANSWERING_GENERAL": {
+  "traps": 10,
+  "probe_rows": 23,
+  "pairs": 6,
+  "held": 4,
+  "hard_neg": 6,
+  "miner_scores": {
+   "a1-preflight": "5/10",
+   "qa-crossref": "1/2",
+   "textwire-question-answering": "0/6",
+   "wikipedia-question-answering": "5/5"
+  }
+ },
+ "SANCTIONS_SCREENING_MATCH_GENERAL": {
+  "traps": 10,
+  "probe_rows": 29,
+  "pairs": 4,
+  "held": 6,
+  "hard_neg": 4,
+  "miner_scores": {
+   "cachet-sanctions": "7/10",
+   "san-un-list": "3/8",
+   "touchstone-checked": "6/10",
+   "zk-sanction": "0/1"
+  }
+ },
+ "SENTIMENT_ANALYSIS_GENERAL": {
+  "traps": 10,
+  "probe_rows": 22,
+  "pairs": 9,
+  "held": 1,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "9/10",
+   "aiwire-sentiment-analysis": "0/10",
+   "sadio-text-analytics": "2/2"
+  }
+ },
+ "SPORTS_SCORE_GENERAL": {
+  "traps": 10,
+  "probe_rows": 30,
+  "pairs": 3,
+  "held": 7,
+  "hard_neg": 3,
+  "miner_scores": {
+   "a1-preflight": "3/10",
+   "nightshift-sports": "2/10",
+   "scorewire-oracle": "0/10"
+  }
+ },
+ "STOCK_PRICE_US_EQUITY": {
+  "traps": 8,
+  "probe_rows": 10,
+  "pairs": 1,
+  "held": 7,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "2/2",
+   "nightshift-stock": "0/8"
+  }
+ },
+ "TEXT_CLASSIFICATION_GENERAL": {
+  "traps": 10,
+  "probe_rows": 28,
+  "pairs": 8,
+  "held": 2,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "8/10",
+   "aiwire-text-classification": "0/8",
+   "langwire-text-classification": "0/9",
+   "txtc-bbc": "0/1"
+  }
+ },
+ "THREAT_IP_REPUTATION_GENERAL": {
+  "traps": 5,
+  "probe_rows": 9,
+  "pairs": 1,
+  "held": 4,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "4/4",
+   "tip-abuseipdb": "0/3",
+   "tip-feodo": "1/2"
+  }
+ },
+ "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL": {
+  "traps": 7,
+  "probe_rows": 21,
+  "pairs": 0,
+  "held": 7,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "0/7",
+   "supply-coingecko": "0/7",
+   "txlens": "0/7"
+  }
+ },
+ "URL_SAFE_GENERAL": {
+  "traps": 8,
+  "probe_rows": 16,
+  "pairs": 2,
+  "held": 6,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "7/8",
+   "zk-url-guard": "0/8"
+  }
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL": {
+  "traps": 8,
+  "probe_rows": 13,
+  "pairs": 5,
+  "held": 3,
+  "hard_neg": 5,
+  "miner_scores": {
+   "nightshift-validator": "6/6",
+   "val-beacon-publicnode": "1/7"
+  }
+ }
+}

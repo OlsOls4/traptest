@@ -1,0 +1,105 @@
+{
+ "FX_NOW_EUR": {
+  "traps": 8,
+  "probe_rows": 28,
+  "pairs": 8,
+  "truth_repeat": 7,
+  "miner_scores": {
+   "a1-preflight": "0/8",
+   "agbe-fx-ecb": "0/3",
+   "atlas-telegraph": "0/1",
+   "fx-hnb": "0/3",
+   "fx-now-frankfurter": "0/1",
+   "gauge-observed": "0/1",
+   "nightshift-fx": "0/1",
+   "praman-compliance-miner": "1/2",
+   "referenceforge-numeric": "0/1",
+   "sadio-currency-rates": "0/1",
+   "txlens": "0/1",
+   "verifywire-fx-now": "0/2",
+   "verireceipt": "0/1",
+   "webin-fx-consensus": "0/1",
+   "zk-eur-canonical": "0/1"
+  }
+ },
+ "FX_NOW_CAD": {
+  "traps": 8,
+  "probe_rows": 21,
+  "pairs": 8,
+  "truth_repeat": 7,
+  "miner_scores": {
+   "0-fxmix-boc": "0/3",
+   "a1-preflight": "0/8",
+   "atlas-telegraph": "0/1",
+   "nightshift-fx": "0/1",
+   "sadio-currency-rates": "0/1",
+   "txlens": "0/1",
+   "verifywire-fx-now": "1/2",
+   "zk-cadbank": "0/1",
+   "zk-cadref": "0/3"
+  }
+ },
+ "TVL_LOOKUP_GENERAL": {
+  "traps": 12,
+  "probe_rows": 36,
+  "pairs": 12,
+  "truth_repeat": 0,
+  "miner_scores": {
+   "a1-preflight": "1/1",
+   "finwire-tvl": "0/4",
+   "nightshift-tvl": "2/12",
+   "optivis-tvl": "0/2",
+   "tvl-llama-tvl": "10/12",
+   "tvlwire-oracle": "0/1",
+   "webin-defillama-tvl": "1/4"
+  }
+ },
+ "TOKEN_HOLDER_COUNT_GENERAL": {
+  "traps": 12,
+  "probe_rows": 39,
+  "pairs": 7,
+  "truth_repeat": 2,
+  "miner_scores": {
+   "a1-preflight": "8/12",
+   "breadwinner-price": "6/12",
+   "chainwire-holder-count": "5/7",
+   "livecert": "0/2",
+   "tok-bs-usdt-counters": "0/3",
+   "zk-holders-pro": "0/3"
+  }
+ },
+ "IP_GEOLOCATION_GENERAL": {
+  "traps": 12,
+  "probe_rows": 42,
+  "pairs": 3,
+  "truth_repeat": 0,
+  "miner_scores": {
+   "a1-preflight": "2/2",
+   "ipgeo-countryis": "0/2",
+   "ipgeo-dbip": "1/2",
+   "ipgeo-geojs": "1/2",
+   "ipgeo-ipapi": "4/4",
+   "nightshift-ipgeo": "4/4",
+   "sadio-ip-geolocation": "11/12",
+   "txlens": "2/2",
+   "webin-ip-rdap": "12/12"
+  }
+ },
+ "EMAIL_SECURITY_GENERAL": {
+  "traps": 12,
+  "probe_rows": 30,
+  "pairs": 5,
+  "truth_repeat": 0,
+  "miner_scores": {
+   "a1-preflight": "2/2",
+   "aegis-signal-miner": "4/4",
+   "email-dns-dmarc-gmail": "1/1",
+   "email-doh-adguard": "2/2",
+   "guardwire-email-security": "7/7",
+   "telegraph-verity-intelligence": "2/2",
+   "txlens": "2/2",
+   "vulnrank-triage": "1/6",
+   "zk-email-dns": "4/4"
+  }
+ }
+}

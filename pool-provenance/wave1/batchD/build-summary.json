@@ -1,0 +1,69 @@
+{
+ "STOCK_PRICE_US_EQUITY": {
+  "traps": 12,
+  "probe_rows": 38,
+  "pairs": 12,
+  "real_chosen": 10,
+  "truth_repeat": 2,
+  "miner_scores": {
+   "a1-preflight": "10/12",
+   "nightshift-stock": "0/12",
+   "stock-stockanalysis": "0/2",
+   "twelve-data": "0/12"
+  }
+ },
+ "WEATHER_CHECK_TEMPERATURE": {
+  "traps": 12,
+  "probe_rows": 37,
+  "pairs": 12,
+  "real_chosen": 2,
+  "truth_repeat": 10,
+  "miner_scores": {
+   "a1-preflight": "0/12",
+   "isobar-weather": "0/1",
+   "nightshift-weather": "0/12",
+   "pinpoint-weather": "2/12"
+  }
+ },
+ "ONCHAIN_TX_LOOKUP_GENERAL": {
+  "traps": 12,
+  "probe_rows": 36,
+  "pairs": 12,
+  "real_chosen": 12,
+  "truth_repeat": 0,
+  "miner_scores": {
+   "a1-preflight": "12/12",
+   "otx-bs-eth-blocks": "0/12",
+   "verity-onchain-lookup": "0/12"
+  }
+ },
+ "FACT_CHECK_GENERAL": {
+  "traps": 12,
+  "probe_rows": 40,
+  "pairs": 12,
+  "real_chosen": 10,
+  "truth_repeat": 2,
+  "miner_scores": {
+   "assay-miner": "0/2",
+   "fact-ddg": "0/12",
+   "factwire-fact-check": "1/12",
+   "telegraph-verity-intelligence": "0/2",
+   "wikipedia-fact-check": "10/12"
+  }
+ },
+ "SENTIMENT_ANALYSIS_GENERAL": {
+  "traps": 12,
+  "probe_rows": 52,
+  "pairs": 12,
+  "real_chosen": 12,
+  "truth_repeat": 0,
+  "miner_scores": {
+   "a1-preflight": "12/12",
+   "aiwire-sentiment-analysis": "0/12",
+   "langwire-sentiment-analysis": "0/12",
+   "sadio-text-analytics": "1/2",
+   "sent-hn-top": "0/12",
+   "telegraph-verity-intelligence": "2/2"
+  }
+ }
+}

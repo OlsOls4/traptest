@@ -1,0 +1,497 @@
+{
+ "ACADEMIC_SEARCH_GENERAL": {
+  "traps": 8,
+  "probe_rows": 40,
+  "pairs": 8,
+  "held": 0,
+  "hard_neg": 4,
+  "miner_scores": {
+   "a1-preflight": "8/8",
+   "acad-crossref-doi": "4/8",
+   "acad-openalex-works": "0/8",
+   "nightshift-academic": "0/8",
+   "scholarwire-academic-search": "8/8"
+  }
+ },
+ "AIR_QUALITY_INDEX_GENERAL": {
+  "traps": 11,
+  "probe_rows": 98,
+  "pairs": 9,
+  "held": 2,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "10/22",
+   "aq-om-hourly": "3/19",
+   "aqi-openmeteo": "0/19",
+   "metricwire-air-quality-index": "3/19",
+   "zk-aqi-observed": "4/19"
+  }
+ },
+ "CROSS_CHAIN_STATE_VERIFY_GENERAL": {
+  "traps": 1,
+  "probe_rows": 110,
+  "pairs": 0,
+  "held": 1,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "0/2",
+   "livecert": "0/2",
+   "txlens": "0/2",
+   "verifywire-cross-chain-state": "0/2",
+   "zk-xstate-general": "0/2"
+  }
+ },
+ "CRYPTO_PRICE_USD": {
+  "traps": 12,
+  "probe_rows": 72,
+  "pairs": 12,
+  "held": 0,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "12/12",
+   "cp-binance": "0/12",
+   "cp-coingecko": "2/12",
+   "crypto-coinbase": "11/12",
+   "nightshift-crypto": "11/12"
+  }
+ },
+ "CRYPTO_TRANSFER_VERIFY_GENERAL": {
+  "traps": 5,
+  "probe_rows": 39,
+  "pairs": 3,
+  "held": 2,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "3/9",
+   "ctx-cg": "0/10",
+   "livecert": "2/10",
+   "txlens": "1/10"
+  }
+ },
+ "CURRENCY_EXCHANGE_CONVERT": {
+  "traps": 12,
+  "probe_rows": 60,
+  "pairs": 12,
+  "held": 0,
+  "hard_neg": 12,
+  "miner_scores": {
+   "a1-preflight": "12/12",
+   "finwire-currency-exchange": "12/12",
+   "fxex-frankfurter": "0/12",
+   "fxex-frankfurter-hist": "0/12",
+   "nightshift-fx-convert": "12/12"
+  }
+ },
+ "CVE_LOOKUP_CVSS": {
+  "traps": 12,
+  "probe_rows": 48,
+  "pairs": 11,
+  "held": 1,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "10/12",
+   "cve-nvd": "0/12",
+   "cve-osv": "0/12",
+   "verireceipt": "11/12"
+  }
+ },
+ "DNS_RECORD_LOOKUP_GENERAL": {
+  "traps": 12,
+  "probe_rows": 48,
+  "pairs": 12,
+  "held": 0,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "12/12",
+   "dns-cf-a": "0/12",
+   "guardwire-dns-record-lookup": "12/12",
+   "nightshift-dns": "11/12"
+  }
+ },
+ "EMAIL_SECURITY_GENERAL": {
+  "traps": 12,
+  "probe_rows": 48,
+  "pairs": 0,
+  "held": 12,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "0/12",
+   "aegis-signal-miner": "0/12",
+   "guardwire-email-security": "0/12",
+   "vulnrank-triage": "0/12"
+  }
+ },
+ "FACT_CHECK_GENERAL": {
+  "traps": 14,
+  "probe_rows": 56,
+  "pairs": 13,
+  "held": 1,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "12/14",
+   "fact-ddg": "0/14",
+   "factwire-fact-check": "0/14",
+   "wikipedia-fact-check": "13/14"
+  }
+ },
+ "FX_NOW_CAD": {
+  "traps": 8,
+  "probe_rows": 48,
+  "pairs": 1,
+  "held": 7,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "1/8",
+   "agbe-fx-ecb": "1/8",
+   "fx-frankfurter": "1/8",
+   "fx-now-frankfurter": "1/8",
+   "verifywire-fx-now": "0/8",
+   "zk-cadref": "1/8"
+  }
+ },
+ "FX_NOW_EUR": {
+  "traps": 8,
+  "probe_rows": 52,
+  "pairs": 1,
+  "held": 7,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "1/8",
+   "agbe-fx-ecb": "1/8",
+   "fx-coinbase": "0/1",
+   "fx-er-api": "0/1",
+   "fx-frankfurter": "1/8",
+   "fx-now-frankfurter": "1/8",
+   "nightshift-fx": "1/1",
+   "praman-compliance-miner": "1/8",
+   "sadio-currency-rates": "0/1",
+   "verifywire-fx-now": "1/8"
+  }
+ },
+ "FX_NOW_SEK": {
+  "traps": 1,
+  "probe_rows": 10,
+  "pairs": 1,
+  "held": 0,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "1/1",
+   "agbe-fx-ecb": "1/1",
+   "fx-coinbase": "0/1",
+   "fx-frankfurter": "1/1",
+   "fx-riksbank": "0/1",
+   "nightshift-fx": "1/1",
+   "sadio-currency-rates": "1/1",
+   "verifywire-fx-now": "1/1",
+   "webin-fx-consensus": "1/1",
+   "zk-sek-verified": "1/1"
+  }
+ },
+ "GAME_RESULT_GENERAL": {
+  "traps": 12,
+  "probe_rows": 72,
+  "pairs": 11,
+  "held": 1,
+  "hard_neg": 11,
+  "miner_scores": {
+   "a1-preflight": "7/15",
+   "game-tsdb-event": "0/12",
+   "nightshift-sports": "7/15",
+   "scorewire-oracle": "1/15",
+   "sportwire-game-result": "10/15"
+  }
+ },
+ "GAS_PRICE_GENERAL": {
+  "traps": 4,
+  "probe_rows": 108,
+  "pairs": 2,
+  "held": 2,
+  "hard_neg": 2,
+  "miner_scores": {
+   "a1-preflight": "0/4",
+   "gas-bs-eth": "0/4",
+   "sadio-multichain-gas": "1/4",
+   "truvian-onchain-truth": "1/4",
+   "webin-evm-gas": "0/4",
+   "zk-gasfees": "0/4"
+  }
+ },
+ "IP_GEOLOCATION_GENERAL": {
+  "traps": 12,
+  "probe_rows": 48,
+  "pairs": 10,
+  "held": 2,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "6/12",
+   "ipgeo-ipapi": "5/12",
+   "sadio-ip-geolocation": "7/12",
+   "webin-ip-rdap": "9/12"
+  }
+ },
+ "LANGUAGE_TRANSLATION_GENERAL": {
+  "traps": 12,
+  "probe_rows": 60,
+  "pairs": 10,
+  "held": 2,
+  "hard_neg": 6,
+  "miner_scores": {
+   "a1-preflight": "10/12",
+   "langwire-translation": "4/12",
+   "tr-apertium": "0/12",
+   "tr-google": "0/12",
+   "tr-mymemory": "0/12"
+  }
+ },
+ "LIQUIDITY_DEPTH_VERIFY_GENERAL": {
+  "traps": 8,
+  "probe_rows": 96,
+  "pairs": 8,
+  "held": 0,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "8/8",
+   "liq-binance-depth": "0/8",
+   "liq-coinbase-book": "0/8",
+   "liq-dex-pair": "8/8",
+   "liq-gecko-pool": "0/8",
+   "liq-kraken-depth": "0/8",
+   "truvian-onchain-truth": "8/8",
+   "txlens": "8/8",
+   "verifywire-liquidity-depth": "8/8"
+  }
+ },
+ "MACRO_ECONOMIC_INDICATOR_GENERAL": {
+  "traps": 12,
+  "probe_rows": 72,
+  "pairs": 12,
+  "held": 0,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "12/12",
+   "datawire-macro-economic-indicator": "3/12",
+   "macro-wb-gdp-us": "0/12",
+   "metricwire-macro-economic-indicator": "6/12",
+   "truvian-macro": "11/12"
+  }
+ },
+ "MALWARE_DETECTION_HASH": {
+  "traps": 12,
+  "probe_rows": 72,
+  "pairs": 11,
+  "held": 1,
+  "hard_neg": 4,
+  "miner_scores": {
+   "a1-preflight": "10/15",
+   "guardwire-malware-detection": "6/15",
+   "mal-circl": "0/15",
+   "mal-otx": "0/15",
+   "picket": "8/12"
+  }
+ },
+ "MINING_HASHPRICE_VERIFY_GENERAL": {
+  "traps": 6,
+  "probe_rows": 30,
+  "pairs": 6,
+  "held": 0,
+  "hard_neg": 6,
+  "miner_scores": {
+   "a1-preflight": "6/6",
+   "hash-whattomine": "6/6",
+   "metricwire-mining-hashprice-verify": "0/6",
+   "mine-mempool-hashprice": "0/6",
+   "zk-hashprice": "0/6"
+  }
+ },
+ "ONCHAIN_METRIC_VERIFY_GENERAL": {
+  "traps": 12,
+  "probe_rows": 84,
+  "pairs": 12,
+  "held": 0,
+  "hard_neg": 2,
+  "miner_scores": {
+   "a1-preflight": "10/12",
+   "ocm-drpc-rpc": "5/12",
+   "ocm-eth-balance-drpc": "0/12",
+   "txlens": "6/12",
+   "verireceipt": "12/12"
+  }
+ },
+ "ONCHAIN_TX_LOOKUP_GENERAL": {
+  "traps": 7,
+  "probe_rows": 28,
+  "pairs": 7,
+  "held": 0,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "7/7",
+   "otx-bs-eth-blocks": "0/7",
+   "txlens": "6/7",
+   "verity-onchain-lookup": "0/7"
+  }
+ },
+ "SENTIMENT_ANALYSIS_GENERAL": {
+  "traps": 12,
+  "probe_rows": 48,
+  "pairs": 10,
+  "held": 2,
+  "hard_neg": 5,
+  "miner_scores": {
+   "a1-preflight": "10/12",
+   "aiwire-sentiment-analysis": "0/12",
+   "langwire-sentiment-analysis": "0/12",
+   "sadio-text-analytics": "4/12"
+  }
+ },
+ "SSL_VERIFICATION_CERT": {
+  "traps": 12,
+  "probe_rows": 60,
+  "pairs": 10,
+  "held": 2,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "6/12",
+   "livecert": "5/12",
+   "nightshift-ssl": "4/12",
+   "sadio-ssl-cert-check": "3/12",
+   "ssl-crtsh": "0/12"
+  }
+ },
+ "STOCK_PRICE_US_EQUITY": {
+  "traps": 14,
+  "probe_rows": 56,
+  "pairs": 9,
+  "held": 5,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "9/14",
+   "nightshift-stock": "0/14",
+   "stock-yahoo": "0/14",
+   "twelve-data": "0/14"
+  }
+ },
+ "THREAT_INTELLIGENCE_INDICATOR": {
+  "traps": 12,
+  "probe_rows": 60,
+  "pairs": 11,
+  "held": 1,
+  "hard_neg": 6,
+  "miner_scores": {
+   "a1-preflight": "12/12",
+   "datawire-threat-intelligence": "12/12",
+   "nightshift-threat": "1/12",
+   "tif-feodo": "10/12",
+   "zk-threat-verdict": "12/12"
+  }
+ },
+ "TOKEN_HOLDER_COUNT_GENERAL": {
+  "traps": 2,
+  "probe_rows": 16,
+  "pairs": 1,
+  "held": 1,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "1/2",
+   "breadwinner-price": "0/2",
+   "chainwire-holder-count": "0/2",
+   "zk-holders-pro": "0/2"
+  }
+ },
+ "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL": {
+  "traps": 14,
+  "probe_rows": 70,
+  "pairs": 9,
+  "held": 5,
+  "hard_neg": 6,
+  "miner_scores": {
+   "a1-preflight": "8/14",
+   "supply-coingecko": "0/14",
+   "txlens": "7/14",
+   "verireceipt": "0/14",
+   "webin-erc20-supply": "2/14"
+  }
+ },
+ "URL_SAFE_GENERAL": {
+  "traps": 12,
+  "probe_rows": 108,
+  "pairs": 7,
+  "held": 5,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "7/12",
+   "fakewatch-url-safe": "0/12",
+   "guardwire-url-safe": "2/12",
+   "nightshift-domain": "6/12",
+   "picket": "5/12",
+   "ruse": "7/12",
+   "telegraph-verity-intelligence": "0/12",
+   "urlsafe-otx-google-domain": "0/12",
+   "zk-url-guard": "0/12"
+  }
+ },
+ "URL_SCAN_VERDICT": {
+  "traps": 12,
+  "probe_rows": 60,
+  "pairs": 8,
+  "held": 4,
+  "hard_neg": 1,
+  "miner_scores": {
+   "a1-preflight": "5/12",
+   "counterproof-url-scan": "4/12",
+   "netwire-url-scan": "0/12",
+   "nightshift-domain": "0/12",
+   "url-sentinel": "5/12"
+  }
+ },
+ "VALIDATOR_PERFORMANCE_VERIFY_GENERAL": {
+  "traps": 12,
+  "probe_rows": 84,
+  "pairs": 12,
+  "held": 0,
+  "hard_neg": 11,
+  "miner_scores": {
+   "a1-preflight": "9/12",
+   "nightshift-validator": "12/12",
+   "sadio-beacon-validator": "11/12",
+   "truth-validator-publicnode": "8/12",
+   "val-beacon-publicnode": "0/12"
+  }
+ },
+ "WALLET_BALANCE_CHECK_GENERAL": {
+  "traps": 1,
+  "probe_rows": 0,
+  "pairs": 0,
+  "held": 1,
+  "hard_neg": 0,
+  "miner_scores": {}
+ },
+ "WEATHER_CHECK_TEMPERATURE": {
+  "traps": 8,
+  "probe_rows": 108,
+  "pairs": 0,
+  "held": 8,
+  "hard_neg": 0,
+  "miner_scores": {
+   "a1-preflight": "0/8",
+   "agbe-weather-openmeteo": "0/8",
+   "pinpoint-weather": "0/8",
+   "skywire-weather-check": "0/8",
+   "wx-openmeteo": "0/8",
+   "wxk-openmeteo": "0/8"
+  }
+ },
+ "WEATHER_FORECAST_VERIFY_GENERAL": {
+  "traps": 12,
+  "probe_rows": 120,
+  "pairs": 11,
+  "held": 1,
+  "hard_neg": 5,
+  "miner_scores": {
+   "a1-preflight": "2/24",
+   "pinpoint-weather": "7/24",
+   "weather-verify-openmeteo": "0/24",
+   "wnd-era5": "0/24",
+   "wxfv-om-archive": "14/24"
+  }
+ }
+}

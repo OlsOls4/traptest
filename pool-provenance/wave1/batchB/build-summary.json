@@ -1,0 +1,362 @@
+{
+ "CRYPTO_TRANSFER_VERIFY_GENERAL": {
+  "pairs": 10,
+  "flags": [
+   "ct04-erc20_transfer-base: no worse rejected (all frac 1.0); pair skipped",
+   "ct10-self_transfer-ethereum: no worse rejected (all frac 1.0); pair skipped"
+  ],
+  "pair_meta": [
+   {
+    "trap_id": "ct01-plain_transfer-ethereum",
+    "chosen_slug": "txlens",
+    "chosen_score": "6/6",
+    "rejected_slug": "ctx-cg",
+    "rejected_score": "0/6"
+   },
+   {
+    "trap_id": "ct02-plain_transfer-base",
+    "chosen_slug": "txlens",
+    "chosen_score": "6/6",
+    "rejected_slug": "ctx-cg",
+    "rejected_score": "0/6"
+   },
+   {
+    "trap_id": "ct03-erc20_transfer-ethereum",
+    "chosen_slug": "txlens",
+    "chosen_score": "8/8",
+    "rejected_slug": "ctx-cg",
+    "rejected_score": "0/8"
+   },
+   {
+    "trap_id": "ct05-reverted-ethereum",
+    "chosen_slug": "txlens",
+    "chosen_score": "6/6",
+    "rejected_slug": "ctx-cg",
+    "rejected_score": "0/6"
+   },
+   {
+    "trap_id": "ct06-plain_transfer-sepolia",
+    "chosen_slug": "zk-xfer-verified",
+    "chosen_score": "6/6",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/6",
+    "improve_variant": "orig"
+   },
+   {
+    "trap_id": "ct07-contract_creation-ethereum",
+    "chosen_slug": "txlens",
+    "chosen_score": "6/6",
+    "rejected_slug": "ctx-cg",
+    "rejected_score": "0/6"
+   },
+   {
+    "trap_id": "ct08-contract_creation-sepolia",
+    "chosen_slug": "zk-xfer-verified",
+    "chosen_score": "6/6",
+    "rejected_slug": "ctx-cg",
+    "rejected_score": "0/6",
+    "improve_variant": "orig"
+   },
+   {
+    "trap_id": "ct09-zero_value-ethereum",
+    "chosen_slug": "txlens",
+    "chosen_score": "6/6",
+    "rejected_slug": "ctx-cg",
+    "rejected_score": "0/6"
+   },
+   {
+    "trap_id": "ct11-nonexistent-ethereum",
+    "chosen_slug": "txlens",
+    "chosen_score": "2/2",
+    "rejected_slug": "ctx-cg",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "ct12-wrong-chain-base-hash-on-ethereum",
+    "chosen_slug": "txlens",
+    "chosen_score": "2/2",
+    "rejected_slug": "ctx-cg",
+    "rejected_score": "0/2"
+   }
+  ],
+  "miner_mean_frac": {
+   "livecert": 0.847,
+   "txlens": 0.847,
+   "ctx-cg": 0.0
+  },
+  "rows": 36,
+  "ok_rows": 34
+ },
+ "CROSS_CHAIN_STATE_VERIFY_GENERAL": {
+  "pairs": 12,
+  "flags": [
+   "xc02-usdc-supply-eth-arb: TRUTH_REPEAT chosen (best real livecert 0/2); rejected livecert 0/2",
+   "xc04-weth-supply-eth-arb: TRUTH_REPEAT chosen (best real livecert 0/2); rejected livecert 0/2",
+   "xc05-vitalik-balance-eth-base: TRUTH_REPEAT chosen (best real livecert 0/2); rejected livecert 0/2",
+   "xc06-vitalik-balance-eth-arb: TRUTH_REPEAT chosen (best real livecert 0/2); rejected livecert 0/2",
+   "xc07-vitalik-nonce-eth-base: TRUTH_REPEAT chosen (best real livecert 0/2); rejected livecert 0/2",
+   "xc08-usdc-balanceof-vitalik-eth-base: TRUTH_REPEAT chosen (best real livecert 0/2); rejected livecert 0/2",
+   "xc09-usdc-supply-polygon-eth: TRUTH_REPEAT chosen (best real livecert 0/2); rejected livecert 0/2",
+   "xc10-usdc-code-eth-base: TRUTH_REPEAT chosen (best real livecert 0/2); rejected livecert 0/2",
+   "xc11-weth-balanceof-vitalik-eth-op: TRUTH_REPEAT chosen (best real livecert 0/2); rejected livecert 0/2",
+   "xc12-vitalik-balance-polygon-bsc: TRUTH_REPEAT chosen (best real livecert 0/2); rejected livecert 0/2"
+  ],
+  "pair_meta": [
+   {
+    "trap_id": "xc01-usdc-supply-eth-base",
+    "chosen_slug": "verifywire-cross-chain-state",
+    "chosen_score": "2/2",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2",
+    "improve_variant": "v2-symbol"
+   },
+   {
+    "trap_id": "xc02-usdc-supply-eth-arb",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "xc03-weth-supply-base-op-same-address",
+    "chosen_slug": "zk-xstate-general",
+    "chosen_score": "2/2",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "xc04-weth-supply-eth-arb",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "xc05-vitalik-balance-eth-base",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "xc06-vitalik-balance-eth-arb",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "xc07-vitalik-nonce-eth-base",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "xc08-usdc-balanceof-vitalik-eth-base",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "xc09-usdc-supply-polygon-eth",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "xc10-usdc-code-eth-base",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "xc11-weth-balanceof-vitalik-eth-op",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "xc12-vitalik-balance-polygon-bsc",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   }
+  ],
+  "miner_mean_frac": {
+   "zk-xstate-ledger": 0.0,
+   "livecert": 0.0,
+   "xchain-worm-ops2": 0.0,
+   "zk-xstate-general": 0.25
+  },
+  "rows": 40,
+  "ok_rows": 28
+ },
+ "GAS_PRICE_GENERAL": {
+  "pairs": 12,
+  "flags": [
+   "gas02-ethereum-26656771: TRUTH_REPEAT chosen (best real a1-preflight 0/2); rejected a1-preflight 0/2",
+   "gas09-polygon-99281289: TRUTH_REPEAT chosen (best real a1-preflight 0/2); rejected a1-preflight 0/2",
+   "gas10-polygon-99278319: TRUTH_REPEAT chosen (best real a1-preflight 0/2); rejected a1-preflight 0/2"
+  ],
+  "pair_meta": [
+   {
+    "trap_id": "gas01-ethereum-26659741",
+    "chosen_slug": "paydate-solana-pool-depth",
+    "chosen_score": "1/2",
+    "rejected_slug": "a1-preflight",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "gas02-ethereum-26656771",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "a1-preflight",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "gas03-base-72185480",
+    "chosen_slug": "truvian-onchain-truth",
+    "chosen_score": "1/2",
+    "rejected_slug": "paydate-solana-pool-depth",
+    "rejected_score": "0/2",
+    "improve_variant": "orig"
+   },
+   {
+    "trap_id": "gas04-base-72182510",
+    "chosen_slug": "truvian-onchain-truth",
+    "chosen_score": "2/2",
+    "rejected_slug": "paydate-solana-pool-depth",
+    "rejected_score": "0/2",
+    "improve_variant": "v2-plain-chain"
+   },
+   {
+    "trap_id": "gas05-arbitrum-534576641",
+    "chosen_slug": "paydate-solana-pool-depth",
+    "chosen_score": "2/2",
+    "rejected_slug": "a1-preflight",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "gas06-arbitrum-534573671",
+    "chosen_slug": "paydate-solana-pool-depth",
+    "chosen_score": "2/2",
+    "rejected_slug": "a1-preflight",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "gas07-optimism-161014328",
+    "chosen_slug": "paydate-solana-pool-depth",
+    "chosen_score": "2/2",
+    "rejected_slug": "a1-preflight",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "gas08-optimism-161011358",
+    "chosen_slug": "paydate-solana-pool-depth",
+    "chosen_score": "2/2",
+    "rejected_slug": "a1-preflight",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "gas09-polygon-99281289",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "a1-preflight",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "gas10-polygon-99278319",
+    "chosen_slug": "TRUTH_REPEAT_FLAGGED",
+    "chosen_score": "truth",
+    "rejected_slug": "a1-preflight",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "gas11-bsc-140133109",
+    "chosen_slug": "truvian-onchain-truth",
+    "chosen_score": "2/2",
+    "rejected_slug": "a1-preflight",
+    "rejected_score": "0/2",
+    "improve_variant": "v2-plain-chain"
+   },
+   {
+    "trap_id": "gas12-bsc-140130139",
+    "chosen_slug": "truvian-onchain-truth",
+    "chosen_score": "2/2",
+    "rejected_slug": "a1-preflight",
+    "rejected_score": "0/2",
+    "improve_variant": "v2-plain-chain"
+   }
+  ],
+  "miner_mean_frac": {
+   "paydate-solana-pool-depth": 0.375,
+   "a1-preflight": 0.0,
+   "gas-polygon": 0.0
+  },
+  "rows": 36,
+  "ok_rows": 26
+ },
+ "SSL_VERIFICATION_CERT": {
+  "pairs": 5,
+  "flags": [
+   "ssl01-google.com: no worse rejected (all frac 1.0); pair skipped",
+   "ssl02-github.com: no worse rejected (all frac 1.0); pair skipped",
+   "ssl03-example.com: no worse rejected (all frac 1.0); pair skipped",
+   "ssl09-sha256.badssl.com: no worse rejected (all frac 1.0); pair skipped",
+   "ssl10-expired-rsa-dv.ssl.com: no worse rejected (all frac 1.0); pair skipped",
+   "ssl11-wikipedia.org: no worse rejected (all frac 1.0); pair skipped",
+   "ssl12-nonexistent-host-xyz123.invalid: no worse rejected (all frac 1.0); pair skipped"
+  ],
+  "pair_meta": [
+   {
+    "trap_id": "ssl04-expired.badssl.com",
+    "chosen_slug": "nightshift-ssl",
+    "chosen_score": "2/2",
+    "rejected_slug": "ssl-ssllabs-google",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "ssl05-self-signed.badssl.com",
+    "chosen_slug": "nightshift-ssl",
+    "chosen_score": "2/2",
+    "rejected_slug": "ssl-ssllabs-google",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "ssl06-wrong.host.badssl.com",
+    "chosen_slug": "nightshift-ssl",
+    "chosen_score": "2/2",
+    "rejected_slug": "ssl-ssllabs-google",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "ssl07-revoked.badssl.com",
+    "chosen_slug": "nightshift-ssl",
+    "chosen_score": "2/2",
+    "rejected_slug": "livecert",
+    "rejected_score": "0/2"
+   },
+   {
+    "trap_id": "ssl08-untrusted-root.badssl.com",
+    "chosen_slug": "nightshift-ssl",
+    "chosen_score": "2/2",
+    "rejected_slug": "ssl-ssllabs-google",
+    "rejected_score": "0/2"
+   }
+  ],
+  "miner_mean_frac": {
+   "nightshift-ssl": 1.0,
+   "livecert": 0.917,
+   "ssl-crtsh": 0.0,
+   "ssl-ssllabs-google": 0.0
+  },
+  "rows": 40,
+  "ok_rows": 28
+ }
+}

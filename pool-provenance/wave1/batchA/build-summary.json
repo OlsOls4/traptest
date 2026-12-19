@@ -1,0 +1,97 @@
+{
+  "CVE_LOOKUP_CVSS": {
+    "pairs": 12,
+    "traps": 12,
+    "miner_scores": {
+      "a1-preflight": {
+        "correct": 12,
+        "total": 12
+      },
+      "verireceipt": {
+        "correct": 9,
+        "total": 12
+      },
+      "cve-osv": {
+        "correct": 0,
+        "total": 12
+      }
+    },
+    "flags": [],
+    "spend_counted": 0.36,
+    "probe_rows": 36
+  },
+  "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL": {
+    "pairs": 12,
+    "traps": 12,
+    "miner_scores": {
+      "a1-preflight": {
+        "correct": 10,
+        "total": 12
+      },
+      "verireceipt": {
+        "correct": 0,
+        "total": 12
+      },
+      "supply-coingecko": {
+        "correct": 0,
+        "total": 12
+      }
+    },
+    "flags": [
+      "UNI: no miner correct \u2014 TRUTH-REPEAT chosen (flagged), rejected from a1-preflight",
+      "SHIB: no miner correct \u2014 TRUTH-REPEAT chosen (flagged), rejected from supply-coingecko"
+    ],
+    "spend_counted": 0.36,
+    "probe_rows": 36
+  },
+  "WALLET_BALANCE_CHECK_GENERAL": {
+    "pairs": 12,
+    "traps": 12,
+    "miner_scores": {
+      "a1-preflight": {
+        "correct": 12,
+        "total": 12
+      },
+      "verireceipt": {
+        "correct": 12,
+        "total": 12
+      },
+      "trustgate-wallet-balance": {
+        "correct": 0,
+        "total": 12
+      },
+      "bal-bs-eth-vitalik": {
+        "correct": 0,
+        "total": 3
+      }
+    },
+    "flags": [],
+    "spend_counted": 0.39,
+    "probe_rows": 39
+  },
+  "DNS_RECORD_LOOKUP_GENERAL": {
+    "pairs": 12,
+    "traps": 12,
+    "miner_scores": {
+      "a1-preflight": {
+        "correct": 12,
+        "total": 12
+      },
+      "guardwire-dns-record-lookup": {
+        "correct": 12,
+        "total": 12
+      },
+      "dns-cf-a": {
+        "correct": 0,
+        "total": 12
+      },
+      "telegraph-verity-intelligence": {
+        "correct": 3,
+        "total": 3
+      }
+    },
+    "flags": [],
+    "spend_counted": 0.39,
+    "probe_rows": 39
+  }
+}
