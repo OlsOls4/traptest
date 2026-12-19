@@ -57,6 +57,34 @@ money and trust, and three of the five providers could not serve a single trap.<
 <a href="../../traps-frozen-2026-11-06.json">frozen trap file</a> (SHA-256 <code id="traps-sha">0f84494bc8a6b1773aa74f2f9e3c15b6e7eb42b397c8849bbea3068bd4a1d534</code>) &middot;
 <a href="https://anjoman.ai/dashboard/eval">Anjoman eval pool: 936 eligible rows, 10 submitters, 1,076 total (snapshot published 29 Nov 2026 21:44 UTC, epoch 82 — rollover landed after Loop 7; re-verified 30 Nov ~20:52 UTC, Loop 8 — metric-intent pool separate: 769 total (512 eligible), 8 submitters, snapshot published 29 Nov 02:16 UTC, epoch 77; metric truth source admitted, quorum met, 3 of 3 submitters, 4 sources)</a>
 </p>
+<section id="part2">
+<h2>Telegraph Part 2 (17 Dec 2026 – 1 Jan 2027) — TrapTest entries, honest state</h2>
+<p class="stamp">Snapshot 19 Dec 2026 ~07:00 GMT. Nothing here is a result yet: no Part 2
+award has been decided, the miner is not routable until validation passes, and pool
+"expected admitted" figures are estimates from wave-1 curation feedback, not admissions.</p>
+<table>
+<tr><th>Track</th><th>Entry</th><th>State at snapshot</th></tr>
+<tr><td>Miners (6×$250)</td><td><code>traptest-verity</code> (reg 6496, 12 intents,
+<a href="https://traptest-verity.vercel.app">live endpoints</a>,
+<a href="https://traptest-verity.vercel.app/evidence.json">evidence.json</a>)</td>
+<td>Activation <strong>pending</strong>. Earlier validation rounds (14-intent config)
+were rejected on fast-moving price/convert answers while deterministic intents
+(SSL, FX, weather, CVE) approved consistently; config trimmed to 12 intents and
+re-validation awaited. Routable: not yet. Median direct latency 1.49s.</td></tr>
+<tr><td>Pool Material (3×$200)</td><td>Preference pairs across 42 intents, waves 1–4</td>
+<td>Wave 1: 141 uploaded, 104 admitted / 37 rejected (nearly all near-duplicates).
+Waves 2–4: 331 further verifier-checked pairs upload-ready (176 + 79 + 76), real
+chosen answers only, curation-aware caps/dedupe after wave-1 feedback.
+Total expected admitted ≈392 of 435 — an estimate, pending upload and epoch rollover.
+How we built them: <a href="https://github.com/OlsOls4/traptest/blob/main/docs/how-to-contribute-pool-material.md">how-to-contribute-pool-material.md</a>.</td></tr>
+<tr><td>Evaluator Adapters (3×$250)</td><td>TOKEN_TOTAL_SUPPLY_VERIFY + ONCHAIN_METRIC LoRA</td>
+<td>Data built and kit-checked locally (surface/leak probes pass); Kaggle training
+in progress, registration pending. No adapter score claimed yet.</td></tr>
+<tr><td>Smart Contract Security (1×$150)</td><td>Private report</td>
+<td>Finding reproduced locally with a passing PoC; private disclosure submitted,
+verification pending. No details here until the organisers publish.</td></tr>
+</table>
+</section>
 <p class="muted">Intent: <code>ONCHAIN_TX_LOOKUP_GENERAL</code> &middot; n=12 traps per provider &middot;
 Ranking: pass rate, then traps run, then lower total testnet cost, then provider id — the same
 rules as <code>traptest/leaderboard.py</code>. A provider with zero scored traps is unranked, never
