@@ -1,0 +1,372 @@
+{
+  "started_unix": 1797667445.7179935,
+  "families": {
+    "TOKEN_TOTAL_SUPPLY_VERIFY": {
+      "train_file": "/kaggle/working/data/supply-train-synth.jsonl",
+      "train_sha256": "bb06bf0110e98ff1e0e3688098b6d80c7332e8eac8f9e7af825b20269e0bcc67",
+      "train_rows": 950,
+      "check_data_exit": 0,
+      "check_data_tail": "dataset gate: PASS (950 pairs)\n  unique negatives    98.7%\n  largest single neg  0.8%\n  length shortcut     51.0%\n  held-out leak       2.8%\n  surface probe       53.7%  (50% = no tell)\n  mean length         chosen 96 / rejected 96 characters\n  with a reference    100.0% of pairs\n  reference overlap   61.1%  (50% = the reference tells nothing)\n  better == reference 0.0% of pairs\n",
+      "foundation_val": {
+        "n": 185,
+        "pairwise_accuracy": 0.6919
+      },
+      "foundation_test": {
+        "n": 185,
+        "pairwise_accuracy": 0.6595
+      },
+      "configs": [
+        {
+          "name": "s42-r8",
+          "seed": 42,
+          "lora_rank": 8,
+          "lora_alpha": 16,
+          "lr": 0.0001,
+          "epochs": 3,
+          "test_accuracy": 0.8865,
+          "val_accuracy": 0.8486,
+          "verdict": "PASS",
+          "dataset_gate": {
+            "ok": true,
+            "n": 950,
+            "warnings": [],
+            "metrics": {
+              "reference_share": 1.0,
+              "reference_overlap_acc": 0.6105,
+              "reference_equals_chosen": 0.0,
+              "unique_rejected_frac": 0.9874,
+              "top_rejected_share": 0.0084,
+              "length_shortcut_acc": 0.51,
+              "eval_negative_leak": 0.0282,
+              "surface_probe_acc": 0.5373,
+              "mean_len_chosen": 96.3,
+              "mean_len_rejected": 95.5
+            },
+            "failures": []
+          }
+        },
+        {
+          "name": "s7-r8",
+          "seed": 7,
+          "lora_rank": 8,
+          "lora_alpha": 16,
+          "lr": 0.0001,
+          "epochs": 3,
+          "test_accuracy": 0.8595,
+          "val_accuracy": 0.8595,
+          "verdict": "PASS",
+          "dataset_gate": {
+            "ok": true,
+            "n": 950,
+            "warnings": [],
+            "metrics": {
+              "reference_share": 1.0,
+              "reference_overlap_acc": 0.6105,
+              "reference_equals_chosen": 0.0,
+              "unique_rejected_frac": 0.9874,
+              "top_rejected_share": 0.0084,
+              "length_shortcut_acc": 0.51,
+              "eval_negative_leak": 0.007,
+              "surface_probe_acc": 0.5373,
+              "mean_len_chosen": 96.3,
+              "mean_len_rejected": 95.5
+            },
+            "failures": []
+          }
+        },
+        {
+          "name": "s42-r16",
+          "seed": 42,
+          "lora_rank": 16,
+          "lora_alpha": 32,
+          "lr": 7e-05,
+          "epochs": 3,
+          "test_accuracy": 0.8865,
+          "val_accuracy": 0.8811,
+          "verdict": "PASS",
+          "dataset_gate": {
+            "ok": true,
+            "n": 950,
+            "warnings": [],
+            "metrics": {
+              "reference_share": 1.0,
+              "reference_overlap_acc": 0.6105,
+              "reference_equals_chosen": 0.0,
+              "unique_rejected_frac": 0.9874,
+              "top_rejected_share": 0.0084,
+              "length_shortcut_acc": 0.51,
+              "eval_negative_leak": 0.0282,
+              "surface_probe_acc": 0.5373,
+              "mean_len_chosen": 96.3,
+              "mean_len_rejected": 95.5
+            },
+            "failures": []
+          }
+        },
+        {
+          "name": "s123-r8",
+          "seed": 123,
+          "lora_rank": 8,
+          "lora_alpha": 16,
+          "lr": 5e-05,
+          "epochs": 4,
+          "test_accuracy": 0.8595,
+          "val_accuracy": 0.8595,
+          "verdict": "PASS",
+          "dataset_gate": {
+            "ok": true,
+            "n": 950,
+            "warnings": [],
+            "metrics": {
+              "reference_share": 1.0,
+              "reference_overlap_acc": 0.6105,
+              "reference_equals_chosen": 0.0,
+              "unique_rejected_frac": 0.9874,
+              "top_rejected_share": 0.0084,
+              "length_shortcut_acc": 0.51,
+              "eval_negative_leak": 0.007,
+              "surface_probe_acc": 0.5373,
+              "mean_len_chosen": 96.3,
+              "mean_len_rejected": 95.5
+            },
+            "failures": []
+          }
+        }
+      ],
+      "best_by_val": {
+        "name": "s42-r16",
+        "seed": 42,
+        "lora_rank": 16,
+        "lora_alpha": 32,
+        "lr": 7e-05,
+        "epochs": 3,
+        "test_accuracy": 0.8865,
+        "val_accuracy": 0.8811,
+        "verdict": "PASS",
+        "dataset_gate": {
+          "ok": true,
+          "n": 950,
+          "warnings": [],
+          "metrics": {
+            "reference_share": 1.0,
+            "reference_overlap_acc": 0.6105,
+            "reference_equals_chosen": 0.0,
+            "unique_rejected_frac": 0.9874,
+            "top_rejected_share": 0.0084,
+            "length_shortcut_acc": 0.51,
+            "eval_negative_leak": 0.0282,
+            "surface_probe_acc": 0.5373,
+            "mean_len_chosen": 96.3,
+            "mean_len_rejected": 95.5
+          },
+          "failures": []
+        }
+      },
+      "decision": "GO",
+      "adapterbuild_exit": 1,
+      "adapterbuild_tail": "",
+      "package_bytes": 6308792,
+      "package_within_64mib": true,
+      "package_sha256": "2f3b2cbeb6895fe1f55938723d3a3dae8e9aad4b562b5d908278a6b1e0318bf4",
+      "package_keccak256": "0x967695545720a2eb2d32a09d9558cfcf148e29e4a5551023af9f84123653b134",
+      "adapterbuild_keccak_candidate": null,
+      "status": "EXPORTED, VALIDATION FAILED"
+    },
+    "ONCHAIN_METRIC_VERIFY": {
+      "train_file": "/kaggle/working/data/metric-train-synth.jsonl",
+      "train_sha256": "c6f4c269b3a580dc424011c2b797d07424c45186dd9d923258b1bdd4617c706c",
+      "train_rows": 900,
+      "check_data_exit": 0,
+      "check_data_tail": "dataset gate: PASS (900 pairs)\n  unique negatives    99.6%\n  largest single neg  0.4%\n  length shortcut     50.6%\n  held-out leak       0.7%\n  surface probe       51.6%  (50% = no tell)\n  mean length         chosen 112 / rejected 112 characters\n  with a reference    100.0% of pairs\n  reference overlap   65.7%  (50% = the reference tells nothing)\n  better == reference 0.2% of pairs\n",
+      "foundation_val": {
+        "n": 180,
+        "pairwise_accuracy": 0.7333
+      },
+      "foundation_test": {
+        "n": 180,
+        "pairwise_accuracy": 0.7611
+      },
+      "configs": [
+        {
+          "name": "s42-r8",
+          "seed": 42,
+          "lora_rank": 8,
+          "lora_alpha": 16,
+          "lr": 0.0001,
+          "epochs": 3,
+          "test_accuracy": 0.8833,
+          "val_accuracy": 0.9,
+          "verdict": "PASS",
+          "dataset_gate": {
+            "ok": true,
+            "n": 900,
+            "warnings": [],
+            "metrics": {
+              "reference_share": 1.0,
+              "reference_overlap_acc": 0.6567,
+              "reference_equals_chosen": 0.0022,
+              "unique_rejected_frac": 0.9956,
+              "top_rejected_share": 0.0044,
+              "length_shortcut_acc": 0.5056,
+              "eval_negative_leak": 0.0074,
+              "surface_probe_acc": 0.5163,
+              "mean_len_chosen": 112.5,
+              "mean_len_rejected": 112.3
+            },
+            "failures": []
+          }
+        },
+        {
+          "name": "s7-r8",
+          "seed": 7,
+          "lora_rank": 8,
+          "lora_alpha": 16,
+          "lr": 0.0001,
+          "epochs": 3,
+          "test_accuracy": 0.8944,
+          "val_accuracy": 0.9,
+          "verdict": "PASS",
+          "dataset_gate": {
+            "ok": true,
+            "n": 900,
+            "warnings": [],
+            "metrics": {
+              "reference_share": 1.0,
+              "reference_overlap_acc": 0.6567,
+              "reference_equals_chosen": 0.0022,
+              "unique_rejected_frac": 0.9956,
+              "top_rejected_share": 0.0044,
+              "length_shortcut_acc": 0.5056,
+              "eval_negative_leak": 0.0,
+              "surface_probe_acc": 0.5163,
+              "mean_len_chosen": 112.5,
+              "mean_len_rejected": 112.3
+            },
+            "failures": []
+          }
+        },
+        {
+          "name": "s42-r16",
+          "seed": 42,
+          "lora_rank": 16,
+          "lora_alpha": 32,
+          "lr": 7e-05,
+          "epochs": 3,
+          "test_accuracy": 0.8722,
+          "val_accuracy": 0.9,
+          "verdict": "PASS",
+          "dataset_gate": {
+            "ok": true,
+            "n": 900,
+            "warnings": [],
+            "metrics": {
+              "reference_share": 1.0,
+              "reference_overlap_acc": 0.6567,
+              "reference_equals_chosen": 0.0022,
+              "unique_rejected_frac": 0.9956,
+              "top_rejected_share": 0.0044,
+              "length_shortcut_acc": 0.5056,
+              "eval_negative_leak": 0.0074,
+              "surface_probe_acc": 0.5163,
+              "mean_len_chosen": 112.5,
+              "mean_len_rejected": 112.3
+            },
+            "failures": []
+          }
+        },
+        {
+          "name": "s123-r8",
+          "seed": 123,
+          "lora_rank": 8,
+          "lora_alpha": 16,
+          "lr": 5e-05,
+          "epochs": 4,
+          "test_accuracy": 0.8556,
+          "val_accuracy": 0.8722,
+          "verdict": "PASS",
+          "dataset_gate": {
+            "ok": true,
+            "n": 900,
+            "warnings": [],
+            "metrics": {
+              "reference_share": 1.0,
+              "reference_overlap_acc": 0.6567,
+              "reference_equals_chosen": 0.0022,
+              "unique_rejected_frac": 0.9956,
+              "top_rejected_share": 0.0044,
+              "length_shortcut_acc": 0.5056,
+              "eval_negative_leak": 0.0074,
+              "surface_probe_acc": 0.5163,
+              "mean_len_chosen": 112.5,
+              "mean_len_rejected": 112.3
+            },
+            "failures": []
+          }
+        }
+      ],
+      "best_by_val": {
+        "name": "s7-r8",
+        "seed": 7,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lr": 0.0001,
+        "epochs": 3,
+        "test_accuracy": 0.8944,
+        "val_accuracy": 0.9,
+        "verdict": "PASS",
+        "dataset_gate": {
+          "ok": true,
+          "n": 900,
+          "warnings": [],
+          "metrics": {
+            "reference_share": 1.0,
+            "reference_overlap_acc": 0.6567,
+            "reference_equals_chosen": 0.0022,
+            "unique_rejected_frac": 0.9956,
+            "top_rejected_share": 0.0044,
+            "length_shortcut_acc": 0.5056,
+            "eval_negative_leak": 0.0,
+            "surface_probe_acc": 0.5163,
+            "mean_len_chosen": 112.5,
+            "mean_len_rejected": 112.3
+          },
+          "failures": []
+        }
+      },
+      "decision": "GO",
+      "adapterbuild_exit": 1,
+      "adapterbuild_tail": "",
+      "package_bytes": 3162928,
+      "package_within_64mib": true,
+      "package_sha256": "482f47c81cb36503091cffa0b8a878c1c7798c43a36b0e0a92d1bf834591b859",
+      "package_keccak256": "0x6a3076f18810be8616f96c97540c3b1fdd77e71d5779503e9d1979857b58c1a9",
+      "adapterbuild_keccak_candidate": null,
+      "status": "EXPORTED, VALIDATION FAILED"
+    }
+  },
+  "synth_only": true,
+  "include_dns": false,
+  "kit_commit": "702b82c89e62d7811e9764179a8ab7d2333a083a",
+  "endpoint_bench": {
+    "TOKEN_TOTAL_SUPPLY_VERIFY": {
+      "texts": 30,
+      "load_and_first_s": 42.5,
+      "batch30_s": 288.4,
+      "per_text_s": 9.61,
+      "ordering_wins_of_15": 14,
+      "ordering_floor_70pct_met": true,
+      "limit_s": 1800,
+      "within_limit": true
+    },
+    "ONCHAIN_METRIC_VERIFY": {
+      "texts": 30,
+      "load_and_first_s": 44.8,
+      "batch30_s": 291.7,
+      "per_text_s": 9.72,
+      "ordering_wins_of_15": 14,
+      "ordering_floor_70pct_met": true,
+      "limit_s": 1800,
+      "within_limit": true
+    }
+  }
+}
