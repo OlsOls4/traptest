@@ -1,0 +1,66 @@
+{
+ "revision": "6-short",
+ "revision_date": "2026-12-28",
+ "revision_disclosure": "Metric-only genuinely retrained package (not a metadata repackaging of v1/v5 weights). 720-row stratified subset of the v6 synthetic data (504 public-material-style synthetic + 216 v1 synthetic, seed 42; fictional addresses disjoint across splits), 2 epochs lr5e-5 LoRA r8/alpha16 batch8, val200 selection, kit test300 gate. Real public/pool rows used only as a held-out diagnostic (23/23), never trained or selected on. Staged file adds safetensors __metadata__ x-revision=6-short + x-repackaged note only; tensor payload byte-identical to the Lightning export (payload sha256 8cc44fdc87199037c175cdc1a6ecfa9fcedda3cd7acbdb8d1f996d37cdd42d75). Replaces metric v5 reg2068, rejected 27 Dec 2026 at the public-pair floor (10/15 < 70%). Supply v5 reg2067 (canonical champion, 27/29) is untouched by this revision. Foundation-only comparison on the same test300 was not re-measured for v6-short (foundation evals skipped; known foundation public-pool diagnostic 23/23, val 0.833 from the full-v6 staging) - no foundation-delta claim is made.",
+ "hosting": {
+  "repo": "https://github.com/OlsOls4/traptest",
+  "package_dir": "adapters-v6/",
+  "package_commit": null,
+  "summary_repo_path": "adapters-v6/summary.json",
+  "note": "Parent GitHub web-upload adapters-v6/ (binary cannot go via push_files); pin raw URLs at upload commit; verify downloaded sha256 before EC2 swap/register. Never edit bytes after upload."
+ },
+ "kit_commit": "5a91ed1fcb0937a257f9f0107ea617a7f2ad221a",
+ "training": {
+  "recipe": "720 rows (504 public-style+216 v1 stratified seed42), 2ep lr5e-5 r8/alpha16 batch8x1, no-grad-checkpointing, val200 selection, test300 gate, pool23 post-export diagnostic only",
+  "train_rows": 720,
+  "train_sha256": "c85317480e20d1ba2d1c66f57d7ae3ec87da97310e9a2deb01bba74d7497d60e",
+  "val_rows": 200,
+  "val_sha256": "f235e1c03f843ae3550a1401c4c405b74c17bd77ba4430cf0ffb3d0b7e4eea1d",
+  "test_rows": 300,
+  "test_sha256": "85f0c73a9dc09f8430a0aab619d60fa7e15e2931e9799d0128f5dedb5b89bf74",
+  "train_s": 9130,
+  "host": "Lightning free CPU studio"
+ },
+ "families": {
+  "ONCHAIN_METRIC_VERIFY": {
+   "kit_gate": {
+    "verdict": "PASS",
+    "pairwise_accuracy": 0.8867,
+    "n_eval": 300,
+    "gate_split": "test",
+    "train_pairs": 720
+   },
+   "public_pool_diagnostic": {
+    "n": 23,
+    "wins": 23,
+    "note": "diagnostic only, never trained/selected on; foundation was 23/23"
+   },
+   "package_bytes": 3163520,
+   "package_sha256": "01c935dcfc82fbe94ec4429a113563687a57bf2068e86c9acc4f1d8e215b7257",
+   "package_keccak256": "0xc9c534461562cf03b0329c0c6a04f7caa2c0c712f4d90b8644da863f64ab52e7",
+   "exported_package": {
+    "bytes": 3162928,
+    "sha256": "718946869f65f35ff4d228c353d6a7c747604ab394fb9d3babe4bf4eea7a37f4",
+    "keccak256": "0xae1a70ca7498b8b415f72f661c41c6963c0202755fa42cca0897866ba82c8a82",
+    "note": "as exported by Lightning, before x- metadata addition; do not register/serve these bytes"
+   },
+   "payload_sha256": "8cc44fdc87199037c175cdc1a6ecfa9fcedda3cd7acbdb8d1f996d37cdd42d75",
+   "tensors": 98,
+   "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+   "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+   "decision": "GO (test 0.8867 >= 0.85 bar, pool diagnostic 23/23 >= 15/23)"
+  }
+ },
+ "previous_metric": {
+  "revision": 5,
+  "registration_id": 2068,
+  "stage": "rejected 2026-12-27T19:18:49Z, remote check 10/15 below 70% floor",
+  "package_sha256": "34a3b447a4d8299902fe8d5e4a549ff7a16b4f0494e4e601bb8729cfe30943ff"
+ },
+ "supply_unchanged": {
+  "revision": 5,
+  "registration_id": 2067,
+  "stage": "canonical champion 27/29 = 0.9310345",
+  "package_sha256": "c257b4274779d2503cc2b19cddf65dc3cea80501c93f2c3d2ce913b58fd3f022"
+ }
+}
